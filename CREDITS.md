@@ -12,7 +12,7 @@
 
 | Component / Componente | Author / Autor Original | License / Permisos | Link / Referencia |
 | :--- | :--- | :--- | :--- |
-| **Dead Channel / Canal Muerto Engine (Phase 0 + Acts I–IV), 440×440 SimStim HUD, Analog CRT Terminal & Bilingual Script** | **OutKast (`0utKast`)** | **MIT License (100% Open Permissions)** | [GitHub](https://github.com/0utKast/cyberpunk2077-dead-channel) · [4K Trailer](https://youtu.be/taogYMiLWqQ) |
+| **Dead Channel / Canal Muerto Engine (Phase 0 + Acts I–IV), 440×440 SimStim HUD, Analog CRT Terminal & Bilingual Script** | **OutKast (`0utKast`)** | **MIT License (100% Open Permissions)** | [GitHub](https://github.com/0utKast/cyberpunk2077-dead-channel) · [Nexus Mods #39478](https://www.nexusmods.com/cyberpunk2077/mods/39478) · [4K Trailer](https://youtu.be/taogYMiLWqQ) |
 | **WolvenKit & WolvenKit CLI (`9.1.1`)** | WolvenKit Team & REDModding Community | Open Source | https://github.com/WolvenKit/WolvenKit |
 | **RED4ext** | WopsS & Contributors | Open Source | https://github.com/WopsS/RED4ext |
 | **ArchiveXL / TweakXL / Codeware** | psiberx | MIT / Open Source | https://github.com/psiberx |

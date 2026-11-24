@@ -28,6 +28,7 @@ REPO_DIR = WORKSPACE_ROOT / "dead_channel"
 
 RELEASE_VERSION = "1.0.0"
 GITHUB_REPO_URL = "https://github.com/0utKast/cyberpunk2077-dead-channel"
+NEXUS_MOD_URL = "https://www.nexusmods.com/cyberpunk2077/mods/39478"
 YOUTUBE_TRAILER_URL = "https://youtu.be/taogYMiLWqQ"
 
 
@@ -152,7 +153,7 @@ def _write_credits(repo_dir: Path) -> None:
 
 | Component / Componente | Author / Autor Original | License / Permisos | Link / Referencia |
 | :--- | :--- | :--- | :--- |
-| **Dead Channel / Canal Muerto Engine (Phase 0 + Acts I–IV), 440×440 SimStim HUD, Analog CRT Terminal & Bilingual Script** | **OutKast (`0utKast`)** | **MIT License (100% Open Permissions)** | [GitHub]({GITHUB_REPO_URL}) · [4K Trailer]({YOUTUBE_TRAILER_URL}) |
+| **Dead Channel / Canal Muerto Engine (Phase 0 + Acts I–IV), 440×440 SimStim HUD, Analog CRT Terminal & Bilingual Script** | **OutKast (`0utKast`)** | **MIT License (100% Open Permissions)** | [GitHub]({GITHUB_REPO_URL}) · [Nexus Mods #39478]({NEXUS_MOD_URL}) · [4K Trailer]({YOUTUBE_TRAILER_URL}) |
 | **WolvenKit & WolvenKit CLI (`9.1.1`)** | WolvenKit Team & REDModding Community | Open Source | https://github.com/WolvenKit/WolvenKit |
 | **RED4ext** | WopsS & Contributors | Open Source | https://github.com/WopsS/RED4ext |
 | **ArchiveXL / TweakXL / Codeware** | psiberx | MIT / Open Source | https://github.com/psiberx |
@@ -170,6 +171,7 @@ def _write_readme(repo_dir: Path) -> None:
 ### *Off-Grid Wired Analog Cyberpunk Narrative Expansion* — **Complete 5-Part Voiced Campaign** (`Phase 0` + `Acts I–IV` + `3 RPG Endings`) · **100% Bilingual (`EN` & `ES`: `404` Studio Voice Lines + `15` Analog SFX)** · **100% Base Game `2.x`**
 
 [![License: MIT & Open Permissions](https://img.shields.io/badge/License-MIT%20%28100%25%20Open%20Permissions%29-brightgreen.svg)](LICENSE)
+[![Nexus Mods #39478](https://img.shields.io/badge/Nexus%20Mods-%2339478-da8e35.svg)]({NEXUS_MOD_URL})
 [![YouTube 4K Official Trailer](https://img.shields.io/badge/YouTube-Official%204K%20Trailer-ff0000.svg)]({YOUTUBE_TRAILER_URL})
 [![Release v{RELEASE_VERSION}](https://img.shields.io/badge/Release-v{RELEASE_VERSION}%20Complete%204--Act%20Edition-fcee0a.svg)]({GITHUB_REPO_URL}/releases/tag/v{RELEASE_VERSION})
 [![Cyberpunk 2077 2.x](https://img.shields.io/badge/Cyberpunk%202077-2.x%20Base%20Game%20%280%20ep1%29-00f0ff.svg)](#universal-compatibility)
@@ -178,6 +180,7 @@ def _write_readme(repo_dir: Path) -> None:
 ![Dead Channel Header Banner](media/00_HEADER_NEXUS_1920x1080_EN.jpg)
 
 > **🌍 Navigation & Direct Downloads / Navegación y Descarga Directa (`v{RELEASE_VERSION}`):**
+> - 🧩 **[Nexus Mods Page (`cyberpunk2077/mods/39478`)]({NEXUS_MOD_URL})**
 > - 🎬 **[Watch the Official 4K Trailer on YouTube (`youtu.be/taogYMiLWqQ`)]({YOUTUBE_TRAILER_URL})**
 > - 📦 **[Download `DeadChannel_v{RELEASE_VERSION}.zip` (GitHub Release `v{RELEASE_VERSION}`)]({GITHUB_REPO_URL}/releases/tag/v{RELEASE_VERSION})** — *Single Unified Bilingual Build (Full English & Full Spanish Voice-Over + Text Included)*
 > - 🇺🇸 **[English Documentation (Complete Campaign, Mechanics, Weapons & Install)](#english-documentation)**
@@ -259,7 +262,7 @@ Built from the ground up with isolated off-grid custom sectors blended seamlessl
   [RED4ext](https://github.com/WopsS/RED4ext) · [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) · [TweakXL](https://github.com/psiberx/cp2077-tweak-xl) · [Codeware](https://github.com/psiberx/cp2077-codeware) · [redscript](https://github.com/jac3km4/redscript) · [Audioware](https://github.com/cyb3rpsych0s1s/audioware) · [Cyber Engine Tweaks](https://github.com/maximegmd/CyberEngineTweaks)
 - **Installation:**
   1. Ensure all required frameworks listed above are installed and up to date.
-  2. Download **`DeadChannel_v{RELEASE_VERSION}.zip`** from **[GitHub Releases (`v{RELEASE_VERSION}`)]({GITHUB_REPO_URL}/releases/tag/v{RELEASE_VERSION})**.
+  2. Download **`DeadChannel_v{RELEASE_VERSION}.zip`** from **[Nexus Mods #39478]({NEXUS_MOD_URL})** or **[GitHub Releases (`v{RELEASE_VERSION}`)]({GITHUB_REPO_URL}/releases/tag/v{RELEASE_VERSION})**.
   3. Install via **Vortex** / **Mod Organizer 2** or extract the contents of the `.zip` directly into your `Cyberpunk 2077` root directory (`archive/`, `bin/`, `r6/`).
   4. Play on any save once past the Prelude (`SceneTier == 1`): look for **`Dead Channel`** in your Journal or follow the native yellow GPS path to Watson / Kabuki.
 
@@ -327,6 +330,7 @@ cyberpunk2077-dead-channel/
 ## 1. Descripción General (`v{RELEASE_VERSION}`)
 **Canal Muerto (`v{RELEASE_VERSION}`)** (*Dead Channel*) es una expansión narrativa independiente y íntegramente doblada en **4 Actos + Fase 0** para el **Juego Base de Cyberpunk 2077 (`2.x`, sin requerir *Phantom Liberty* / cero dependencias `ep1`)**, inspirada libremente en *Neuromante* (1984) de William Gibson y la ciencia ficción ciberpunk analógica de los años 80.
 
+- **🧩 [Página en Nexus Mods (`cyberpunk2077/mods/39478`)]({NEXUS_MOD_URL})**
 - **🎬 [Ver el Tráiler Oficial en 4K (YouTube)]({YOUTUBE_TRAILER_URL})**
 - **📦 [Descargar `DeadChannel_v{RELEASE_VERSION}.zip` en GitHub Releases (`v{RELEASE_VERSION}`)]({GITHUB_REPO_URL}/releases/tag/v{RELEASE_VERSION})**
 
@@ -351,7 +355,7 @@ cyberpunk2077-dead-channel/
 
 ## 4. Instalación y Permisos Abiertos
 1. Instala por separado los frameworks *open-source* requeridos (**RED4ext**, **ArchiveXL**, **TweakXL**, **Codeware**, **redscript**, **Audioware** y **Cyber Engine Tweaks** — nunca van empaquetados en este `.zip`).
-2. Descarga **`DeadChannel_v{RELEASE_VERSION}.zip`** desde **[GitHub Releases (`v{RELEASE_VERSION}`)]({GITHUB_REPO_URL}/releases/tag/v{RELEASE_VERSION})** y extráelo en la carpeta raíz de **Cyberpunk 2077** (o instálalo con Vortex / Mod Organizer 2).
+2. Descarga **`DeadChannel_v{RELEASE_VERSION}.zip`** desde **[Nexus Mods #39478]({NEXUS_MOD_URL})** o **[GitHub Releases (`v{RELEASE_VERSION}`)]({GITHUB_REPO_URL}/releases/tag/v{RELEASE_VERSION})** y extráelo en la carpeta raíz de **Cyberpunk 2077** (o instálalo con Vortex / Mod Organizer 2).
 3. En **Ajustes → Idioma** de Cyberpunk 2077 elige **Español** o **English** (Texto, Subtítulos y Voces) para disfrutar al instante del doblaje y textos completos en tu idioma.
 4. **Permisos 100 % Abiertos (`MIT License`):** Puedes estudiar, modificar, traducir y redistribuir libremente cualquier componente citando a `0utKast` y enlazando este repositorio.
 """
@@ -433,8 +437,15 @@ def main() -> None:
 
     rel_dst = REPO_DIR / "release_nexus"
     rel_dst.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(SRC_MOD_DIR / "docs" / "README_EN.txt", rel_dst / "README_EN.txt")
-    shutil.copy2(SRC_MOD_DIR / "docs" / "LEEME_ES.txt", rel_dst / "LEEME_ES.txt")
+    for doc_name in (
+        "NEXUS_DESCRIPTION_BBCODE.txt",
+        "NEXUS_RELEASE_V1_0_0_SUMMARY.txt",
+        "README_EN.txt",
+        "LEEME_ES.txt",
+    ):
+        src_doc = SRC_MOD_DIR / "docs" / doc_name
+        if src_doc.is_file():
+            shutil.copy2(src_doc, rel_dst / doc_name)
 
     print(
         f"[SYNC OK] {REPO_DIR} | media={copied_media}, reds={rs_count}, tweaks={tw_count}, "

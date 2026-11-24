@@ -1,0 +1,18 @@
+TARGET NEXUS MODS DRAFT:
+- Mod ID: 39478
+- Mod UID: 14315126037046
+- URL: https://www.nexusmods.com/cyberpunk2077/mods/39478
+- Current Status: not_published (Draft)
+
+SHORT SUMMARY (strictly <= 250 chars):
+Standalone voiced 4-Act wired-cyberpunk quest expansion (Phase 0-Act IV, 3 RPG endings). 100% Base Game 2.x (no DLC), full EN & ES voicing (404 clips), 1984 CRT archive, 440x440 SimStim HUD, 5 iconic weapons & Open Permissions.
+
+MAIN FILE METADATA:
+- Zip Asset: releases/dead_channel/DeadChannel_v1.0.0.zip
+- Display Name: Dead Channel - Complete 4-Act Edition (EN and ES)
+- Version: 1.0.0
+- Category: main
+- File Description: Complete 4-Act voiced narrative expansion (Phase 0-Act IV, 3 RPG endings) with EN/ES voices (404 clips + 15 SFX), 22 CRT dossiers, 440x440 SimStim HUD, and 5 iconic weapons. Base Game 2.x (0 DLC).
+
+CHANGELOG (1.0.0):
+Initial v1.0.0 public release featuring the complete 5-stage wired-analog campaign (Kabuki 1986-X entry bridge, Phase 0 Grey Dock & The Grid, Act I The Broken Beacon & Pale Nerve Clinic, Act II Sensora Pyramid, Act III Solstice Orbital Spire & Ivory Villa, and Act IV Deep Grid & The Ash Shore with 3 RPG endings), 404 bilingual EN/ES voice clips + 15 SFX, 22 analog CRT dossiers, live 440x440 SimStim HUD, active combat ally Sable, 5 iconic weapons, full anti-Arasaka visual/UI polish, and monolithic Deep Grid & Frontier Portal grounding. Official 4K trailer: https://youtu.be/taogYMiLWqQ | Source & Docs: https://github.com/0utKast/cyberpunk2077-dead-channel

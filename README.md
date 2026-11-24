@@ -2,6 +2,7 @@
 ### *Off-Grid Wired Analog Cyberpunk Narrative Expansion* — **Complete 5-Part Voiced Campaign** (`Phase 0` + `Acts I–IV` + `3 RPG Endings`) · **100% Bilingual (`EN` & `ES`: `404` Studio Voice Lines + `15` Analog SFX)** · **100% Base Game `2.x`**
 
 [![License: MIT & Open Permissions](https://img.shields.io/badge/License-MIT%20%28100%25%20Open%20Permissions%29-brightgreen.svg)](LICENSE)
+[![Nexus Mods #39478](https://img.shields.io/badge/Nexus%20Mods-%2339478-da8e35.svg)](https://www.nexusmods.com/cyberpunk2077/mods/39478)
 [![YouTube 4K Official Trailer](https://img.shields.io/badge/YouTube-Official%204K%20Trailer-ff0000.svg)](https://youtu.be/taogYMiLWqQ)
 [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0%20Complete%204--Act%20Edition-fcee0a.svg)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v1.0.0)
 [![Cyberpunk 2077 2.x](https://img.shields.io/badge/Cyberpunk%202077-2.x%20Base%20Game%20%280%20ep1%29-00f0ff.svg)](#universal-compatibility)
@@ -10,6 +11,7 @@
 ![Dead Channel Header Banner](media/00_HEADER_NEXUS_1920x1080_EN.jpg)
 
 > **🌍 Navigation & Direct Downloads / Navegación y Descarga Directa (`v1.0.0`):**
+> - 🧩 **[Nexus Mods Page (`cyberpunk2077/mods/39478`)](https://www.nexusmods.com/cyberpunk2077/mods/39478)**
 > - 🎬 **[Watch the Official 4K Trailer on YouTube (`youtu.be/taogYMiLWqQ`)](https://youtu.be/taogYMiLWqQ)**
 > - 📦 **[Download `DeadChannel_v1.0.0.zip` (GitHub Release `v1.0.0`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v1.0.0)** — *Single Unified Bilingual Build (Full English & Full Spanish Voice-Over + Text Included)*
 > - 🇺🇸 **[English Documentation (Complete Campaign, Mechanics, Weapons & Install)](#english-documentation)**
@@ -91,7 +93,7 @@ Built from the ground up with isolated off-grid custom sectors blended seamlessl
   [RED4ext](https://github.com/WopsS/RED4ext) · [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) · [TweakXL](https://github.com/psiberx/cp2077-tweak-xl) · [Codeware](https://github.com/psiberx/cp2077-codeware) · [redscript](https://github.com/jac3km4/redscript) · [Audioware](https://github.com/cyb3rpsych0s1s/audioware) · [Cyber Engine Tweaks](https://github.com/maximegmd/CyberEngineTweaks)
 - **Installation:**
   1. Ensure all required frameworks listed above are installed and up to date.
-  2. Download **`DeadChannel_v1.0.0.zip`** from **[GitHub Releases (`v1.0.0`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v1.0.0)**.
+  2. Download **`DeadChannel_v1.0.0.zip`** from **[Nexus Mods #39478](https://www.nexusmods.com/cyberpunk2077/mods/39478)** or **[GitHub Releases (`v1.0.0`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v1.0.0)**.
   3. Install via **Vortex** / **Mod Organizer 2** or extract the contents of the `.zip` directly into your `Cyberpunk 2077` root directory (`archive/`, `bin/`, `r6/`).
   4. Play on any save once past the Prelude (`SceneTier == 1`): look for **`Dead Channel`** in your Journal or follow the native yellow GPS path to Watson / Kabuki.
 
@@ -159,6 +161,7 @@ cyberpunk2077-dead-channel/
 ## 1. Descripción General (`v1.0.0`)
 **Canal Muerto (`v1.0.0`)** (*Dead Channel*) es una expansión narrativa independiente y íntegramente doblada en **4 Actos + Fase 0** para el **Juego Base de Cyberpunk 2077 (`2.x`, sin requerir *Phantom Liberty* / cero dependencias `ep1`)**, inspirada libremente en *Neuromante* (1984) de William Gibson y la ciencia ficción ciberpunk analógica de los años 80.
 
+- **🧩 [Página en Nexus Mods (`cyberpunk2077/mods/39478`)](https://www.nexusmods.com/cyberpunk2077/mods/39478)**
 - **🎬 [Ver el Tráiler Oficial en 4K (YouTube)](https://youtu.be/taogYMiLWqQ)**
 - **📦 [Descargar `DeadChannel_v1.0.0.zip` en GitHub Releases (`v1.0.0`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v1.0.0)**
 
@@ -183,6 +186,6 @@ cyberpunk2077-dead-channel/
 
 ## 4. Instalación y Permisos Abiertos
 1. Instala por separado los frameworks *open-source* requeridos (**RED4ext**, **ArchiveXL**, **TweakXL**, **Codeware**, **redscript**, **Audioware** y **Cyber Engine Tweaks** — nunca van empaquetados en este `.zip`).
-2. Descarga **`DeadChannel_v1.0.0.zip`** desde **[GitHub Releases (`v1.0.0`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v1.0.0)** y extráelo en la carpeta raíz de **Cyberpunk 2077** (o instálalo con Vortex / Mod Organizer 2).
+2. Descarga **`DeadChannel_v1.0.0.zip`** desde **[Nexus Mods #39478](https://www.nexusmods.com/cyberpunk2077/mods/39478)** o **[GitHub Releases (`v1.0.0`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v1.0.0)** y extráelo en la carpeta raíz de **Cyberpunk 2077** (o instálalo con Vortex / Mod Organizer 2).
 3. En **Ajustes → Idioma** de Cyberpunk 2077 elige **Español** o **English** (Texto, Subtítulos y Voces) para disfrutar al instante del doblaje y textos completos en tu idioma.
 4. **Permisos 100 % Abiertos (`MIT License`):** Puedes estudiar, modificar, traducir y redistribuir libremente cualquier componente citando a `0utKast` y enlazando este repositorio.

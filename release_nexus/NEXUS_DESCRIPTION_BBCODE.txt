@@ -1,0 +1,110 @@
+[center][size=6][b]DEAD CHANNEL / CANAL MUERTO[/b][/size]
+[size=4][b]v1.0.0 — Complete 4-Act Wired Cyberpunk Narrative Expansion (Full English & Spanish Voices + UI)[/b][/size]
+[size=3][i]Phase 0 + Acts I–IV + 3 RPG Endings • 404 Custom Bilingual Voice Lines (202 EN + 202 ES) + 15 Analog SFX • 22 Analog CRT Dossiers • 440×440 Wired SimStim HUD • 5 Iconic Weapons • Active Combat Ally Sable • Base Game 2.x Compatible (0 Phantom Liberty / 0 ep1) • 100% Open Permissions[/i][/size]
+[size=3][b]Official 4K Trailer (YouTube):[/b] [url=https://youtu.be/taogYMiLWqQ]youtu.be/taogYMiLWqQ[/url]  •  [b]GitHub Open Source (MIT / Open Permissions):[/b] [url=https://github.com/0utKast/cyberpunk2077-dead-channel]github.com/0utKast/cyberpunk2077-dead-channel[/url][/size]
+
+[youtube]taogYMiLWqQ[/youtube][/center]
+
+[line]
+
+[size=5][b]WHAT IS DEAD CHANNEL? (ENGLISH)[/b][/size]
+[i]"The sky above the port was the color of television, tuned to a dead channel."[/i]
+
+[b]Dead Channel (v1.0.0)[/b] ([i]Canal Muerto[/i]) is a standalone, fully voiced 4-Act narrative expansion for [b]Cyberpunk 2077 (2.x Base Game — no Phantom Liberty DLC required)[/b], freely inspired by William Gibson's [i]Neuromancer[/i] (1984) and foundational 1980s analog cyberpunk fiction.
+
+Built from the ground up with isolated off-grid custom sectors blended cleanly into atmospheric Night City locations, Dead Channel strips away wireless netrunning inside blackout zones—forcing you onto ringing copper payphones, hardwired CCTV camera chains, green-phosphor 1984 CRT archives, monolithic cyberspace dataforts, and a coaxial [b]440×440 SimStim HUD[/b] shared live with your operative ally [b]Sable[/b].
+
+[line]
+
+[size=5][b]KEY FEATURES & WIRED-ANALOG SYSTEMS[/b][/size]
+[list]
+[*][b]True Wireless Blackout Corridors:[/b] Inside Grey Dock's off-grid blackout zone, mobile holocalls ([font=Courier New][T][/font]) and wireless quickhacks ([font=Courier New][TAB][/font]) are completely offline—relying on ringing copper landline payphones, hardwired junction switches, and direct tactical action.[/*]
+[*][b]Interactive 1984 Green-Phosphor Analog CRT Archive (22 Dossiers):[/b] Browse declassified pre-crash files in-world through a native Codeware monochrome CRT terminal accessible from Kabuki's [font=Courier New]1986-X[/font] Sarcophagus or the Act IV Core Switch—every unlocked dossier automatically syncs to your [b]Journal > Shards[/b].[/*]
+[*][b]Live Coaxial 440×440 SimStim Telemetry HUD:[/b] Persistent custom HUD interface displaying real-time objective link telemetry, Black ICE breach stages, turret status, and orbital/coastal extraction coordinates alongside Sable's signal without stealing movement or combat controls.[/*]
+[*][b]Hardwired CCTV Chains & Active Combat Ally (Sable):[/b] Hijack linked [font=Courier New]CAM-01 -> CAM-02[/font] surveillance feeds, override automated turrets or trip left coaxial breakers, detonate high-voltage capacitor traps, and fight alongside custom combat-ready ally [b]Sable[/b] across subterranean vault purges and an ivory penthouse dual boss fight ([b]8 custom unique NPCs[/b], [b]6 custom workspot loops[/b], and [b]38 custom CR2W entities[/b]).[/*]
+[*][b]100% Bilingual Full Voice-Over & Localization (English & Spanish in One Archive):[/b] Includes [b]404 original studio-mastered voice clips[/b] (202 English + 202 Spanish across 14 voiced characters with full Male V & Female V support) plus [b]15 custom analog SFX[/b], [b]667 localized EN/ES entries[/b], synchronized timed subtitles, localized speaker tags, Shards, SimStim labels, and an auto-detecting bilingual CET Studio overlay ([font=Courier New][UI: EN/ES][/font] toggleable live).[/*]
+[*][b]Native Yellow GPS Routing & Clean Replayability:[/b] Leads cleanly to the [font=Courier New]1986-X[/font] Magnetic Tape Archive Sarcophagus tucked under Kabuki's overpass in Watson; replay any completed act cleanly without duplicating eddies or iconic weapons.[/*]
+[/list]
+
+[line]
+
+[size=5][b]COMPLETE CAMPAIGN INCLUDED (PHASE 0 + ACTS I–IV + 3 RPG ENDINGS)[/b][/size]
+[list]
+[*][b]Entry Bridge — Kabuki 1986-X Magnetic Tape Archive Sarcophagus (Watson):[/b] Track down the pre-crash tape terminal via native yellow GPS map routing, inspect analog CRT dossiers, launch any campaign chapter, or replay acts cleanly once cleared.[/*]
+[*][b]Phase 0 — «Grey Dock & The Grid» (Vertical Slice Prologue):[/b] Step into a rain-drenched sealed alley under total wireless blackout. Answer Rime's cold signal through ringing copper coin payphones, recover the thermal pass and [i]Kuang-0[/i] diagnostic ROM inside [b]Coffin 44[/b] capsule hotel, and walk the monochrome [b]Grid (-320 m)[/b] cyberspace calibration span. [b]Reward:[/b] [font=Courier New]+1,200 E$[/font], XP & Iconic pistol [i]Kisaragi Needle[/i] ([font=Courier New]Lexington[/font]).[/*]
+[*][b]Act I — «The Broken Beacon, Back Freight Alley & Pale Nerve Clinic»:[/b] Meet bartender Vasko and black-jacket operative [b]Sable[/b] inside [i]The Broken Beacon[/i], fight past Goro & Mako in the rear freight yard with optional high-voltage copper capacitor relay sabotage ([font=Courier New][F][/font]), undergo [b]Dr. Koga's[/b] surgical scan revealing four erased hours, and negotiate the black contract with [b]Colonel Mercer[/b]. [b]Reward:[/b] [font=Courier New]+2,500 E$[/font], [font=Courier New]850 XP[/font] & Iconic tech pistol [i]Sable's Mirror[/i] ([font=Courier New]Kenshin[/font]).[/*]
+[*][b]Act II — «The Sensora Pyramid» (Control Room • Security Hall • Cryogenic Vault):[/b] Three-zone subterranean infiltration wired to Sable's [b]440×440 SimStim monitor[/b]. Sweep [font=Courier New]CAM-01 -> CAM-02[/font] closed-circuit feeds and shut down the Kuang-0 perimeter turret, survive the Geneva purge ambush fighting alongside Sable inside the Cryogenic Vault, and extract [b]Hex's 1984 ROM cartridge[/b] (Twist 1). [b]Reward:[/b] [font=Courier New]+3,200 E$[/font], [font=Courier New]1,100 XP[/font] & Iconic precision tech rifle [i]Hex's Firewall[/i] ([font=Courier New]M-179e Achilles[/font]).[/*]
+[*][b]Act III — «Solstice Orbital Spire & Ivory Villa Penthouse»:[/b] Debrief Colonel Mercer [b]200 kilometers above Earth[/b], descend by executive elevator into [b]Ivory Villa's[/b] timber-and-brass penthouse overlooking the skyline, confront [b]Third Elena Vane-Kuroda[/b], and battle [b]Kuro[/b] and the [b]Villa Sentinel[/b] side-by-side with Sable to seize the [b]Pre-Split Authentication Wedge[/b] (Twist 2). [b]Reward:[/b] [font=Courier New]+3,800 E$[/font], [font=Courier New]1,400 XP[/font] & Iconic katana [i]Ivory Edge[/i].[/*]
+[*][b]Act IV Finale — «The Deep Grid (-480 m) & The Ash Shore» (3 Quest-Yellow RPG Endings):[/b]
+• [i]Subzone 4A (The Deep Grid):[/i] Breach a monolithic cyberspace datafort past [b]3 physical Black ICE barriers[/b] with Hex's wedge, destroy or cut power to twin autonomous Black ICE turrets via the left coaxial breaker box, and face [b]Rime[/b] at the final firewall before stepping through the framed [b]Frontier Portal[/b].
+• [i]Subzone 4B (The Ash Shore):[/i] Emerge along Night City's fog-cloaked NW coastline to meet [b]Clara's memory echo[/b], enter the brutalist coastal concrete bunker housing [b]Mnemos[/b], and throw the [b]1984 Copper Knife Switch[/b] across [b]3 Quest-Yellow RPG endings[/b]: [b]Ending A: Synthesis[/b], [b]Ending B: Geneva Protocol[/b], or [b]Ending C: Anchor on the Shore[/b].
+[b]Reward:[/b] Unique Ending Keepsake Shard, [font=Courier New]+4,500 E$[/font], [font=Courier New]1,800 XP[/font] & Iconic tech revolver [i]Zero Frequency[/i] ([font=Courier New]Quasar[/font]).[/*]
+[/list]
+
+[line]
+
+[size=5][b]CUSTOM ICONIC WEAPONS & REWARDS[/b][/size]
+[list]
+[*][b]Kisaragi Needle[/b] ([i]Rare Iconic Power Pistol — Lexington[/i]): +20.0 Chemical Damage • +14% Crit Chance • -20% Reload Time ([i]Phase 0[/i]).[/*]
+[*][b]Sable's Mirror[/b] ([i]Epic Iconic Tech Pistol — Kenshin[/i]): +26.0 Electric Damage • +16% Crit Chance • -22% Reload Time ([i]Act I[/i]).[/*]
+[*][b]Hex's Firewall[/b] ([i]Legendary Iconic Tech Precision Rifle — Achilles[/i]): +32.0 Electric Damage • +18% Crit Chance • -22% Reload Time ([i]Act II[/i]).[/*]
+[*][b]Ivory Edge[/b] ([i]Legendary Iconic Katana[/i]): +34.0 Electric Damage • +40% Total Crit Chance (+20% base +20% iconic mod) • +0.25 Attacks/sec ([i]Act III[/i]).[/*]
+[*][b]Zero Frequency[/b] ([i]Legendary Iconic Tech Revolver — Quasar[/i]): +38.0 Electric Damage • +22% Crit Chance • -25% Reload Time ([i]Act IV Finale[/i]).[/*]
+[/list]
+
+[line]
+
+[size=5][b]WHEN DOES IT START? COMPATIBILITY, REQUIREMENTS & INSTALLATION[/b][/size]
+[list]
+[*][b]Safe for Existing Saves & New Games:[/b] Strictly guarded to stay dormant during Character Creation, Lifepath intros, and [i]The Rescue[/i]. Once in normal free-roam gameplay ([font=Courier New]SceneTier == 1[/font]), track [b]Dead Channel[/b] in your Journal or follow the native yellow GPS markers to the Kabuki underpass in Watson.[/*]
+[*][b]100% Base Game 2.x Compatible (Zero Phantom Liberty Required):[/b] Uses zero [font=Courier New]ep1[/font] paths or paid DLC assets, zero Cyberware/Cosmetic slots, and zero third-party asset packs.[/*]
+[/list]
+
+[b]Required Open-Source Core Frameworks[/b] (install separately—never bundled inside this archive):
+[list]
+[*][url=https://github.com/WopsS/RED4ext]RED4ext[/url][/*]
+[*][url=https://github.com/psiberx/cp2077-archive-xl]ArchiveXL[/url][/*]
+[*][url=https://github.com/psiberx/cp2077-tweak-xl]TweakXL[/url][/*]
+[*][url=https://github.com/psiberx/cp2077-codeware]Codeware[/url][/*]
+[*][url=https://github.com/jac3km4/redscript]redscript[/url][/*]
+[*][url=https://github.com/cyb3rpsych0s1s/audioware]Audioware[/url][/*]
+[*][url=https://github.com/maximegmd/CyberEngineTweaks]Cyber Engine Tweaks (CET)[/url][/*]
+[/list]
+
+[b]Installation & Switching Languages (EN / ES):[/b]
+[list=1]
+[*]Download [font=Courier New]DeadChannel_v1.0.0.zip[/font] from the [b]Files[/b] tab and install via [b]Vortex[/b] / [b]Mod Organizer 2[/b], or extract directly into your [font=Courier New]Cyberpunk 2077[/font] root folder ([font=Courier New]archive/[/font], [font=Courier New]bin/[/font], [font=Courier New]r6/[/font]).[/*]
+[*][b]Full English or Full Spanish in One Unified Package:[/b] Set Cyberpunk 2077 [b]Settings -> Language -> Text, Subtitles, and Voice-Over[/b] all to [b]English[/b] (or [b]Spanish / Español[/b]) to enjoy all 202 studio-voiced dialogue lines per language, timed subtitles, CRT dossiers, SimStim telemetry, Journal entries, and speaker labels in that language. CET's Studio panel also auto-detects language and adds a live [font=Courier New][UI: EN/ES][/font] toggle.[/*]
+[/list]
+
+[line]
+
+[center][size=6][b]EDICIÓN COMPLETA EN ESPAÑOL — CANAL MUERTO v1.0.0[/b][/size]
+[size=4][b]Expansión Narrativa Ciberpunk en 4 Actos + Fase 0 (Doblaje y Localización Completa ES / EN — Juego Base 2.x)[/b][/size]
+[size=3][b]Tráiler Oficial 4K (YouTube):[/b] [url=https://youtu.be/taogYMiLWqQ]youtu.be/taogYMiLWqQ[/url]  •  [b]Repositorio GitHub (MIT):[/b] [url=https://github.com/0utKast/cyberpunk2077-dead-channel]github.com/0utKast/cyberpunk2077-dead-channel[/url][/size][/center]
+
+[size=4][b]¿Qué es Canal Muerto / Dead Channel?[/b][/size]
+[i]"El cielo sobre el puerto tenía el color de un televisor sintonizado en un canal muerto."[/i]
+
+[b]Canal Muerto (v1.0.0)[/b] ([i]Dead Channel[/i]) es una expansión narrativa independiente y doblada al completo en [b]4 Actos + Fase 0[/b] para el [b]Juego Base de Cyberpunk 2077 (2.x — no requiere Phantom Liberty)[/b], inspirada libremente en [i]Neuromante[/i] (1984) de William Gibson y el ciberpunk analógico-cableado de los años 80. Combina sectores cerrados propios sin red inalámbrica con localizaciones atmosféricas de Night City, obligando a usar cabinas públicas de cobre, cámaras CCTV enlazadas, un terminal CRT de fósforo verde de 1984 con [b]22 expedientes[/b] y un monitor coaxial [b]SimStim de 440×440[/b] compartido con Sable.
+
+[size=4][b]Campaña Completa Incluida (Fase 0 + Actos I–IV + 3 Finales RPG)[/b][/size]
+[list]
+[*][b]Puente de Entrada (Watson / Kabuki):[/b] Sarcófago de Cinta Magnética [font=Courier New]1986-X[/font] bajo el viaducto con ruta GPS amarilla nativa y rejugabilidad limpia de cualquier acto sin duplicar recompensas.[/*]
+[*][b]Fase 0 — «Dársena Gris y La Rejilla» (-320 m):[/b] Corredor sellado bajo apagón inalámbrico real (sin holoteléfono [font=Courier New][T][/font] ni quickhacks [font=Courier New][TAB][/font]), cabinas de cobre con Escarcha, Hotel Cápsula Ataúd 44 y pasarela geométrica. Recompensa: [font=Courier New]+1.200 E$[/font], XP y pistola icónica [i]Aguja de Kisaragi[/i] ([font=Courier New]Lexington[/font]).[/*]
+[*][b]Acto I — «El Faro Roto, Callejón Trasero y Clínica Subterránea»:[/b] Reservado de [i]El Faro Roto[/i] con Vasko y Sable, emboscada con sabotaje opcional del relé de condensador en el patio ([font=Courier New][F][/font]), escáner quirúrgico del Dr. Koga (las 4 horas borradas) y contrato con el Coronel Mercer. Recompensa: [font=Courier New]+2.500 E$[/font], [font=Courier New]850 XP[/font] y pistola icónica [i]Espejo de Sable[/i] ([font=Courier New]Kenshin[/font]).[/*]
+[*][b]Acto II — «La Pirámide Sensora»:[/b] Infiltración en 3 zonas (Sala Técnica, Galería de Seguridad y Bóveda Criogénica) con visor SimStim 440×440 junto a Sable, circuito cerrado CAM-01 -> CAM-02 y apagado de torreta Kuang-0, combate contra la purga de Ginebra junto a Sable y extracción del cartucho ROM de Hex. Recompensa: [font=Courier New]+3.200 E$[/font], [font=Courier New]1.100 XP[/font] y fusil icónico [i]Cortafuegos de Hex[/i] ([font=Courier New]Achilles[/font]).[/*]
+[*][b]Acto III — «Aguja Solsticio y Villa Marfil»:[/b] Plataforma orbital a 200 km de altitud con Mercer, descenso en ascensor ejecutivo al ático de Villa Marfil, confrontación con Tercera Elena y duelo doble codo con codo con Sable frente a Kuro y el Centinela para extraer la Cuña Pre-Escisión. Recompensa: [font=Courier New]+3.800 E$[/font], [font=Courier New]1.400 XP[/font] y katana icónica [i]Filo de Marfil[/i].[/*]
+[*][b]Acto IV Final — «La Rejilla Profunda (-480 m) y La Orilla de Ceniza» (3 Finales RPG):[/b] Fortaleza ciberespacial monolítica con 3 barreras físicas de Hielo Negro, 2 torretas autónomas (destruibles o desconectables desde la caja coaxial izquierda), duelo final con Escarcha ante el Portal de la Frontera, eco de Clara entre la niebla costera y el Conmutador de Núcleo de 1984 junto a Mnemos con [b]3 finales RPG en amarillo[/b] ([i]Síntesis[/i], [i]Protocolo Ginebra[/i] o [i]Ancla en la Orilla[/i]). Recompensa: Esquirla conmemorativa, [font=Courier New]+4.500 E$[/font], [font=Courier New]1.800 XP[/font] y revólver tecnológico icónico [i]Frecuencia Cero[/i] ([font=Courier New]Quasar[/font]).[/*]
+[/list]
+
+[size=4][b]Doblaje Completo, Instalación y Permisos[/b][/size]
+[list=1]
+[*]Instala por separado los frameworks open-source requeridos ([b]RED4ext, ArchiveXL, TweakXL, Codeware, redscript, Audioware y Cyber Engine Tweaks[/b]; nunca van incluidos en el ZIP).[/*]
+[*]Extrae [font=Courier New]DeadChannel_v1.0.0.zip[/font] en la raíz de [b]Cyberpunk 2077[/b] (o instálalo con Vortex / MO2). El archivo único incluye los [b]202 clips de voz en español + 202 en inglés[/b] (para V femenino y masculino) y [b]667 claves localizadas[/b]: selecciona Español o English en Texto, Subtítulos y Voces dentro del juego para cambiar de idioma al instante.[/*]
+[/list]
+
+[line]
+
+[size=5][b]OPEN PERMISSIONS & CREDITS / PERMISOS ABIERTOS Y CRÉDITOS[/b][/size]
+Released under the [b]MIT License & 100% Open Modding Permissions[/b]: you are completely free to modify, study, reuse assets, translate, and redistribute this mod with attribution to [b]0utKast[/b] ([url=https://github.com/0utKast/cyberpunk2077-dead-channel]GitHub Repository[/url]). Built with community open-source tools by [b]WolvenKit Team & REDModding[/b], [b]WopsS[/b] (RED4ext), [b]psiberx[/b] (ArchiveXL / TweakXL / Codeware), [b]jac3km4[/b] (redscript), [b]yamashi & maximegmd[/b] (Cyber Engine Tweaks), [b]cyb3rpsych0s1s / Roms1383[/b] (Audioware), ElevenLabs + FFmpeg (original EN/ES voice acting, analog SFX & trailer score), and [b]CD Projekt RED[/b] (Cyberpunk 2077 2.x Base Game).
