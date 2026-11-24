@@ -1,0 +1,27 @@
+{
+  "slug": "dead_channel",
+  "archive_name": "DeadChannel",
+  "name_en": "Dead Channel",
+  "name_es": "Canal Muerto",
+  "author": "0utKast",
+  "version": "1.0.0",
+  "game": "cyberpunk2077",
+  "requires_phantom_liberty": false,
+  "license": "Open Permissions (Free to modify, reuse assets, translate, and redistribute with credit)",
+  "features": {
+    "tweaks": true,
+    "redscript": true,
+    "cet": true,
+    "archive": true,
+    "audioware": true
+  },
+  "frameworks_required": [
+    "RED4ext",
+    "ArchiveXL",
+    "TweakXL",
+    "Codeware",
+    "redscript",
+    "Audioware",
+    "Cyber Engine Tweaks"
+  ]
+}

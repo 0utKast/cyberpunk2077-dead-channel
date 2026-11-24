@@ -1,0 +1,8 @@
+# Canal Muerto / Dead Channel — ArchiveXL Manifest
+journal:
+  - dead_channel\journal\dead_channel.journal
+localization:
+  onscreens:
+    en-us: dead_channel\localization\en-us.json
+    es-es: dead_channel\localization\es-es.json
+    es-mx: dead_channel\localization\es-es.json

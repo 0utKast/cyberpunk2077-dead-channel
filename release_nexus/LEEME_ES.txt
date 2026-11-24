@@ -1,0 +1,52 @@
+Canal Muerto / Dead Channel (v1.0.0 — Edición Completa Actos I–IV + Localización Bilingüe Completa ES / EN)
+Autor: 0utKast
+Compatibilidad: Cyberpunk 2077 2.x — 100 % Juego Base (no requiere Phantom Liberty / cero dependencias ep1)
+Frameworks base requeridos: RED4ext, ArchiveXL, TweakXL, Codeware, redscript, Audioware, Cyber Engine Tweaks
+
+DESCRIPCION GENERAL:
+Canal Muerto es una expansión narrativa independiente de ciberpunk analógico-cableado para Cyberpunk 2077 que combina sectores aislados fuera de red con localizaciones atmosféricas de Night City, inspirada libremente en Neuromante (1984) de William Gibson y la ciencia ficción fundacional de los años 80.
+
+CAMPAÑA COMPLETA (FASE 0 + ACTOS I–IV + 3 FINALES RPG):
+- Puente de entrada en Watson (Kabuki): Sarcófago de Cinta Magnética 1986-X bajo el viaducto con ruta GPS amarilla nativa en mapa, 22 expedientes analógicos CRT desbloqueables (legibles en terminal y sincronizados con Diario > Pinchos) y rejugabilidad completa de los Actos I–IV sin duplicar recompensas.
+- Fase 0 (Dársena Gris y La Rejilla): Corredor sellado sin red inalámbrica (sin holoteléfono [T] ni quickhacks [TAB]), cabinas públicas con Escarcha, Hotel Cápsula Ataúd 44, sala geométrica La Rejilla, +1.200 €$, XP y pistola icónica «Aguja de Kisaragi» (Lexington).
+- Acto I (El Faro Roto, Callejón Trasero y Clínica Subterránea): Encuentro con Vasko y Sable en «El Faro Roto», emboscada con sabotaje opcional mediante condensador de alta tensión en el patio de carga, exploración quirúrgica del Dr. Koga (las 4 horas borradas), contrato con el Coronel Mercer, +2.500 €$, 850 XP y pistola icónica «Espejo de Sable».
+- Acto II (La Pirámide Sensora): Infiltración en tres zonas (Sala Técnica, Galería de Seguridad y Bóveda Criogénica), monitor SimStim cableado 440x440 con Sable, circuito cerrado CCTV CAM-01 / CAM-02 y apagado de la torreta Kuang-0, combate contra el escuadrón de purga de Ginebra junto a Sable, revelación del cartucho ROM de Hex (Giro #1), +3.200 €$, 1.100 XP y fusil icónico «Cortafuegos de Hex».
+- Acto III (Aguja Solsticio y Villa Marfil): Plataforma orbital a 200 km con el Coronel Mercer, descenso por ascensor ejecutivo a Villa Marfil, confrontación con Tercera Elena y duelo doble contra Kuro y el Centinela junto a Sable, extracción de la Cuña Pre-Escisión (Giro #2), +3.800 €$, 1.400 XP y katana icónica «Filo de Marfil».
+- Acto IV Final (La Rejilla Profunda y La Orilla de Ceniza + 3 Finales RPG):
+  * Subzona 4A (La Rejilla Profunda, -480 m): Fortaleza monolítica ciberespacial con 3 barreras físicas de Hielo Negro rotas con la cuña de Hex, 2 torretas autónomas (destruibles o desconectables desde la caja coaxial izquierda) y confrontación final con Escarcha ante el Portal de la Frontera.
+  * Subzona 4B (La Orilla de Ceniza): Costa NW bajo niebla densa fuera de Night City con el eco de Clara, búnker brutalista de hormigón armado frente al mar con Mnemos y el Conmutador de Núcleo de 1984 con 3 finales RPG distintos (Final A: Síntesis, Final B: Protocolo Ginebra, Final C: Ancla en la Orilla), esquirla conmemorativa según el final, +4.500 €$, 1.800 XP y revólver tecnológico icónico «Frecuencia Cero» (Quasar).
+
+LANZAMIENTO v1.0.0 (PRIMERA VERSION PUBLICA):
+- Consolidación de la campaña completa en 4 actos (Fase 0 + Actos I–IV + 3 finales RPG), doblaje y localización integral ES/EN (404 clips de voz + 15 efectos SFX, 667 entradas localizadas), 22 expedientes CRT analógicos, visor SimStim 440x440 en vivo, barrido completo anti-Arasaka y cimentación final de Acto I y La Rejilla Profunda / Portal de la Frontera.
+- Repositorio público de código y documentación en GitHub (https://github.com/0utKast/cyberpunk2077-dead-channel) con tráiler oficial 4K (https://youtu.be/taogYMiLWqQ).
+
+NOVEDADES EN v0.7.3:
+- Pulido de colocación en Acto I: sustituida la postura al sentarse frente a Sable en «El Faro Roto» de apoyo sobre mesa a postura relajada con manos sobre el regazo (`sit_chair_lean_back`) y desplazado/orientado el asiento (`1637.74, -794.71`, yaw `-63.00`) para evitar todo cruce con el cuenco y las botellas; reubicado el conmutador de relé de cobre del callejón trasero (`dc_alley_hardwire_box.ent`) fuera del bordillo bajo sobre el pavimento liso (`-1672.50, 2385.75, 18.22`).
+- Cimentación arquitectónica en La Rejilla Profunda (Acto IV) y Fase 0: sustituidas las plataformas escalonadas huecas por losas ciberespaciales monolíticas continuas (`mikoshi_cs_prison_archi_platform_a.mesh` en `Z = -480.00 / -479.99` a lo largo de `Y = 2015.6..2108.0`, y `Z = -320.00` en Fase 0) eliminando toda flotación en barreras tácticas, caja de corte coaxial y torretas de Hielo Negro; añadido plinto negro bajo los nodos de las Puertas 1/2/3 (`dc_grid_ice_node.ent`); cimentado el Portal de la Frontera (`dc_grid_core_portal.ent`) sobre plaza norte ampliada con plintos, umbral inferior, dintel superior, velo azul traslúcido centrado y pantalla encajada sobre el pedestal.
+
+NOVEDADES EN v0.7.2:
+- Barrido completo anti-Arasaka en escenarios, enemigos e interfaz: ocultación dinámica con paneles y consolas 1984 en el pasillo del Acto III (Aguja Solsticio) y la Galería del Acto II (columna roja y rótulos luminosos superiores) sin alterar sectores vanilla; sustitución de carteles HUD de «ENTERING A NEW AREA», minimapa y ocultación del emblema de Arasaka en todas las zonas fuera de red; reasignación de los guardias de Ginebra, el Centinela y Kuro a Factions.UnaffiliatedCorpo con uniformes sin emblemas de Arasaka (incluidos Kuro enmascarado negro propio y chaqueta negro mate en Sable) y limpieza de la descripción de «Filo de Marfil».
+- Corregido el visor SimStim 440x440 congelado tras salir de las cámaras CCTV (las instancias secundarias de QuestTrackerGameController ya no desvinculan el HUD principal), ajustado el anclaje derecho de [COAX 1984] y desplazado/compactado el visor para evitar solapes con objetivos de 3 líneas.
+- Mejoras estructurales y de encuadre: eliminada la puerta sobrante mal encajada en la Sala Técnica del Acto II (enlazando directamente el umbral abierto real), reducido el deslumbramiento de puertas, corregida la posición del sillón quirúrgico de Koga para enfocar sin obstrucciones al doctor, añadida luz cálida en la sala de Mercer, desplazada Sable al nuevo panel orbital en Acto III, reorientada la terminal de retorno en la Orilla de Ceniza mirando al búnker y protegida la precarga orbital contra conmutaciones repetidas.
+
+NOVEDADES EN v0.7.1:
+- Corregido el color de opciones en los menús de diálogo del Acto IV y del Terminal 1986-X: las preguntas informativas/opcionales ahora aparecen en AZUL antes de elegirlas (desapareciendo tras preguntarlas) en lugar de en amarillo, reservando el AMARILLO únicamente para las acciones principales de avance y las tres decisiones finales del Conmutador 1984 (y cambiando a AZUL la rejugada del Acto IV una vez completado).
+- Completada la localización bilingüe al 100 % en inglés (en-us) y español (es-es): más de 640 claves localizadas, 202 líneas de voz dobladas por idioma (404 clips de voz + 15 efectos SFX), subtítulos sincronizados, HUD SimStim, interfaz CRT completa, nombres de hablantes, marcadores/avisos y panel de Estudio CET con detección automática de idioma y conmutador manual ES/EN.
+
+COMO JUGAR LA VERSION EN INGLES:
+En Ajustes -> Idioma de Cyberpunk 2077 selecciona English en Texto, Subtítulos y Voces para jugar la campaña completa con doblaje, textos, diario, terminales CRT y visor SimStim en inglés (o vuelve a Español para jugarla en español).
+
+INSTALACION:
+1. Instala por separado los frameworks open-source requeridos (RED4ext, ArchiveXL, TweakXL, Codeware, redscript, Audioware y Cyber Engine Tweaks — nunca van incluidos dentro de este ZIP).
+2. Extrae el contenido de este ZIP en la carpeta raíz de Cyberpunk 2077 (o instálalo mediante Vortex / Mod Organizer 2).
+
+PERMISOS Y CREDITOS:
+Permisos 100 % Abiertos (Open Permissions): Puedes modificar, reutilizar activos, traducir y redistribuir este mod libremente manteniendo la atribución de autoría.
+Desarrollado con herramientas open-source de la comunidad de Cyberpunk 2077:
+- WolvenKit y WolvenKit CLI (WolvenKit Team y comunidad REDModding)
+- RED4ext (WopsS y colaboradores)
+- ArchiveXL, TweakXL y Codeware (psiberx)
+- redscript y redscript-cli (jac3km4)
+- Cyber Engine Tweaks (yamashi, maximegmd y colaboradores)
+- Audioware (cyb3rpsych0s1s / Roms1383)
+- Voces bilingües originales (ES y EN) y SFX diseñados con ElevenLabs Voice Design / TTS / Sound Generation y masterizados con FFmpeg.

@@ -1,0 +1,19 @@
+# Compiled / binary archives, audio streams, & distribution ZIPs (published in GitHub Releases)
+*.archive
+*.ogg
+*.wav
+*.mp3
+*.zip
+*.rar
+*.7z
+
+# Python / OS / Env artifacts
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db

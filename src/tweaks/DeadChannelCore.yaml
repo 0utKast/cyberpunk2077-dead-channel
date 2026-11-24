@@ -1,0 +1,357 @@
+# Canal Muerto / Dead Channel — TweakXL Core Definitions (Base Game 2.x)
+
+# ---------------------------------------------------------------------------
+# Marcador de Misión (Mapa del Mundo + Minimapa + 3D)
+# ---------------------------------------------------------------------------
+
+Mappins.DeadChannelQuestMappin:
+  $base: Mappins.QuestStaticMappinDefinition
+  showInWorld: true
+  showOnMap: true
+  showOnMinimap: true
+  visibilityRange: 100000.0
+  possibleVariants:
+    - Mappins.DefaultQuestVariant
+
+# ---------------------------------------------------------------------------
+# Fase 0: Pase Térmico, Cartucho ROM «Kuang-0» y Pistola Icónica «Aguja de Kisaragi»
+# ---------------------------------------------------------------------------
+
+Items.DeadChannel_ThermalPass:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_pass_name
+  localizedDescription: LocKey#dc_item_pass_desc
+  quality: Quality.Rare
+  tags:
+    - !append-once Quest
+
+Items.DeadChannel_DiagRomCartridge:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_rom_name
+  localizedDescription: LocKey#dc_item_rom_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once Quest
+
+Items.DeadChannelLexingtonAbility:
+  $base: Items.IconicWeaponModAbilityBase
+  UIData:
+    $type: gamedataGameplayLogicPackageUIData_Record
+    localizedDescription: LocKey#dc_weapon_needle_ability
+
+Items.DeadChannelLexingtonIconicMod:
+  $base: Items.IconicWeaponModBase
+  OnAttach:
+    - Items.DeadChannelLexingtonAbility
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.ChemicalDamage
+      value: 20.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.CritChance
+      value: 14.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Multiplier
+      statType: BaseStats.ReloadTime
+      value: 0.80
+
+Items.Preset_Lexington_DeadChannel:
+  $base: Items.Preset_Lexington_Default
+  displayName: LocKey#dc_weapon_needle_name
+  localizedDescription: LocKey#dc_weapon_needle_desc
+  quality: Quality.Rare
+  tags:
+    - !append-once IconicWeapon
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.IsItemIconic
+      value: 1.0
+  slotPartListPreset:
+    - !append-once
+      $type: gamedataSlotItemPartPreset_Record
+      slot: AttachmentSlots.IconicWeaponModLegendary
+      itemPartPreset: Items.DeadChannelLexingtonIconicMod
+
+# ---------------------------------------------------------------------------
+# Acto I (Dársena Gris): Llave de Relé, Cinta Sensora y Pistola Icónica «Espejo de Sable»
+# ---------------------------------------------------------------------------
+
+Items.DeadChannel_AlleyRelayKey:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_relaykey_name
+  localizedDescription: LocKey#dc_item_relaykey_desc
+  quality: Quality.Rare
+  tags:
+    - !append-once Quest
+
+Items.DeadChannel_SensoraTape:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_sensoratape_name
+  localizedDescription: LocKey#dc_item_sensoratape_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once Quest
+
+Items.DeadChannelKenshinAbility:
+  $base: Items.IconicWeaponModAbilityBase
+  UIData:
+    $type: gamedataGameplayLogicPackageUIData_Record
+    localizedDescription: LocKey#dc_weapon_mirror_ability
+
+Items.DeadChannelKenshinIconicMod:
+  $base: Items.IconicWeaponModBase
+  OnAttach:
+    - Items.DeadChannelKenshinAbility
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.ElectricDamage
+      value: 26.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.CritChance
+      value: 16.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Multiplier
+      statType: BaseStats.ReloadTime
+      value: 0.78
+
+Items.Preset_Kenshin_DeadChannel:
+  $base: Items.Preset_Kenshin_Default
+  displayName: LocKey#dc_weapon_mirror_name
+  localizedDescription: LocKey#dc_weapon_mirror_desc
+  quality: Quality.Epic
+  tags:
+    - !append-once IconicWeapon
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.IsItemIconic
+      value: 1.0
+  slotPartListPreset:
+    - !append-once
+      $type: gamedataSlotItemPartPreset_Record
+      slot: AttachmentSlots.IconicWeaponModLegendary
+      itemPartPreset: Items.DeadChannelKenshinIconicMod
+
+# ---------------------------------------------------------------------------
+# Acto II (Pirámide Sensora): Cartucho ROM de Hex, Llave Sensora y Rifle Icónico «Cortafuegos de Hex»
+# ---------------------------------------------------------------------------
+
+Items.DeadChannel_HexRomCartridge:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_hexrom_name
+  localizedDescription: LocKey#dc_item_hexrom_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once Quest
+
+Items.DeadChannel_SensoraOverrideKey:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_sensora_key_name
+  localizedDescription: LocKey#dc_item_sensora_key_desc
+  quality: Quality.Epic
+  tags:
+    - !append-once Quest
+
+Items.DeadChannelAchillesAbility:
+  $base: Items.IconicWeaponModAbilityBase
+  UIData:
+    $type: gamedataGameplayLogicPackageUIData_Record
+    localizedDescription: LocKey#dc_weapon_firewall_ability
+
+Items.DeadChannelAchillesIconicMod:
+  $base: Items.IconicWeaponModBase
+  OnAttach:
+    - Items.DeadChannelAchillesAbility
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.ElectricDamage
+      value: 32.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.CritChance
+      value: 18.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Multiplier
+      statType: BaseStats.ReloadTime
+      value: 0.78
+
+Items.Preset_Achilles_DeadChannel:
+  $base: Items.Preset_Achilles_Default
+  displayName: LocKey#dc_weapon_firewall_name
+  localizedDescription: LocKey#dc_weapon_firewall_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once IconicWeapon
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.IsItemIconic
+      value: 1.0
+  slotPartListPreset:
+    - !append-once
+      $type: gamedataSlotItemPartPreset_Record
+      slot: AttachmentSlots.IconicWeaponModLegendary
+      itemPartPreset: Items.DeadChannelAchillesIconicMod
+
+# ---------------------------------------------------------------------------
+# Acto III (Aguja Solsticio y Villa Marfil): Pases, Cuña Pre-Escisión y Katana Icónica «Filo de Marfil»
+# ---------------------------------------------------------------------------
+
+Items.DeadChannel_SolsticePass:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_solstice_pass_name
+  localizedDescription: LocKey#dc_item_solstice_pass_desc
+  quality: Quality.Epic
+  tags:
+    - !append-once Quest
+
+Items.DeadChannel_IvorySealKey:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_ivory_key_name
+  localizedDescription: LocKey#dc_item_ivory_key_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once Quest
+
+Items.DeadChannelKatanaAbility:
+  $base: Items.IconicWeaponModAbilityBase
+  UIData:
+    $type: gamedataGameplayLogicPackageUIData_Record
+    localizedDescription: LocKey#dc_weapon_ivory_katana_ability
+
+Items.DeadChannelKatanaIconicMod:
+  $base: Items.IconicMeleeWeaponModBase
+  OnAttach:
+    - Items.DeadChannelKatanaAbility
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.ElectricDamage
+      value: 34.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.CritChance
+      value: 20.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.AttacksPerSecond
+      value: 0.25
+
+Items.Preset_Katana_DeadChannel:
+  $base: Items.Preset_Katana_Arasaka_2020
+  displayName: LocKey#dc_item_ivory_katana_name
+  localizedDescription: LocKey#dc_item_ivory_katana_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once IconicWeapon
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.IsItemIconic
+      value: 1.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.CritChance
+      value: 20.0
+  slotPartListPreset:
+    - !append-once
+      $type: gamedataSlotItemPartPreset_Record
+      slot: AttachmentSlots.IconicMeleeWeaponMod1
+      itemPartPreset: Items.DeadChannelKatanaIconicMod
+
+# ---------------------------------------------------------------------------
+# Acto IV (La Orilla de Ceniza): Reliquias de Desenlace y Pistola Icónica «Frecuencia Cero»
+# ---------------------------------------------------------------------------
+
+Items.DeadChannel_Relic_Synthesis:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_relic_synth_name
+  localizedDescription: LocKey#dc_item_relic_synth_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once Quest
+
+Items.DeadChannel_Relic_Geneva:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_relic_geneva_name
+  localizedDescription: LocKey#dc_item_relic_geneva_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once Quest
+
+Items.DeadChannel_Relic_AshShore:
+  $base: Items.q001_netrunner_software_shard
+  displayName: LocKey#dc_item_relic_shore_name
+  localizedDescription: LocKey#dc_item_relic_shore_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once Quest
+
+Items.DeadChannelQuasarAbility:
+  $base: Items.IconicWeaponModAbilityBase
+  UIData:
+    $type: gamedataGameplayLogicPackageUIData_Record
+    localizedDescription: LocKey#dc_weapon_zerofreq_ability
+
+Items.DeadChannelQuasarIconicMod:
+  $base: Items.IconicWeaponModBase
+  OnAttach:
+    - Items.DeadChannelQuasarAbility
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.ElectricDamage
+      value: 38.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.CritChance
+      value: 22.0
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Multiplier
+      statType: BaseStats.ReloadTime
+      value: 0.75
+
+Items.Preset_Quasar_DeadChannel:
+  $base: Items.Preset_Quasar_Default
+  displayName: LocKey#dc_weapon_zerofreq_name
+  localizedDescription: LocKey#dc_weapon_zerofreq_desc
+  quality: Quality.Legendary
+  tags:
+    - !append-once IconicWeapon
+  statModifiers:
+    - !append-once
+      $type: gamedataConstantStatModifier_Record
+      modifierType: Additive
+      statType: BaseStats.IsItemIconic
+      value: 1.0
+  slotPartListPreset:
+    - !append-once
+      $type: gamedataSlotItemPartPreset_Record
+      slot: AttachmentSlots.IconicWeaponModLegendary
+      itemPartPreset: Items.DeadChannelQuasarIconicMod

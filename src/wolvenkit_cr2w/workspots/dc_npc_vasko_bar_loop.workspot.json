@@ -1,0 +1,2682 @@
+{
+  "Header": {
+    "WolvenKitVersion": "9.1.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "ExportedDateTime": "2026-11-23T18:02:39.2294720Z",
+    "DataType": "CR2W",
+    "ArchiveFileName": "base\\workspots\\bar\\ground\\generic__stand_glass__clean__01.workspot"
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "workWorkspotResource",
+      "additionalAnimDatabases": [],
+      "animFeatures": [
+        {
+          "$type": "animAnimFeatureEntry",
+          "className": {
+            "$type": "CName",
+            "$storage": "string",
+            "$value": "animAnimFeatureUpdateWorkspot"
+          },
+          "debugEnabled": 0,
+          "forceAllocate": 0,
+          "name": {
+            "$type": "CName",
+            "$storage": "string",
+            "$value": "UpdateWorkspot"
+          }
+        }
+      ],
+      "cookingPlatform": "PLATFORM_PC",
+      "hackAlwaysSample": 0,
+      "hasMixerSlot": 0,
+      "isPaused": 0,
+      "jsonFilesDirectory": "",
+      "nodesToInit": [
+        {
+          "HandleId": "0",
+          "Data": {
+            "$type": "animAnimNode_Root",
+            "debugName": {
+              "$type": "CName",
+              "$storage": "string",
+              "$value": "None"
+            },
+            "id": 4294967295,
+            "nodes": [
+              {
+                "HandleId": "1",
+                "Data": {
+                  "$type": "animAnimNode_Output",
+                  "debugName": {
+                    "$type": "CName",
+                    "$storage": "string",
+                    "$value": "None"
+                  },
+                  "id": 4294967295,
+                  "node": {
+                    "$type": "animPoseLink",
+                    "node": {
+                      "HandleId": "2",
+                      "Data": {
+                        "$type": "animAnimNode_WorkspotHub",
+                        "additionalLinkIds": [
+                          {
+                            "$type": "workWorkEntryId",
+                            "id": 170
+                          },
+                          {
+                            "$type": "workWorkEntryId",
+                            "id": 130
+                          }
+                        ],
+                        "additionalLinks": [
+                          {
+                            "$type": "animPoseLink",
+                            "node": null
+                          },
+                          {
+                            "$type": "animPoseLink",
+                            "node": null
+                          }
+                        ],
+                        "animLoopEventName": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "None"
+                        },
+                        "debugName": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "None"
+                        },
+                        "emotionalExpression": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "None"
+                        },
+                        "eventFilterType": "Default",
+                        "facialIdleFemaleAnimation": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "idle__neutral__female"
+                        },
+                        "facialIdleKey_FemaleAnimation": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "None"
+                        },
+                        "facialIdleKey_MaleAnimation": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "None"
+                        },
+                        "facialIdleMaleAnimation": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "idle__neutral__male"
+                        },
+                        "facialKeyWeight": 1,
+                        "id": 4294967295,
+                        "isCoverHubHack": 0,
+                        "mainEmotionalState": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "None"
+                        },
+                        "poseInfoLogger": null,
+                        "visAxes": 0,
+                        "visMask": null,
+                        "visNames": 0,
+                        "visPostPose": 0,
+                        "visPostPoseColor": {
+                          "$type": "Color",
+                          "Alpha": 0,
+                          "Blue": 0,
+                          "Green": 0,
+                          "Red": 0
+                        },
+                        "visPrePose": 0,
+                        "visPrePoseColor": {
+                          "$type": "Color",
+                          "Alpha": 0,
+                          "Blue": 0,
+                          "Green": 0,
+                          "Red": 0
+                        },
+                        "visRigPartMask": {
+                          "$type": "CName",
+                          "$storage": "string",
+                          "$value": "None"
+                        },
+                        "visWhenActive": 0
+                      }
+                    }
+                  },
+                  "poseInfoLogger": null,
+                  "visAxes": 0,
+                  "visMask": null,
+                  "visNames": 0,
+                  "visPostPose": 0,
+                  "visPostPoseColor": {
+                    "$type": "Color",
+                    "Alpha": 0,
+                    "Blue": 0,
+                    "Green": 0,
+                    "Red": 0
+                  },
+                  "visPrePose": 0,
+                  "visPrePoseColor": {
+                    "$type": "Color",
+                    "Alpha": 0,
+                    "Blue": 0,
+                    "Green": 0,
+                    "Red": 0
+                  },
+                  "visRigPartMask": {
+                    "$type": "CName",
+                    "$storage": "string",
+                    "$value": "None"
+                  },
+                  "visWhenActive": 0
+                }
+              }
+            ],
+            "outputNode": {
+              "$type": "animPoseLink",
+              "node": null
+            },
+            "poseInfoLogger": null,
+            "visAxes": 0,
+            "visMask": null,
+            "visNames": 0,
+            "visPostPose": 0,
+            "visPostPoseColor": {
+              "$type": "Color",
+              "Alpha": 0,
+              "Blue": 0,
+              "Green": 0,
+              "Red": 0
+            },
+            "visPrePose": 0,
+            "visPrePoseColor": {
+              "$type": "Color",
+              "Alpha": 0,
+              "Blue": 0,
+              "Green": 0,
+              "Red": 0
+            },
+            "visRigPartMask": {
+              "$type": "CName",
+              "$storage": "string",
+              "$value": "None"
+            },
+            "visWhenActive": 0
+          }
+        },
+        {
+          "HandleRefId": "1"
+        },
+        {
+          "HandleRefId": "2"
+        }
+      ],
+      "oneFrameToggle": 0,
+      "rootNode": {
+        "HandleRefId": "0"
+      },
+      "staticCommandsRig": {
+        "DepotPath": {
+          "$type": "ResourcePath",
+          "$storage": "uint64",
+          "$value": "0"
+        },
+        "Flags": "Default"
+      },
+      "timeDeltaMultiplier": 1,
+      "useAnimCommands": 0,
+      "useAnimCommandsForCrowd": 0,
+      "useAnimStaticCommands": 0,
+      "useLunaticMode": 0,
+      "variables": {
+        "HandleId": "3",
+        "Data": {
+          "$type": "animAnimVariableContainer",
+          "boolVariables": [],
+          "floatVariables": [],
+          "intVariables": [],
+          "quaternionVariables": [],
+          "transformVariables": [],
+          "vectorVariables": []
+        }
+      },
+      "workspotTree": {
+        "HandleId": "4",
+        "Data": {
+          "$type": "workWorkspotTree",
+          "animGraphSlotName": {
+            "$type": "CName",
+            "$storage": "string",
+            "$value": "WORKSPOT"
+          },
+          "autoTransitionBlendTime": 1,
+          "blacklistVisualTags": {
+            "$type": "redTagList",
+            "tags": [
+              {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "Chubby"
+              },
+              {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "Fat"
+              }
+            ]
+          },
+          "blendOutTime": 0,
+          "censorshipFlags": "0",
+          "customTransitionAnims": [
+            {
+              "$type": "workTransitionAnim",
+              "idleA": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__2h_on_sides__01"
+              },
+              "idleB": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+              },
+              "transitionAtoB": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__2h_on_sides__01__to__stand_bar_lean0__2h_on_bar_wide__01__turn0__01"
+              },
+              "transitionBtoA": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand_bar_lean0__2h_on_bar_wide__01__to__stand__2h_on_sides__01__turn0__01"
+              }
+            },
+            {
+              "$type": "workTransitionAnim",
+              "idleA": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__2h_on_sides__01"
+              },
+              "idleB": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__lh_glass_rh_rag__01"
+              },
+              "transitionAtoB": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__2h_on_sides__01__to__stand__lh_glass_rh_rag__01__turn0__01"
+              },
+              "transitionBtoA": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__lh_glass_rh_rag__01__to__stand__2h_on_sides__01__turn0__01"
+              }
+            },
+            {
+              "$type": "workTransitionAnim",
+              "idleA": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+              },
+              "idleB": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__lh_glass_rh_rag__01"
+              },
+              "transitionAtoB": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand_bar_lean0__2h_on_bar_wide__01__to__stand__lh_glass_rh_rag__01__turn0__01"
+              },
+              "transitionBtoA": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "stand__lh_glass_rh_rag__01__to__stand_bar_lean0__2h_on_bar_wide__01__turn0__01"
+              }
+            }
+          ],
+          "disableAutoAnimsetGeneraion": 0,
+          "dontInjectWorkspotGraph": 0,
+          "finalAnimsets": [
+            {
+              "$type": "workWorkspotAnimsetEntry",
+              "animations": {
+                "$type": "animAnimSetup",
+                "cinematics": [
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_male_average_work__stand_bar_lean0__2h_on_bar_wide__01.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 128,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\interactive_scene\\generic_male_average__stand_bar_lean0__2h_on_bar_wide__01.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 128,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\crowd_reactions\\ma_ws_bumps.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 128,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\interactive_scene\\generic_male_average__stand__2h_on_sides__01.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\interactive_scene\\generic_average_male_transitions.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_average_male_work.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_male_average_work__transitions.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_male_average_work__stand__lh_glass_rh_rag__01.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  }
+                ],
+                "gameplay": [],
+                "hash": "9563039342789992867"
+              },
+              "loadingHandles": [
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_male_average_work__stand_bar_lean0__2h_on_bar_wide__01.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\interactive_scene\\generic_male_average__stand_bar_lean0__2h_on_bar_wide__01.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\crowd_reactions\\ma_ws_bumps.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\interactive_scene\\generic_male_average__stand__2h_on_sides__01.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\interactive_scene\\generic_average_male_transitions.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_average_male_work.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_male_average_work__transitions.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\male_average\\open_world\\generic_male_average_work__stand__lh_glass_rh_rag__01.anims"
+                  },
+                  "Flags": "Default"
+                }
+              ],
+              "rig": {
+                "DepotPath": {
+                  "$type": "ResourcePath",
+                  "$storage": "string",
+                  "$value": "base\\characters\\base_entities\\man_base\\man_base.rig"
+                },
+                "Flags": "Soft"
+              }
+            },
+            {
+              "$type": "workWorkspotAnimsetEntry",
+              "animations": {
+                "$type": "animAnimSetup",
+                "cinematics": [
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\female_average\\open_world\\generic_female_average_work__transitions.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 128,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\female_average\\open_world\\generic_female_average_work__stand__lh_glass_rh_rag__01.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 128,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\female_average\\open_world\\generic_female_average_work__stand_bar_lean0__2h_on_bar_wide__01.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 128,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\female_average\\crowd_reactions\\wa_ws_bumps.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 128,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\female_average\\interactive_scene\\generic_average_female_stand__2h_on_sides.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\female_average\\interactive_scene\\generic_average_female_transitions.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  },
+                  {
+                    "$type": "animAnimSetupEntry",
+                    "animSet": {
+                      "DepotPath": {
+                        "$type": "ResourcePath",
+                        "$storage": "string",
+                        "$value": "base\\animations\\npc\\generic_characters\\female_average\\interactive_scene\\generic_average_female_stand_2h_on_sides.anims"
+                      },
+                      "Flags": "Default"
+                    },
+                    "priority": 200,
+                    "variableNames": []
+                  }
+                ],
+                "gameplay": [],
+                "hash": "10576701256006063636"
+              },
+              "loadingHandles": [
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\female_average\\open_world\\generic_female_average_work__transitions.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\female_average\\open_world\\generic_female_average_work__stand__lh_glass_rh_rag__01.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\female_average\\open_world\\generic_female_average_work__stand_bar_lean0__2h_on_bar_wide__01.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\female_average\\crowd_reactions\\wa_ws_bumps.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\female_average\\interactive_scene\\generic_average_female_stand__2h_on_sides.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\female_average\\interactive_scene\\generic_average_female_transitions.anims"
+                  },
+                  "Flags": "Default"
+                },
+                {
+                  "DepotPath": {
+                    "$type": "ResourcePath",
+                    "$storage": "string",
+                    "$value": "base\\animations\\npc\\generic_characters\\female_average\\interactive_scene\\generic_average_female_stand_2h_on_sides.anims"
+                  },
+                  "Flags": "Default"
+                }
+              ],
+              "rig": {
+                "DepotPath": {
+                  "$type": "ResourcePath",
+                  "$storage": "string",
+                  "$value": "base\\characters\\base_entities\\woman_base\\woman_base.rig"
+                },
+                "Flags": "Soft"
+              }
+            }
+          ],
+          "frezeAtTheLastFrame_UseWithCaution": 0,
+          "globalProps": [],
+          "idCounter": 273,
+          "inertializationDurationEnter": 0.5,
+          "inertializationDurationExitForced": 0.200000003,
+          "inertializationDurationExitNatural": 0.5,
+          "initialActions": [],
+          "initialCanUseExits": 1,
+          "itemsPolicy": "ItemPolicy_SpawnItemOnIdleChange, ItemPolicy_DespawnItemOnIdleChange, ItemPolicy_DespawnItemOnReaction",
+          "propsPlaySyncAnim": 0,
+          "rootEntry": {
+            "HandleId": "5",
+            "Data": {
+              "$type": "workSequence",
+              "category": "Any",
+              "disableAutoTransition": 0,
+              "flags": 0,
+              "id": {
+                "$type": "workWorkEntryId",
+                "id": 1
+              },
+              "idleAnim": {
+                "$type": "CName",
+                "$storage": "string",
+                "$value": "None"
+              },
+              "list": [
+                {
+                  "HandleId": "6",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn315__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 263
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "7",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn90__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 262
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "8",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn180l__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 261
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "9",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn225__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 260
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "10",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn135__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 259
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "11",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn270__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 258
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "12",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn180r__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 257
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "13",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn0__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 256
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "14",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand__2h_on_sides__01__turn45__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 255
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "15",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__stand_bar_lean0__2h_on_bar_wide__01__turn0__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 254
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0.707101941,
+                        "j": -1.99365932e-05,
+                        "k": -1.99365932e-05,
+                        "r": 0.707111478
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0.846424401,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "16",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "walk_0__to__stand_bar_lean0__2h_on_bar_wide__01__turn270__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 253
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "17",
+                  "Data": {
+                    "$type": "workReactionSequence",
+                    "disableAutoTransition": 0,
+                    "emotionalExpression": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleFemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_FemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_MaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleMaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialKeyWeight": 1,
+                    "flags": 0,
+                    "forcedBlendIn": 0.200000003,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 229
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "<no_auto_transition>"
+                    },
+                    "list": [
+                      {
+                        "HandleId": "18",
+                        "Data": {
+                          "$type": "workSequence",
+                          "category": "Any",
+                          "disableAutoTransition": 0,
+                          "flags": 0,
+                          "id": {
+                            "$type": "workWorkEntryId",
+                            "id": 230
+                          },
+                          "idleAnim": {
+                            "$type": "CName",
+                            "$storage": "string",
+                            "$value": "stand__2h_on_sides__01"
+                          },
+                          "list": [
+                            {
+                              "HandleId": "19",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__2h_on_sides__01_bump_back_right"
+                                },
+                                "blendOutTime": 0.5,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 231
+                                }
+                              }
+                            }
+                          ],
+                          "loopInfinitely": 1,
+                          "previousLoopInfinitely": 1
+                        }
+                      }
+                    ],
+                    "mainEmotionalState": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "reactionTypes": [
+                      {
+                        "$type": "TweakDBID",
+                        "$storage": "string",
+                        "$value": "WorkspotReactions.BumpRightBack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "HandleId": "20",
+                  "Data": {
+                    "$type": "workReactionSequence",
+                    "disableAutoTransition": 0,
+                    "emotionalExpression": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleFemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_FemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_MaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleMaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialKeyWeight": 1,
+                    "flags": 0,
+                    "forcedBlendIn": 0.200000003,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 226
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "<no_auto_transition>"
+                    },
+                    "list": [
+                      {
+                        "HandleId": "21",
+                        "Data": {
+                          "$type": "workSequence",
+                          "category": "Any",
+                          "disableAutoTransition": 0,
+                          "flags": 0,
+                          "id": {
+                            "$type": "workWorkEntryId",
+                            "id": 227
+                          },
+                          "idleAnim": {
+                            "$type": "CName",
+                            "$storage": "string",
+                            "$value": "stand__2h_on_sides__01"
+                          },
+                          "list": [
+                            {
+                              "HandleId": "22",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__2h_on_sides__01_bump_back_left"
+                                },
+                                "blendOutTime": 0.5,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 228
+                                }
+                              }
+                            }
+                          ],
+                          "loopInfinitely": 1,
+                          "previousLoopInfinitely": 1
+                        }
+                      }
+                    ],
+                    "mainEmotionalState": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "reactionTypes": [
+                      {
+                        "$type": "TweakDBID",
+                        "$storage": "string",
+                        "$value": "WorkspotReactions.BumpLeftBack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "HandleId": "23",
+                  "Data": {
+                    "$type": "workReactionSequence",
+                    "disableAutoTransition": 0,
+                    "emotionalExpression": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleFemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_FemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_MaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleMaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialKeyWeight": 1,
+                    "flags": 0,
+                    "forcedBlendIn": 0.200000003,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 223
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "<no_auto_transition>"
+                    },
+                    "list": [
+                      {
+                        "HandleId": "24",
+                        "Data": {
+                          "$type": "workSequence",
+                          "category": "Any",
+                          "disableAutoTransition": 0,
+                          "flags": 0,
+                          "id": {
+                            "$type": "workWorkEntryId",
+                            "id": 224
+                          },
+                          "idleAnim": {
+                            "$type": "CName",
+                            "$storage": "string",
+                            "$value": "stand__2h_on_sides__01"
+                          },
+                          "list": [
+                            {
+                              "HandleId": "25",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__2h_on_sides__01_bump_front_right"
+                                },
+                                "blendOutTime": 0.5,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 225
+                                }
+                              }
+                            }
+                          ],
+                          "loopInfinitely": 1,
+                          "previousLoopInfinitely": 1
+                        }
+                      }
+                    ],
+                    "mainEmotionalState": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "reactionTypes": [
+                      {
+                        "$type": "TweakDBID",
+                        "$storage": "string",
+                        "$value": "WorkspotReactions.BumpRightFront"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "HandleId": "26",
+                  "Data": {
+                    "$type": "workReactionSequence",
+                    "disableAutoTransition": 0,
+                    "emotionalExpression": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleFemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_FemaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleKey_MaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialIdleMaleAnimation": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "facialKeyWeight": 1,
+                    "flags": 0,
+                    "forcedBlendIn": 0.200000003,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 220
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "<no_auto_transition>"
+                    },
+                    "list": [
+                      {
+                        "HandleId": "27",
+                        "Data": {
+                          "$type": "workSequence",
+                          "category": "Any",
+                          "disableAutoTransition": 0,
+                          "flags": 0,
+                          "id": {
+                            "$type": "workWorkEntryId",
+                            "id": 221
+                          },
+                          "idleAnim": {
+                            "$type": "CName",
+                            "$storage": "string",
+                            "$value": "stand__2h_on_sides__01"
+                          },
+                          "list": [
+                            {
+                              "HandleId": "28",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__2h_on_sides__01_bump_front_left"
+                                },
+                                "blendOutTime": 0.5,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 222
+                                }
+                              }
+                            }
+                          ],
+                          "loopInfinitely": 1,
+                          "previousLoopInfinitely": 1
+                        }
+                      }
+                    ],
+                    "mainEmotionalState": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "reactionTypes": [
+                      {
+                        "$type": "TweakDBID",
+                        "$storage": "string",
+                        "$value": "WorkspotReactions.BumpLeftFront"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "HandleId": "29",
+                  "Data": {
+                    "$type": "workEntryAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__stand_bar_lean0__2h_on_bar_wide__01__turn0__01"
+                    },
+                    "blendOutTime": 0.5,
+                    "flags": 65552,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 152
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Stand",
+                    "orientationType": "Forward",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0.707101941,
+                        "j": -1.99365932e-05,
+                        "k": -1.99365932e-05,
+                        "r": 0.707111478
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0.846424401,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "30",
+                  "Data": {
+                    "$type": "workSequence",
+                    "category": "Any",
+                    "disableAutoTransition": 0,
+                    "flags": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 2
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__lh_glass_rh_rag__01"
+                    },
+                    "list": [
+                      {
+                        "HandleId": "31",
+                        "Data": {
+                          "$type": "workRandomList",
+                          "disableAutoTransition": 0,
+                          "dontRepeatLastAnims": 5,
+                          "flags": 0,
+                          "id": {
+                            "$type": "workWorkEntryId",
+                            "id": 63
+                          },
+                          "idleAnim": {
+                            "$type": "CName",
+                            "$storage": "string",
+                            "$value": "None"
+                          },
+                          "list": [
+                            {
+                              "HandleId": "32",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__clean_glass__07"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 6
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "33",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__clean_glass__02"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 165
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "34",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__clean_glass__03"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 163
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "35",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__clean_glass__04"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 162
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "36",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__clean_glass__05"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 161
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "37",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__shuffle__05"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 175
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "38",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__shuffle__03"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 174
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "39",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__shuffle__08"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 173
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "40",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__shuffle__04"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 171
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "41",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__rub_forehead__01"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 4098,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 170
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "42",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__shuffle__06"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 176
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "43",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__look_right__01"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 169
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "44",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__look_at_glass__01"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 167
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "45",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__cough__01"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 166
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "46",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__look_left__01"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 168
+                                }
+                              }
+                            },
+                            {
+                              "HandleId": "47",
+                              "Data": {
+                                "$type": "workAnimClip",
+                                "animName": {
+                                  "$type": "CName",
+                                  "$storage": "string",
+                                  "$value": "stand__lh_glass_rh_rag__01__clean_glass__06"
+                                },
+                                "blendOutTime": 1,
+                                "flags": 2,
+                                "id": {
+                                  "$type": "workWorkEntryId",
+                                  "id": 160
+                                }
+                              }
+                            }
+                          ],
+                          "maxClips": 11,
+                          "minClips": 9,
+                          "pauseBetweenLength": 3,
+                          "pauseBlendOutTime": 0.5,
+                          "pauseLengthDeviation": 1,
+                          "weights": [
+                            0.0199999996,
+                            0.0285563916,
+                            0.0907089487,
+                            0.0907089487,
+                            0.0907089487,
+                            0.02480755,
+                            0.0818300173,
+                            0.0818300098,
+                            0.0818300024,
+                            0.0236438271,
+                            0.0818300098,
+                            0.0259479973,
+                            0.0818300098,
+                            0.0818300098,
+                            0.0232283585,
+                            0.0907089487
+                          ]
+                        }
+                      }
+                    ],
+                    "loopInfinitely": 1,
+                    "previousLoopInfinitely": 1
+                  }
+                },
+                {
+                  "HandleId": "48",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01__to__walk_0__turn90__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 200
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0.0343738981,
+                        "j": -0.706272006,
+                        "k": -0.706272006,
+                        "r": 0.0343266726
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": -0.120468229,
+                        "Y": 1.27950895,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "49",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01__to__walk_0__turn270__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 199
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "50",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01__to__stand__2h_on_sides__01__turn0__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 232
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand_bar_lean0__2h_on_bar_wide__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Stand",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0.706252873,
+                        "j": 0.0344226211,
+                        "k": 0.0344226211,
+                        "r": 0.706283867
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": -0.0271760989,
+                        "Y": 0.402381569,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "51",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn315__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 264
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "52",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn0__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 265
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "53",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn90__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 266
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "54",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn225__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 267
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "55",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn45__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 268
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "56",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn180l__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 269
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "57",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn180r__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 270
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "58",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn270__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 271
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "59",
+                  "Data": {
+                    "$type": "workExitAnim",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01__to__walk_0__turn135__01"
+                    },
+                    "disableAutoTransition": 0,
+                    "disableRandomExit": 0,
+                    "flags": 8,
+                    "forceNoZSnap": 0,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 272
+                    },
+                    "idleAnim": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "stand__2h_on_sides__01"
+                    },
+                    "isSynchronized": 0,
+                    "movementType": "Walk",
+                    "slotName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "snapZToNavmesh": 0,
+                    "stayOnNavmesh": 0,
+                    "syncOffset": {
+                      "$type": "Transform",
+                      "orientation": {
+                        "$type": "Quaternion",
+                        "i": 0,
+                        "j": 0,
+                        "k": 0,
+                        "r": 1
+                      },
+                      "position": {
+                        "$type": "Vector4",
+                        "W": 0,
+                        "X": 0,
+                        "Y": 0,
+                        "Z": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "HandleId": "60",
+                  "Data": {
+                    "$type": "workFastExit",
+                    "animName": {
+                      "$type": "CName",
+                      "$storage": "string",
+                      "$value": "None"
+                    },
+                    "flags": 32772,
+                    "forcedBlendIn": 0.200000003,
+                    "id": {
+                      "$type": "workWorkEntryId",
+                      "id": 273
+                    },
+                    "movementType": "Stand"
+                  }
+                }
+              ],
+              "loopInfinitely": 1,
+              "previousLoopInfinitely": 1
+            }
+          },
+          "sequencesTimeLimit": 1,
+          "snapToTerrain": 0,
+          "statusEffectID": {
+            "$type": "TweakDBID",
+            "$storage": "uint64",
+            "$value": "0"
+          },
+          "tags": {
+            "$type": "redTagList",
+            "tags": []
+          },
+          "unmountBodyCarry": 1,
+          "useTimeLimitForSequences": 0,
+          "whitelistVisualTags": {
+            "$type": "redTagList",
+            "tags": []
+          },
+          "workspotRig": {
+            "DepotPath": {
+              "$type": "ResourcePath",
+              "$storage": "uint64",
+              "$value": "0"
+            },
+            "Flags": "Soft"
+          }
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

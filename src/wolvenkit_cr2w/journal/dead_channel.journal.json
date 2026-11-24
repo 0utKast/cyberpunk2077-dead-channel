@@ -1,0 +1,2708 @@
+{
+  "Header": {
+    "WolvenKitVersion": "9.1.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "ExportedDateTime": "2026-11-20T12:00:00.0000000Z",
+    "DataType": "CR2W",
+    "ArchiveFileName": "dead_channel\\journal\\dead_channel.journal"
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "gameJournalResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "entry": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "gameJournalRootFolderEntry",
+          "descriptor": {
+            "DepotPath": {
+              "$type": "ResourcePath",
+              "$storage": "string",
+              "$value": "base\\journal\\descriptor.journaldesc"
+            },
+            "Flags": "Soft"
+          },
+          "entries": [
+            {
+              "HandleId": "1",
+              "Data": {
+                "$type": "gameJournalPrimaryFolderEntry",
+                "id": "quests",
+                "journalEntryOverrideDataList": [],
+                "entries": [
+                  {
+                    "HandleId": "2",
+                    "Data": {
+                      "$type": "gameJournalFolderEntry",
+                      "entries": [
+                        {
+                          "HandleId": "3",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.Kabuki",
+                            "id": "dead_channel_p0_quest",
+                            "journalEntryOverrideDataList": [],
+                            "recommendedLevelID": {
+                              "$type": "TweakDBID",
+                              "$storage": "string",
+                              "$value": "DeviceContentAssignment.q001"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_quest_p0_title"
+                            },
+                            "type": "SideQuest",
+                            "entries": [
+                              {
+                                "HandleId": "4",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "id": "phase_p0",
+                                  "journalEntryOverrideDataList": [],
+                                  "locationPrefabRef": {
+                                    "$type": "NodeRef",
+                                    "$storage": "uint64",
+                                    "$value": "0"
+                                  },
+                                  "entries": [
+                                    {
+                                      "HandleId": "5",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_p0_01"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "6",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_p0_01"
+                                              },
+                                              "id": "desc_p0_01",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          },
+                                          {
+                                            "HandleId": "7",
+                                            "Data": {
+                                              "$type": "gameJournalQuestMapPin",
+                                              "enableGPS": 1,
+                                              "entries": [],
+                                              "id": "mp_p0_kabuki",
+                                              "journalEntryOverrideDataList": [],
+                                              "mappinData": {
+                                                "$type": "gamemappinsMappinData",
+                                                "active": 1,
+                                                "debugCaption": "",
+                                                "localizedCaption": {
+                                                  "unk1": "0",
+                                                  "value": "dc_mappin_p0_kabuki"
+                                                },
+                                                "mappinType": {
+                                                  "$type": "TweakDBID",
+                                                  "$storage": "string",
+                                                  "$value": "Mappins.QuestStaticMappinDefinition"
+                                                },
+                                                "scriptData": null,
+                                                "variant": "ExclamationMarkVariant",
+                                                "visibleThroughWalls": 1
+                                              },
+                                              "offset": {
+                                                "$type": "Vector3",
+                                                "X": 253.833,
+                                                "Y": 369.913,
+                                                "Z": -95.727
+                                              },
+                                              "reference": {
+                                                "$type": "gameEntityReference",
+                                                "dynamicEntityUniqueName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "names": [],
+                                                "reference": {
+                                                  "$type": "NodeRef",
+                                                  "$storage": "string",
+                                                  "$value": "#q101_mp_to_elev_helper1"
+                                                },
+                                                "sceneActorContextName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "slotName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "type": "EntityRef"
+                                              },
+                                              "slotName": {
+                                                "$type": "CName",
+                                                "$storage": "string",
+                                                "$value": "None"
+                                              },
+                                              "uiAnimation": {
+                                                "$type": "TweakDBID",
+                                                "$storage": "uint64",
+                                                "$value": "0"
+                                              }
+                                            }
+                                          }
+                                        ],
+                                        "id": "01_p0_kabuki_bridge",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "8",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_p0_02"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "9",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_p0_02"
+                                              },
+                                              "id": "desc_p0_02",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "02_p0_grey_dock_phone",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "10",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_p0_03"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "11",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_p0_03"
+                                              },
+                                              "id": "desc_p0_03",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "03_p0_ataud44_crt",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "12",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_p0_04"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "13",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_p0_04"
+                                              },
+                                              "id": "desc_p0_04",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "04_p0_hardwire_jack",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "14",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_p0_05"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "15",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_p0_05"
+                                              },
+                                              "id": "desc_p0_05",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "05_p0_grid_calibrate",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "16",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_p0_06"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "17",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_p0_06"
+                                              },
+                                              "id": "desc_p0_06",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "06_p0_return_kabuki",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "18",
+                                      "Data": {
+                                        "$type": "gameJournalQuestDescription",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_desc_p0_done"
+                                        },
+                                        "id": "desc_p0_done",
+                                        "journalEntryOverrideDataList": []
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "HandleId": "19",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.Kabuki",
+                            "id": "dead_channel_act1_quest",
+                            "journalEntryOverrideDataList": [],
+                            "recommendedLevelID": {
+                              "$type": "TweakDBID",
+                              "$storage": "string",
+                              "$value": "DeviceContentAssignment.q001"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_quest_a1_title"
+                            },
+                            "type": "SideQuest",
+                            "entries": [
+                              {
+                                "HandleId": "20",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "id": "phase_act1",
+                                  "journalEntryOverrideDataList": [],
+                                  "locationPrefabRef": {
+                                    "$type": "NodeRef",
+                                    "$storage": "uint64",
+                                    "$value": "0"
+                                  },
+                                  "entries": [
+                                    {
+                                      "HandleId": "21",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_01"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "22",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_01"
+                                              },
+                                              "id": "desc_a1_01",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          },
+                                          {
+                                            "HandleId": "23",
+                                            "Data": {
+                                              "$type": "gameJournalQuestMapPin",
+                                              "enableGPS": 1,
+                                              "entries": [],
+                                              "id": "mp_a1_kabuki",
+                                              "journalEntryOverrideDataList": [],
+                                              "mappinData": {
+                                                "$type": "gamemappinsMappinData",
+                                                "active": 1,
+                                                "debugCaption": "",
+                                                "localizedCaption": {
+                                                  "unk1": "0",
+                                                  "value": "dc_mappin_a1_kabuki"
+                                                },
+                                                "mappinType": {
+                                                  "$type": "TweakDBID",
+                                                  "$storage": "string",
+                                                  "$value": "Mappins.QuestStaticMappinDefinition"
+                                                },
+                                                "scriptData": null,
+                                                "variant": "ExclamationMarkVariant",
+                                                "visibleThroughWalls": 1
+                                              },
+                                              "offset": {
+                                                "$type": "Vector3",
+                                                "X": 253.833,
+                                                "Y": 369.913,
+                                                "Z": -95.727
+                                              },
+                                              "reference": {
+                                                "$type": "gameEntityReference",
+                                                "dynamicEntityUniqueName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "names": [],
+                                                "reference": {
+                                                  "$type": "NodeRef",
+                                                  "$storage": "string",
+                                                  "$value": "#q101_mp_to_elev_helper1"
+                                                },
+                                                "sceneActorContextName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "slotName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "type": "EntityRef"
+                                              },
+                                              "slotName": {
+                                                "$type": "CName",
+                                                "$storage": "string",
+                                                "$value": "None"
+                                              },
+                                              "uiAnimation": {
+                                                "$type": "TweakDBID",
+                                                "$storage": "uint64",
+                                                "$value": "0"
+                                              }
+                                            }
+                                          }
+                                        ],
+                                        "id": "01_a1_kabuki_return",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "24",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_02"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "25",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_02"
+                                              },
+                                              "id": "desc_a1_02",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "02_a1_payphone_chain",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "26",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_03"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "27",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_03"
+                                              },
+                                              "id": "desc_a1_03",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "03_a1_broken_beacon",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "28",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_04"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "29",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_04"
+                                              },
+                                              "id": "desc_a1_04",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "04_a1_meet_sable",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "30",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_05"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "31",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_05"
+                                              },
+                                              "id": "desc_a1_05",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "05_a1_back_alley",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "32",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_06"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "33",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_06"
+                                              },
+                                              "id": "desc_a1_06",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "06_a1_nerve_clinic",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "34",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_07"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "35",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_07"
+                                              },
+                                              "id": "desc_a1_07",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "07_a1_mercer_contract",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "36",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a1_08"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "37",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a1_08"
+                                              },
+                                              "id": "desc_a1_08",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "08_a1_electrode_and_return",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "38",
+                                      "Data": {
+                                        "$type": "gameJournalQuestDescription",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_desc_a1_done"
+                                        },
+                                        "id": "desc_a1_done",
+                                        "journalEntryOverrideDataList": []
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "HandleId": "39",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.Kabuki",
+                            "id": "dead_channel_act2_quest",
+                            "journalEntryOverrideDataList": [],
+                            "recommendedLevelID": {
+                              "$type": "TweakDBID",
+                              "$storage": "string",
+                              "$value": "DeviceContentAssignment.q001"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_quest_a2_title"
+                            },
+                            "type": "SideQuest",
+                            "entries": [
+                              {
+                                "HandleId": "40",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "id": "phase_act2",
+                                  "journalEntryOverrideDataList": [],
+                                  "locationPrefabRef": {
+                                    "$type": "NodeRef",
+                                    "$storage": "uint64",
+                                    "$value": "0"
+                                  },
+                                  "entries": [
+                                    {
+                                      "HandleId": "41",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_01"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "42",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_01"
+                                              },
+                                              "id": "desc_a2_01",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          },
+                                          {
+                                            "HandleId": "43",
+                                            "Data": {
+                                              "$type": "gameJournalQuestMapPin",
+                                              "enableGPS": 1,
+                                              "entries": [],
+                                              "id": "mp_a2_kabuki",
+                                              "journalEntryOverrideDataList": [],
+                                              "mappinData": {
+                                                "$type": "gamemappinsMappinData",
+                                                "active": 1,
+                                                "debugCaption": "",
+                                                "localizedCaption": {
+                                                  "unk1": "0",
+                                                  "value": "dc_mappin_a2_kabuki"
+                                                },
+                                                "mappinType": {
+                                                  "$type": "TweakDBID",
+                                                  "$storage": "string",
+                                                  "$value": "Mappins.QuestStaticMappinDefinition"
+                                                },
+                                                "scriptData": null,
+                                                "variant": "ExclamationMarkVariant",
+                                                "visibleThroughWalls": 1
+                                              },
+                                              "offset": {
+                                                "$type": "Vector3",
+                                                "X": 249.883,
+                                                "Y": 370.013,
+                                                "Z": -95.727
+                                              },
+                                              "reference": {
+                                                "$type": "gameEntityReference",
+                                                "dynamicEntityUniqueName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "names": [],
+                                                "reference": {
+                                                  "$type": "NodeRef",
+                                                  "$storage": "string",
+                                                  "$value": "#q101_mp_to_elev_helper1"
+                                                },
+                                                "sceneActorContextName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "slotName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "type": "EntityRef"
+                                              },
+                                              "slotName": {
+                                                "$type": "CName",
+                                                "$storage": "string",
+                                                "$value": "None"
+                                              },
+                                              "uiAnimation": {
+                                                "$type": "TweakDBID",
+                                                "$storage": "uint64",
+                                                "$value": "0"
+                                              }
+                                            }
+                                          }
+                                        ],
+                                        "id": "01_a2_kabuki_sensora",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "44",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_02"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "45",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_02"
+                                              },
+                                              "id": "desc_a2_02",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "02_a2_control_brief",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "46",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_03"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "47",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_03"
+                                              },
+                                              "id": "desc_a2_03",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "03_a2_simstim_cctv",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "48",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_04"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "49",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_04"
+                                              },
+                                              "id": "desc_a2_04",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "04_a2_descend_hall",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "50",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_05"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "51",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_05"
+                                              },
+                                              "id": "desc_a2_05",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "05_a2_security_patrol",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "52",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_06"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "53",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_06"
+                                              },
+                                              "id": "desc_a2_06",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "06_a2_hex_rom_wire",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "54",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_07"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "55",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_07"
+                                              },
+                                              "id": "desc_a2_07",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "07_a2_purge_squad",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "56",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a2_08"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "57",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a2_08"
+                                              },
+                                              "id": "desc_a2_08",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "08_a2_extract_kabuki",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "58",
+                                      "Data": {
+                                        "$type": "gameJournalQuestDescription",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_desc_a2_done"
+                                        },
+                                        "id": "desc_a2_done",
+                                        "journalEntryOverrideDataList": []
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "HandleId": "59",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.Kabuki",
+                            "id": "dead_channel_act3_quest",
+                            "journalEntryOverrideDataList": [],
+                            "recommendedLevelID": {
+                              "$type": "TweakDBID",
+                              "$storage": "string",
+                              "$value": "DeviceContentAssignment.q001"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_quest_a3_title"
+                            },
+                            "type": "SideQuest",
+                            "entries": [
+                              {
+                                "HandleId": "60",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "id": "phase_act3",
+                                  "journalEntryOverrideDataList": [],
+                                  "locationPrefabRef": {
+                                    "$type": "NodeRef",
+                                    "$storage": "uint64",
+                                    "$value": "0"
+                                  },
+                                  "entries": [
+                                    {
+                                      "HandleId": "61",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_01"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "62",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_01"
+                                              },
+                                              "id": "desc_a3_01",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          },
+                                          {
+                                            "HandleId": "63",
+                                            "Data": {
+                                              "$type": "gameJournalQuestMapPin",
+                                              "enableGPS": 1,
+                                              "entries": [],
+                                              "id": "mp_a3_kabuki",
+                                              "journalEntryOverrideDataList": [],
+                                              "mappinData": {
+                                                "$type": "gamemappinsMappinData",
+                                                "active": 1,
+                                                "debugCaption": "",
+                                                "localizedCaption": {
+                                                  "unk1": "0",
+                                                  "value": "dc_mappin_a3_kabuki"
+                                                },
+                                                "mappinType": {
+                                                  "$type": "TweakDBID",
+                                                  "$storage": "string",
+                                                  "$value": "Mappins.QuestStaticMappinDefinition"
+                                                },
+                                                "scriptData": null,
+                                                "variant": "ExclamationMarkVariant",
+                                                "visibleThroughWalls": 1
+                                              },
+                                              "offset": {
+                                                "$type": "Vector3",
+                                                "X": 253.833,
+                                                "Y": 369.913,
+                                                "Z": -95.727
+                                              },
+                                              "reference": {
+                                                "$type": "gameEntityReference",
+                                                "dynamicEntityUniqueName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "names": [],
+                                                "reference": {
+                                                  "$type": "NodeRef",
+                                                  "$storage": "string",
+                                                  "$value": "#q101_mp_to_elev_helper1"
+                                                },
+                                                "sceneActorContextName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "slotName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "type": "EntityRef"
+                                              },
+                                              "slotName": {
+                                                "$type": "CName",
+                                                "$storage": "string",
+                                                "$value": "None"
+                                              },
+                                              "uiAnimation": {
+                                                "$type": "TweakDBID",
+                                                "$storage": "uint64",
+                                                "$value": "0"
+                                              }
+                                            }
+                                          }
+                                        ],
+                                        "id": "01_a3_kabuki_solstice",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "64",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_02"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "65",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_02"
+                                              },
+                                              "id": "desc_a3_02",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "02_a3_orbital_mercer",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "66",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_03"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "67",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_03"
+                                              },
+                                              "id": "desc_a3_03",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "03_a3_orbital_rom_console",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "68",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_04"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "69",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_04"
+                                              },
+                                              "id": "desc_a3_04",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "04_a3_cross_orbital_hatch",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "70",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_05"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "71",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_05"
+                                              },
+                                              "id": "desc_a3_05",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "05_a3_confront_elena",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "72",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_06"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "73",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_06"
+                                              },
+                                              "id": "desc_a3_06",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "06_a3_defeat_kuro",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "74",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_07"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "75",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_07"
+                                              },
+                                              "id": "desc_a3_07",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "07_a3_ivory_seal_console",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "76",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a3_08"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "77",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a3_08"
+                                              },
+                                              "id": "desc_a3_08",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "08_a3_extract_kabuki",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "78",
+                                      "Data": {
+                                        "$type": "gameJournalQuestDescription",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_desc_a3_done"
+                                        },
+                                        "id": "desc_a3_done",
+                                        "journalEntryOverrideDataList": []
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "HandleId": "79",
+                          "Data": {
+                            "$type": "gameJournalQuest",
+                            "districtID": "Districts.Kabuki",
+                            "id": "dead_channel_act4_quest",
+                            "journalEntryOverrideDataList": [],
+                            "recommendedLevelID": {
+                              "$type": "TweakDBID",
+                              "$storage": "string",
+                              "$value": "DeviceContentAssignment.q001"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_quest_a4_title"
+                            },
+                            "type": "SideQuest",
+                            "entries": [
+                              {
+                                "HandleId": "80",
+                                "Data": {
+                                  "$type": "gameJournalQuestPhase",
+                                  "id": "phase_act4",
+                                  "journalEntryOverrideDataList": [],
+                                  "locationPrefabRef": {
+                                    "$type": "NodeRef",
+                                    "$storage": "uint64",
+                                    "$value": "0"
+                                  },
+                                  "entries": [
+                                    {
+                                      "HandleId": "81",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_01"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "82",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_01"
+                                              },
+                                              "id": "desc_a4_01",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          },
+                                          {
+                                            "HandleId": "83",
+                                            "Data": {
+                                              "$type": "gameJournalQuestMapPin",
+                                              "enableGPS": 1,
+                                              "entries": [],
+                                              "id": "mp_a4_kabuki",
+                                              "journalEntryOverrideDataList": [],
+                                              "mappinData": {
+                                                "$type": "gamemappinsMappinData",
+                                                "active": 1,
+                                                "debugCaption": "",
+                                                "localizedCaption": {
+                                                  "unk1": "0",
+                                                  "value": "dc_mappin_a4_kabuki"
+                                                },
+                                                "mappinType": {
+                                                  "$type": "TweakDBID",
+                                                  "$storage": "string",
+                                                  "$value": "Mappins.QuestStaticMappinDefinition"
+                                                },
+                                                "scriptData": null,
+                                                "variant": "ExclamationMarkVariant",
+                                                "visibleThroughWalls": 1
+                                              },
+                                              "offset": {
+                                                "$type": "Vector3",
+                                                "X": 253.833,
+                                                "Y": 369.913,
+                                                "Z": -95.727
+                                              },
+                                              "reference": {
+                                                "$type": "gameEntityReference",
+                                                "dynamicEntityUniqueName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "names": [],
+                                                "reference": {
+                                                  "$type": "NodeRef",
+                                                  "$storage": "string",
+                                                  "$value": "#q101_mp_to_elev_helper1"
+                                                },
+                                                "sceneActorContextName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "slotName": {
+                                                  "$type": "CName",
+                                                  "$storage": "string",
+                                                  "$value": "None"
+                                                },
+                                                "type": "EntityRef"
+                                              },
+                                              "slotName": {
+                                                "$type": "CName",
+                                                "$storage": "string",
+                                                "$value": "None"
+                                              },
+                                              "uiAnimation": {
+                                                "$type": "TweakDBID",
+                                                "$storage": "uint64",
+                                                "$value": "0"
+                                              }
+                                            }
+                                          }
+                                        ],
+                                        "id": "01_a4_kabuki_deep_grid",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "84",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_02"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "85",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_02"
+                                              },
+                                              "id": "desc_a4_02",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "02_a4_breach_ice_1",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "86",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_03"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "87",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_03"
+                                              },
+                                              "id": "desc_a4_03",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "03_a4_neutralize_turrets",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "88",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_04"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "89",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_04"
+                                              },
+                                              "id": "desc_a4_04",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "04_a4_confront_rime_portal",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "90",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_05"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "91",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_05"
+                                              },
+                                              "id": "desc_a4_05",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "05_a4_meet_clara",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "92",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_06"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "93",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_06"
+                                              },
+                                              "id": "desc_a4_06",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "06_a4_confront_mnemos",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "94",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_07"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "95",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_07"
+                                              },
+                                              "id": "desc_a4_07",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "07_a4_core_switch_choice",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "96",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_obj_a4_08"
+                                        },
+                                        "districtID": "Districts.Kabuki",
+                                        "entries": [
+                                          {
+                                            "HandleId": "97",
+                                            "Data": {
+                                              "$type": "gameJournalQuestDescription",
+                                              "description": {
+                                                "unk1": "0",
+                                                "value": "dc_desc_a4_08"
+                                              },
+                                              "id": "desc_a4_08",
+                                              "journalEntryOverrideDataList": []
+                                            }
+                                          }
+                                        ],
+                                        "id": "08_a4_final_extract",
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "journalEntryOverrideDataList": [],
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "98",
+                                      "Data": {
+                                        "$type": "gameJournalQuestDescription",
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "dc_desc_a4_done"
+                                        },
+                                        "id": "desc_a4_done",
+                                        "journalEntryOverrideDataList": []
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "id": "side_quest",
+                      "journalEntryOverrideDataList": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "HandleId": "99",
+              "Data": {
+                "$type": "gameJournalPrimaryFolderEntry",
+                "id": "onscreens",
+                "journalEntryOverrideDataList": [],
+                "entries": [
+                  {
+                    "HandleId": "100",
+                    "Data": {
+                      "$type": "gameJournalOnscreenGroup",
+                      "id": "dead_channel_shards",
+                      "journalEntryOverrideDataList": [],
+                      "entries": [
+                        {
+                          "HandleId": "101",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_p0_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_p0_ataud44",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_p0_title"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "102",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_a1_koga_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_a1_koga_report",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_a1_koga_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "103",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_a1_sensora_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_a1_sensora_brief",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_a1_sensora_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "104",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_01_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_01",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_01_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "105",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_02_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_02",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_02_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "106",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_03_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_03",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_03_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "107",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_04_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_04",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_04_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "108",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_06_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_06",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_06_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "109",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_07_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_07",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_07_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "110",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_08_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_08",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_08_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "111",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_11_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_11",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_11_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "112",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_12_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_12",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_12_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "113",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_13_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_13",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_13_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "114",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_14_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_14",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_14_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "115",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_15_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_15",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_15_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "116",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_16_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_16",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_16_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "117",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_17_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_17",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_17_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "118",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_18_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_18",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_18_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "119",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_19_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_19",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_19_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "120",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_20_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_20",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_20_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "121",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_21_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_21",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_21_name"
+                            }
+                          }
+                        },
+                        {
+                          "HandleId": "122",
+                          "Data": {
+                            "$type": "gameJournalOnscreen",
+                            "description": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_22_text"
+                            },
+                            "iconID": {
+                              "$type": "TweakDBID",
+                              "$storage": "uint64",
+                              "$value": "0"
+                            },
+                            "id": "dc_shard_doc_22",
+                            "journalEntryOverrideDataList": [],
+                            "tag": {
+                              "$type": "CName",
+                              "$storage": "string",
+                              "$value": "quests"
+                            },
+                            "title": {
+                              "unk1": "0",
+                              "value": "dc_shard_doc_22_name"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

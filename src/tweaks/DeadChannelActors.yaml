@@ -1,0 +1,243 @@
+# Canal Muerto / Dead Channel — TweakXL Act I Actors (v0.3.0 — 100% Base Game 2.x, 6 Modelos Únicos)
+
+NPCEquipmentGroup.DeadChannel_Unarmed:
+  $type: gamedataNPCEquipmentGroup_Record
+  equipmentItems: []
+
+# ---------------------------------------------------------------------------
+# Personajes del Acto I en Dársena Gris (6 plantillas únicas + rig facial completo)
+# ---------------------------------------------------------------------------
+
+Character.DeadChannel_Vasko:
+  $base: Character.arr_valentinos_grunt2_ranged2_overture_ma
+  entityTemplatePath: "dead_channel\\characters\\dc_vasko.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_vasko_name
+  fullDisplayName: LocKey#dc_npc_vasko_name
+  affiliation: Factions.Civilian
+  reactionPreset: ReactionPresets.Civilian_Passive
+  rarity: NPCRarity.Normal
+  voiceTag: ""
+  primaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  secondaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+Character.DeadChannel_Sable:
+  $base: Character.afterlife_merc_netrunner_w_hard
+  entityTemplatePath: "dead_channel\\characters\\dc_sable.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_sable_name
+  fullDisplayName: LocKey#dc_npc_sable_name
+  affiliation: Factions.Civilian
+  reactionPreset: ReactionPresets.Civilian_Passive
+  rarity: NPCRarity.Elite
+  voiceTag: ""
+  primaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  secondaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+Character.DeadChannel_SableCombat:
+  $base: Character.kab_tyger_claws_biker2_ranged2_shingen_wa
+  entityTemplatePath: "dead_channel\\characters\\dc_sable.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_sable_name
+  fullDisplayName: LocKey#dc_npc_sable_name
+  affiliation: Factions.AfterlifeMercs
+  reactionPreset: ReactionPresets.Corpo_Aggressive
+  rarity: NPCRarity.Elite
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+  isCrowd: false
+  enableSensesOnStart: true
+
+Character.DeadChannel_DrKoga:
+  $base: Character.wat_kab_ripperdoc_01
+  entityTemplatePath: "dead_channel\\characters\\dc_koga.ent"
+  appearanceName: default
+  vendorID: ""
+  displayName: LocKey#dc_npc_koga_name
+  fullDisplayName: LocKey#dc_npc_koga_name
+  affiliation: Factions.Civilian
+  reactionPreset: ReactionPresets.Civilian_Passive
+  rarity: NPCRarity.Normal
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+Character.DeadChannel_Mercer:
+  $base: Character.q005_arasaka_agent_male
+  entityTemplatePath: "dead_channel\\characters\\dc_mercer.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_mercer_name
+  fullDisplayName: LocKey#dc_npc_mercer_name
+  affiliation: Factions.Civilian
+  reactionPreset: ReactionPresets.Civilian_Passive
+  rarity: NPCRarity.Elite
+  voiceTag: ""
+  primaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  secondaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+# ---------------------------------------------------------------------------
+# Hostiles del Callejón Trasero de Carga (ReactionPresets.Civilian_Neutral inicial
+# para evitar aggro antes de pisar el patio; Act01_GreyDock los vuelve hostiles)
+# ---------------------------------------------------------------------------
+
+Character.DeadChannel_EnforcerGoro:
+  $base: Character.arr_scavenger_grunt2_ranged2_copperhead_ma
+  displayName: LocKey#dc_npc_goro_name
+  fullDisplayName: LocKey#dc_npc_goro_name
+  rarity: NPCRarity.Officer
+  reactionPreset: ReactionPresets.Civilian_Neutral
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+Character.DeadChannel_EnforcerMako:
+  $base: Character.kab_tyger_claws_biker2_ranged2_shingen_wa
+  displayName: LocKey#dc_npc_mako_name
+  fullDisplayName: LocKey#dc_npc_mako_name
+  rarity: NPCRarity.Normal
+  reactionPreset: ReactionPresets.Civilian_Neutral
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+# ---------------------------------------------------------------------------
+# Acto II (Pirámide Sensora): Unidad de Seguridad y Purga — División Ginebra
+# ---------------------------------------------------------------------------
+
+Character.DeadChannel_GenevaOfficer:
+  $base: Character.militech_ranger2_ranged2_ajax_ma
+  displayName: LocKey#dc_npc_geneva_officer_name
+  fullDisplayName: LocKey#dc_npc_geneva_officer_name
+  affiliation: Factions.UnaffiliatedCorpo
+  rarity: NPCRarity.Officer
+  reactionPreset: ReactionPresets.Corpo_Aggressive
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+Character.DeadChannel_GenevaScout:
+  $base: Character.kangtao_ranger1_ranged2_dian_ma
+  displayName: LocKey#dc_npc_geneva_scout_name
+  fullDisplayName: LocKey#dc_npc_geneva_scout_name
+  affiliation: Factions.UnaffiliatedCorpo
+  rarity: NPCRarity.Normal
+  reactionPreset: ReactionPresets.Corpo_Aggressive
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+Character.DeadChannel_GenevaPurge1:
+  $base: Character.hil_militech_ranger2_ranged2_ajax_ma
+  displayName: LocKey#dc_npc_geneva_purge1_name
+  fullDisplayName: LocKey#dc_npc_geneva_purge1_name
+  affiliation: Factions.UnaffiliatedCorpo
+  rarity: NPCRarity.Elite
+  reactionPreset: ReactionPresets.Corpo_Aggressive
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+Character.DeadChannel_GenevaPurge2:
+  $base: Character.gle_kangtao_ranger1_ranged2_dian_ma
+  displayName: LocKey#dc_npc_geneva_purge2_name
+  fullDisplayName: LocKey#dc_npc_geneva_purge2_name
+  affiliation: Factions.UnaffiliatedCorpo
+  rarity: NPCRarity.Officer
+  reactionPreset: ReactionPresets.Corpo_Aggressive
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+
+# ---------------------------------------------------------------------------
+# Acto III (Aguja Solsticio y Villa Marfil): Tercera Elena, Kuro y Centinela
+# ---------------------------------------------------------------------------
+
+Character.DeadChannel_Elena:
+  $base: Character.afterlife_merc_netrunner_w_hard
+  entityTemplatePath: "dead_channel\\characters\\dc_elena.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_elena_name
+  fullDisplayName: LocKey#dc_npc_elena_name
+  affiliation: Factions.Civilian
+  reactionPreset: ReactionPresets.Civilian_Passive
+  rarity: NPCRarity.Normal
+  primaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  secondaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+  isCrowd: false
+  enableSensesOnStart: false
+
+Character.DeadChannel_Kuro:
+  $base: Character.arasaka_ninja_fmelee3_katana_ma_elite
+  entityTemplatePath: "dead_channel\\characters\\dc_kuro.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_kuro_name
+  fullDisplayName: LocKey#dc_npc_kuro_name
+  affiliation: Factions.UnaffiliatedCorpo
+  reactionPreset: ReactionPresets.Corpo_Aggressive
+  rarity: NPCRarity.Boss
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+  isCrowd: false
+  enableSensesOnStart: true
+
+Character.DeadChannel_VillaGuard:
+  $base: Character.gle_militech_ranger2_ranged2_ajax_ma
+  displayName: LocKey#dc_npc_villa_guard_name
+  fullDisplayName: LocKey#dc_npc_villa_guard_name
+  affiliation: Factions.UnaffiliatedCorpo
+  reactionPreset: ReactionPresets.Corpo_Aggressive
+  rarity: NPCRarity.Officer
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+  isCrowd: false
+  enableSensesOnStart: true
+
+# ---------------------------------------------------------------------------
+# Acto IV (La Rejilla Profunda y La Orilla de Ceniza): Clara y Mnemos
+# ---------------------------------------------------------------------------
+
+Character.DeadChannel_Clara:
+  $base: Character.afterlife_merc_netrunner_w_hard
+  entityTemplatePath: "dead_channel\\characters\\dc_clara.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_clara_name
+  fullDisplayName: LocKey#dc_npc_clara_name
+  affiliation: Factions.Civilian
+  reactionPreset: ReactionPresets.Civilian_Passive
+  rarity: NPCRarity.Normal
+  primaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  secondaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+  isCrowd: false
+  enableSensesOnStart: false
+
+Character.DeadChannel_Mnemos:
+  $base: Character.q005_arasaka_agent_male
+  entityTemplatePath: "dead_channel\\characters\\dc_mnemos.ent"
+  appearanceName: default
+  displayName: LocKey#dc_npc_mnemos_name
+  fullDisplayName: LocKey#dc_npc_mnemos_name
+  affiliation: Factions.Civilian
+  reactionPreset: ReactionPresets.Civilian_Passive
+  rarity: NPCRarity.Elite
+  primaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  secondaryEquipment: NPCEquipmentGroup.DeadChannel_Unarmed
+  voiceTag: ""
+  forceCanHaveGenericTalk: false
+  skipDisplayArchetype: true
+  isCrowd: false
+  enableSensesOnStart: false
