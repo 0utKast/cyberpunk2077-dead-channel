@@ -12,9 +12,18 @@
 
 [b]Dead Channel (v2.1.1)[/b] ([i]Canal Muerto[/i]) is a standalone, fully voiced 4-Act narrative expansion for [b]Cyberpunk 2077 (2.x Base Game — no Phantom Liberty DLC required)[/b], freely inspired by William Gibson's [i]Neuromancer[/i] (1984) and foundational 1980s analog cyberpunk fiction.
 
-[b]New in v2.0.0 – v2.1.1:[/b] Complete [b]1984 Zero narrative rewrite[/b] across all acts (mycotoxin exile from The Grid, Dr. Koga's cryo-graphene bridge surgery and 4 erased hours, Elias "Hex" Ward's 1984 Read-Only ROM, Ivory Villa & Third Elena Vane-Kuroda, and The Ash Shore 1984 Copper Knife Switch), upgraded [b]500-clip bilingual voice-over[/b] (with dedicated male Zero voice and diegetic archivist narrator), [b]clean paginated bottom subtitles[/b] replacing clipped overlays, a [b]slimmed fast-boot Audioware manifest[/b] ([font=Courier New]207 KB[/font] / [font=Courier New]727[/font] IDs eliminating slow game startup), and a free [b]49-Page Collector's Illustrated Companion Novella[/b] ([i]Dead Channel: Echoes of 1984[/i]) in Optional Files / GitHub Releases!
-
 Built from the ground up with isolated off-grid custom sectors blended cleanly into atmospheric Night City locations, Dead Channel strips away wireless netrunning inside blackout zones—forcing you onto ringing copper payphones, hardwired CCTV camera chains, green-phosphor 1984 CRT archives, monolithic cyberspace dataforts, and a coaxial [b]440×440 SimStim HUD[/b] shared live with your operative ally [b]Sable[/b].
+
+[line]
+
+[size=5][b]MAJOR OVERHAUL — WHAT'S NEW IN v2.0.0 – v2.1.1[/b][/size]
+[list]
+[*][b]Complete 1984 Zero Narrative Rewrite & Expansion:[/b] Deepened every act around Zero's mycotoxin exile from The Grid, Dr. Koga's cryo-graphene bridge surgery and 4 surgically erased hours, Elias "Hex" Ward's 1984 Read-Only ROM reveal, Ivory Villa & Third Elena Vane-Kuroda, Deep Grid ([font=Courier New]-480 m[/font]) Black ICE walls, and The Ash Shore confrontation with Clara & Mnemos at the 1984 Copper Knife Switch.[/*]
+[*][b]Upgraded Bilingual Full Voice-Over (500 Voice Clips + 16 Analog SFX, 708 Localized Keys):[/b] Expanded from 434 to [b]500 original studio-mastered voice clips[/b] (247 English + 253 Spanish across 12 voiced roles), introducing a dedicated male [b]Zero[/b] protagonist voice and diegetic archivist narrator.[/*]
+[*][b]Clean Paginated Bottom Subtitles & 4K CRT Archive Codex:[/b] Replaced full-screen BD text boxes that clipped on screen with crisp, synchronized paginated bottom subtitles across all acts while keeping the 4K-readable 1984 green-phosphor CRT Archive ([b]22 dossiers[/b]).[/*]
+[*][b]Fast Audioware Boot Optimization (DeadChannel.yaml):[/b] Slimmed the soundbank manifest from [font=Courier New]1.24 MB[/font] (4,519 multi-locale entries) down to [font=Courier New]207 KB[/font] (727 active entries targeting [font=Courier New]en-us[/font], [font=Courier New]es-es[/font], [font=Courier New]es-mx[/font]), eliminating the long Cyberpunk 2077 startup stall and cutting memory overhead.[/*]
+[*][b]Free 49-Page Collector's Illustrated Companion Novella (Optional Files):[/b] [i]Dead Channel: Echoes of 1984[/i] — 49-page editorial PDF ([font=Courier New]170×240 mm[/font]) featuring bespoke 1984 graphic-novel cover art, 4 original art plates, 24 4K gameplay stills, and complete endings/weapons appendix (standalone PDF, zero mod requirements to read).[/*]
+[/list]
 
 [line]
 
@@ -88,7 +97,16 @@ Built from the ground up with isolated off-grid custom sectors blended cleanly i
 [size=4][b]¿Qué es Canal Muerto / Dead Channel?[/b][/size]
 [i]"El cielo sobre el puerto tenía el color de un televisor sintonizado en un canal muerto."[/i]
 
-[b]Canal Muerto (v2.1.1)[/b] ([i]Dead Channel[/i]) es una expansión narrativa independiente y doblada al completo en [b]4 Actos + Fase 0[/b] para el [b]Juego Base de Cyberpunk 2077 (2.x — no requiere Phantom Liberty)[/b], inspirada libremente en [i]Neuromante[/i] (1984) de William Gibson y el ciberpunk analógico-cableado de los años 80. Incluye la historia reescrita y ampliada (exilio de Zero, injerto de grafeno del Dr. Koga, ROM solo-lectura de Hex y Orilla de Ceniza), [b]500 clips de voz bilingües[/b] (247 EN + 253 ES), subtítulos inferiores paginados limpios, manifiesto [b]Audioware de arranque rápido[/b] (207 KB), un terminal CRT de fósforo verde de 1984 con [b]22 expedientes[/b] en 4K, monitor coaxial [b]SimStim de 440×440[/b] compartido con Sable y una [b]novela ilustrada complementaria gratuita de 49 páginas[/b] ([i]Dead Channel: Echoes of 1984[/i]).
+[b]Canal Muerto (v2.1.1)[/b] ([i]Dead Channel[/i]) es una expansión narrativa independiente y doblada al completo en [b]4 Actos + Fase 0[/b] para el [b]Juego Base de Cyberpunk 2077 (2.x — no requiere Phantom Liberty)[/b], inspirada libremente en [i]Neuromante[/i] (1984) de William Gibson y el ciberpunk analógico-cableado de los años 80. Combina sectores cerrados propios sin red inalámbrica con localizaciones atmosféricas de Night City, obligando a usar cabinas públicas de cobre, cámaras CCTV enlazadas, un terminal CRT de fósforo verde de 1984 con [b]22 expedientes[/b] en 4K y un monitor coaxial [b]SimStim de 440×440[/b] compartido con Sable.
+
+[size=4][b]GRAN ACTUALIZACIÓN — NOVEDADES EN v2.0.0 – v2.1.1[/b][/size]
+[list]
+[*][b]Reescritura y ampliación narrativa completa (Zero 1984):[/b] Todos los actos ampliados en torno al exilio de Zero de La Rejilla por micotoxina, el injerto criogénico de grafeno del Dr. Koga y las 4 horas borradas, el cartucho ROM solo-lectura de Elias "Hex" Ward, Villa Marfil y Tercera Elena Vane-Kuroda, La Rejilla Profunda ([font=Courier New]-480 m[/font]) y el desenlace en La Orilla de Ceniza junto a Clara y Mnemos.[/*]
+[*][b]Doblaje y guion bilingüe ampliados (500 clips de voz + 16 SFX, 708 claves localizadas):[/b] Ampliado de 434 a [b]500 clips de voz originales[/b] (253 en español + 247 en inglés en 12 roles doblados), incorporando voz masculina propia para el protagonista [b]Zero[/b] y narrador de archivo.[/*]
+[*][b]Subtítulos inferiores paginados limpios y Códice CRT 4K:[/b] Sustituidos los recuadros BD de pantalla completa que se recortaban por subtítulos inferiores paginados sincronizados en todos los actos, manteniendo el lector CRT 1984 en 4K.[/*]
+[*][b]Arranque ultrarrápido de Audioware (DeadChannel.yaml):[/b] Manifiesto reducido de [font=Courier New]1,24 MB[/font] (4.519 entradas multi-idioma) a [font=Courier New]207 KB[/font] (727 entradas activas en [font=Courier New]es-es[/font], [font=Courier New]es-mx[/font] y [font=Courier New]en-us[/font]), eliminando la larga espera al iniciar Cyberpunk 2077.[/*]
+[*][b]Novela Ilustrada Complementaria Gratuita de 49 Páginas (Optional Files):[/b] [i]Dead Channel: Echoes of 1984[/i] — PDF de coleccionista ([font=Courier New]170×240 mm[/font]) con portada original estilo 1984, 4 láminas artísticas, 24 capturas 4K y apéndice completo de finales y armas (PDF independiente sin requisitos de mods).[/*]
+[/list]
 
 [size=4][b]Campaña Completa Incluida (Fase 0 + Actos I–IV + 3 Finales RPG)[/b][/size]
 [list]
