@@ -111,12 +111,14 @@ public class DeadChannelAct00Handler {
             qs.SetFact(n"dc_narr_bridge_played", 0);
             qs.SetFact(n"dc_asked_who", 0);
             qs.SetFact(n"dc_asked_toxin", 0);
+            qs.SetFact(n"dc_asked_pod", 0);
             qs.SetFact(n"dc_p0_phone_greeted", 0);
             qs.SetFact(n"dc_hardwired_active", 0);
             qs.SetFact(n"dc_rom_inserted", 0);
             qs.SetFact(n"dc_p0_crt_read", 0);
             qs.SetFact(n"dc_p0_narr_coffin44", 0);
             qs.SetFact(n"dc_p0_narr_grid_after", 0);
+            qs.SetFact(n"dc_p0_outro_played", 0);
         }
     }
 
@@ -152,6 +154,10 @@ public class DeadChannelAct00Handler {
             ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_p0_toxin", "Todavía me arden los nervios... ¿aguantaré una proyección por cable?"), false, false));
             ArrayPush(optIds, 2);
         }
+        if qs.GetFact(n"dc_asked_pod") == 0 {
+            ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_p0_pod", "¿Qué pinto yo volviendo al Ataúd 44 con catorce días de deuda?"), false, false));
+            ArrayPush(optIds, 4);
+        }
         ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_p0_accept", "Entendido. Voy al Ataúd 44 a recoger el pase y conectar la consola."), true, false));
         ArrayPush(optIds, 3);
         this.m_sys.PushDialogHub(n"dc_act00_payphone", this.m_sys.GetLoc(n"dc_speaker_rime", "Escarcha"), choices, optIds);
@@ -165,21 +171,28 @@ public class DeadChannelAct00Handler {
         let steps: array<ref<DeadChannelSpeechStep>>;
         if optionId == 1 {
             qs.SetFact(n"dc_asked_who", 1);
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_ask_who", n"player", n"Cero", scnDialogLineType.Regular, 5.40));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_ans_who", n"rime", n"Escarcha", scnDialogLineType.Regular, 11.20));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_ask_who", n"player", n"Cero", scnDialogLineType.Regular, 6.56));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_ans_who", n"rime", n"Escarcha", scnDialogLineType.Regular, 16.04));
             this.m_sys.StartSpeechSequence(steps, 111);
             return true;
         }
         if optionId == 2 {
             qs.SetFact(n"dc_asked_toxin", 1);
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_ask_toxin", n"player", n"Cero", scnDialogLineType.Regular, 7.20));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_ans_toxin", n"rime", n"Escarcha", scnDialogLineType.Regular, 12.40));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_ask_toxin", n"player", n"Cero", scnDialogLineType.Regular, 10.26));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_ans_toxin", n"rime", n"Escarcha", scnDialogLineType.Regular, 26.40));
             this.m_sys.StartSpeechSequence(steps, 112);
             return true;
         }
+        if optionId == 4 {
+            qs.SetFact(n"dc_asked_pod", 1);
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_ask_pod", n"player", n"Cero", scnDialogLineType.Regular, 9.71));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_ans_pod", n"rime", n"Escarcha", scnDialogLineType.Regular, 17.84));
+            this.m_sys.StartSpeechSequence(steps, 113);
+            return true;
+        }
         if optionId == 3 {
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_accept_pod", n"player", n"Cero", scnDialogLineType.Regular, 7.30));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_phone_outro", n"rime", n"Escarcha", scnDialogLineType.Regular, 9.50));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_accept_pod", n"player", n"Cero", scnDialogLineType.Regular, 11.81));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_phone_outro", n"rime", n"Escarcha", scnDialogLineType.Regular, 13.56));
             this.m_sys.StartSpeechSequence(steps, 120);
             return true;
         }
@@ -194,7 +207,7 @@ public class DeadChannelAct00Handler {
         let qs: ref<QuestsSystem> = GameInstance.GetQuestsSystem(game);
         let jm: ref<JournalManager> = GameInstance.GetJournalManager(game);
 
-        if actionId == 101 || actionId == 111 || actionId == 112 {
+        if actionId == 101 || actionId == 111 || actionId == 112 || actionId == 113 {
             if qs.GetFact(n"dc_act00_stage") == 2 {
                 this.ShowPayphoneDialogHub();
             }
@@ -229,7 +242,7 @@ public class DeadChannelAct00Handler {
             if qs.GetFact(n"dc_wake_played") == 0 {
                 qs.SetFact(n"dc_wake_played", 1);
                 let steps: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_wake", n"player", n"Cero", scnDialogLineType.Regular, 10.50));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_zero_wake", n"player", n"Cero", scnDialogLineType.Regular, 33.96));
                 this.m_sys.StartSpeechSequence(steps, 0);
             }
             return;
@@ -237,15 +250,25 @@ public class DeadChannelAct00Handler {
         if postActionId == 102 {
             this.m_sys.ShowRelicBanner(n"dc_banner_p0_grid_enter", "[LA REJILLA] Enlace por cable activo — Calibra el Nodo de Hielo");
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_grid_intro", n"rime", n"Escarcha", scnDialogLineType.Regular, 11.90));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_grid_intro", n"rime", n"Escarcha", scnDialogLineType.Regular, 20.37));
             this.m_sys.StartSpeechSequence(steps, 0);
+            return;
+        }
+        if postActionId == 104 {
+            if qs.GetFact(n"dc_p0_outro_played") == 0 {
+                qs.SetFact(n"dc_p0_outro_played", 1);
+                let outroSteps: array<ref<DeadChannelSpeechStep>>;
+                ArrayPush(outroSteps, this.m_sys.MakeSpeechStep(n"dc_narr_p0_outro_narr", n"narrator", n"Narrador", scnDialogLineType.Regular, 22.68));
+                ArrayPush(outroSteps, this.m_sys.MakeSpeechStep(n"dc_narr_p0_outro_v", n"v_narr", n"V", scnDialogLineType.Regular, 17.24));
+                this.m_sys.StartSpeechSequence(outroSteps, 0);
+            }
             return;
         }
     }
 
     private final func CompletePhase0InKabuki(player: ref<PlayerPuppet>) -> Void {
         this.m_sys.CompletePhase0AndBeginAct1(false);
-        this.m_sys.PrewarmAndTeleport(new Vector4(-1150.40, 1659.55, 22.82, 1.00), -90.00, 0, 0);
+        this.m_sys.PrewarmAndTeleport(new Vector4(-1150.40, 1659.55, 22.82, 1.00), -90.00, 0, 104);
     }
 
     public final func ExecuteKabukiJackIn(player: ref<PlayerPuppet>) -> Bool {
@@ -307,7 +330,7 @@ public class DeadChannelAct00Handler {
             }
             this.m_sys.PlaySfx(n"dc_sfx_handset_pickup");
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_phone_01", n"rime", n"Escarcha", scnDialogLineType.Regular, 12.30));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_rime_phone_01", n"rime", n"Escarcha", scnDialogLineType.Regular, 29.96));
             this.m_sys.StartSpeechSequence(steps, 101);
             return true;
         }
@@ -485,7 +508,8 @@ public class DeadChannelAct00Handler {
             && AbsF(pPos.Z - this.m_kabukiTermPos.Z) <= 4.00 {
             qs.SetFact(n"dc_narr_bridge_played", 1);
             let bridgeSteps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(bridgeSteps, this.m_sys.MakeSpeechStep(n"dc_narr_p0_bridge", n"v_narr", n"V", scnDialogLineType.Regular, 23.23));
+            ArrayPush(bridgeSteps, this.m_sys.MakeSpeechStep(n"dc_narr_p0_bridge", n"narrator", n"Narrador", scnDialogLineType.Regular, 31.00));
+            ArrayPush(bridgeSteps, this.m_sys.MakeSpeechStep(n"dc_p0_v_bridge_react", n"v_narr", n"V", scnDialogLineType.Regular, 17.41));
             this.m_sys.StartSpeechSequence(bridgeSteps, 0);
         }
 

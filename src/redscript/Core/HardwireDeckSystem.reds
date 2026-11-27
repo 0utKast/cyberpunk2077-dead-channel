@@ -183,12 +183,7 @@ public class HardwireDeckSystem {
         }
 
         let steps: array<ref<DeadChannelSpeechStep>>;
-        ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_grid_complete", n"rime", n"Escarcha", scnDialogLineType.Regular, 11.40));
-        if IsDefined(qs) && qs.GetFact(n"dc_p0_narr_grid_after") == 0 {
-            qs.SetFact(n"dc_p0_narr_grid_after", 1);
-            this.m_sys.SyncUnlockedArchiveJournalEntries();
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_narr_p0_grid_after", n"v_narr", n"V", scnDialogLineType.Regular, 15.38));
-        }
+        ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_p0_grid_complete", n"rime", n"Escarcha", scnDialogLineType.Regular, 20.28));
         this.m_sys.StartSpeechSequence(steps, 103);
     }
 }

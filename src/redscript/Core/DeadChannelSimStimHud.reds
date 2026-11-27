@@ -7,6 +7,9 @@ module DeadChannel
 @addField(QuestTrackerGameController)
 private let m_dcSimHud: ref<DeadChannelSimStimHudWidget>;
 
+@addField(QuestTrackerGameController)
+private let m_dcBdOverlay: ref<DeadChannelBdTransitionWidget>;
+
 @wrapMethod(QuestTrackerGameController)
 protected cb func OnInitialize() -> Bool {
     let ok: Bool = wrappedMethod();
@@ -15,11 +18,14 @@ protected cb func OnInitialize() -> Bool {
         let controller: ref<DeadChannelSimStimHudWidget> = new DeadChannelSimStimHudWidget();
         controller.Build(root);
         this.m_dcSimHud = controller;
+        this.m_dcBdOverlay = null;
+
         let player: ref<PlayerPuppet> = this.GetPlayerControlledObject() as PlayerPuppet;
         if IsDefined(player) {
             let sys: ref<DeadChannelSystem> = DeadChannelSystem.GetInstance(player.GetGame());
             if IsDefined(sys) {
                 sys.RegisterSimStimHud(controller);
+                sys.RegisterBdOverlay(null);
             }
         }
     }
@@ -38,6 +44,17 @@ protected cb func OnUninitialize() -> Bool {
             }
         }
         this.m_dcSimHud = null;
+    }
+    if IsDefined(this.m_dcBdOverlay) {
+        this.m_dcBdOverlay.Destroy();
+        let playerBd: ref<PlayerPuppet> = this.GetPlayerControlledObject() as PlayerPuppet;
+        if IsDefined(playerBd) {
+            let sysBd: ref<DeadChannelSystem> = DeadChannelSystem.GetInstance(playerBd.GetGame());
+            if IsDefined(sysBd) {
+                sysBd.UnregisterBdOverlay(this.m_dcBdOverlay);
+            }
+        }
+        this.m_dcBdOverlay = null;
     }
     return wrappedMethod();
 }
@@ -453,6 +470,412 @@ private final func ToggleToMainPlayerObject() -> Void {
         let sys: ref<DeadChannelSystem> = DeadChannelSystem.GetInstance(prevObj.GetGame());
         if IsDefined(sys) && IsDefined(sys.m_act02) {
             sys.m_act02.OnCameraReleased();
+        }
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Cortinilla de Enlace BD / Empalme de Cinta Analógica 1986-X (3840x2160)
+// ----------------------------------------------------------------------------
+
+public class DeadChannelBdTransitionWidget extends IScriptable {
+    private let m_rootCanvas: wref<inkCanvas>;
+    private let m_scanBar: wref<inkRectangle>;
+    private let m_syncFill: wref<inkRectangle>;
+    private let m_headerText: wref<inkText>;
+    private let m_titleText: wref<inkText>;
+    private let m_subText: wref<inkText>;
+    private let m_narrText: wref<inkText>;
+    private let m_footerLeft: wref<inkText>;
+    private let m_footerRight: wref<inkText>;
+
+    private let m_fadeProxy: ref<inkAnimProxy>;
+    private let m_scanProxy: ref<inkAnimProxy>;
+    private let m_syncProxy: ref<inkAnimProxy>;
+    private let m_isShown: Bool;
+
+    private final func ResolveVirtualWindow(start: wref<inkWidget>) -> wref<inkCompoundWidget> {
+        let cur: wref<inkWidget> = start;
+        let topCompound: wref<inkCompoundWidget> = start as inkCompoundWidget;
+        while IsDefined(cur) {
+            let parent: wref<inkWidget> = cur.GetParentWidget();
+            if !IsDefined(parent) {
+                break;
+            }
+            let cmp: wref<inkCompoundWidget> = parent as inkCompoundWidget;
+            if IsDefined(cmp) {
+                topCompound = cmp;
+                if parent.IsA(n"inkVirtualWindow") {
+                    return cmp;
+                }
+            }
+            cur = parent;
+        }
+        return topCompound;
+    }
+
+    private final func EnsureFullscreenParent() -> Void {
+        if !IsDefined(this.m_rootCanvas) {
+            return;
+        }
+        let vw: wref<inkCompoundWidget> = this.ResolveVirtualWindow(this.m_rootCanvas);
+        if IsDefined(vw) && !Equals(this.m_rootCanvas.GetParentWidget(), vw) {
+            let stale: wref<inkWidget> = vw.GetWidget(n"dc_bd_transition_overlay");
+            if IsDefined(stale) && !Equals(stale, this.m_rootCanvas) {
+                vw.RemoveChild(stale);
+            }
+            this.m_rootCanvas.Reparent(vw);
+            this.m_rootCanvas.SetAnchor(inkEAnchor.Fill);
+            this.m_rootCanvas.SetMargin(new inkMargin(0.0, 0.0, 0.0, 0.0));
+            this.m_rootCanvas.SetSize(3840.0, 2160.0);
+        }
+    }
+
+    public final func Build(root: ref<inkCompoundWidget>) -> Void {
+        if !IsDefined(root) {
+            return;
+        }
+        let existingLocal: wref<inkWidget> = root.GetWidget(n"dc_bd_transition_overlay");
+        if IsDefined(existingLocal) {
+            root.RemoveChild(existingLocal);
+        }
+        let vw: wref<inkCompoundWidget> = this.ResolveVirtualWindow(root);
+        let targetRoot: ref<inkCompoundWidget> = root;
+        if IsDefined(vw) {
+            targetRoot = vw;
+        }
+        let existing: wref<inkWidget> = targetRoot.GetWidget(n"dc_bd_transition_overlay");
+        if IsDefined(existing) {
+            targetRoot.RemoveChild(existing);
+        }
+
+        let overlay: ref<inkCanvas> = new inkCanvas();
+        overlay.SetName(n"dc_bd_transition_overlay");
+        overlay.SetAnchor(inkEAnchor.Fill);
+        overlay.SetMargin(new inkMargin(0.0, 0.0, 0.0, 0.0));
+        overlay.SetSize(3840.0, 2160.0);
+        overlay.SetOpacity(0.0);
+        overlay.SetVisible(false);
+        overlay.Reparent(targetRoot);
+        this.m_rootCanvas = overlay;
+
+        // Velo oscuro de aislamiento óptico BD
+        let bg: ref<inkRectangle> = new inkRectangle();
+        bg.SetName(n"dc_bd_bg");
+        bg.SetAnchor(inkEAnchor.Fill);
+        bg.SetTintColor(new HDRColor(0.008, 0.018, 0.014, 0.96));
+        bg.Reparent(overlay);
+
+        // Bandas cinematográficas BD superior e inferior + líneas fósforo
+        let topBar: ref<inkRectangle> = new inkRectangle();
+        topBar.SetAnchor(inkEAnchor.TopFillHorizontaly);
+        topBar.SetSize(3840.0, 140.0);
+        topBar.SetTintColor(new HDRColor(0.004, 0.010, 0.008, 0.98));
+        topBar.Reparent(overlay);
+
+        let topRule: ref<inkRectangle> = new inkRectangle();
+        topRule.SetAnchor(inkEAnchor.TopFillHorizontaly);
+        topRule.SetMargin(new inkMargin(0.0, 140.0, 0.0, 0.0));
+        topRule.SetSize(3840.0, 4.0);
+        topRule.SetTintColor(new HDRColor(0.24, 0.96, 0.50, 0.72));
+        topRule.Reparent(overlay);
+
+        let botBar: ref<inkRectangle> = new inkRectangle();
+        botBar.SetAnchor(inkEAnchor.BottomFillHorizontaly);
+        botBar.SetSize(3840.0, 140.0);
+        botBar.SetTintColor(new HDRColor(0.004, 0.010, 0.008, 0.98));
+        botBar.Reparent(overlay);
+
+        let botRule: ref<inkRectangle> = new inkRectangle();
+        botRule.SetAnchor(inkEAnchor.BottomFillHorizontaly);
+        botRule.SetMargin(new inkMargin(0.0, 0.0, 0.0, 140.0));
+        botRule.SetSize(3840.0, 4.0);
+        botRule.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 0.72));
+        botRule.Reparent(overlay);
+
+        // Retículas de esquina BD (superior izquierda, superior derecha, inferior izquierda, inferior derecha)
+        this.AddCornerBracket(overlay, inkEAnchor.TopLeft, 80.0, 180.0, 0.0, 0.0, 1.0, 1.0, new HDRColor(0.24, 0.96, 0.50, 0.85));
+        this.AddCornerBracket(overlay, inkEAnchor.TopRight, 0.0, 180.0, 80.0, 0.0, -1.0, 1.0, new HDRColor(0.96, 0.68, 0.16, 0.90));
+        this.AddCornerBracket(overlay, inkEAnchor.BottomLeft, 80.0, 0.0, 0.0, 180.0, 1.0, -1.0, new HDRColor(0.96, 0.68, 0.16, 0.90));
+        this.AddCornerBracket(overlay, inkEAnchor.BottomRight, 0.0, 0.0, 80.0, 180.0, -1.0, -1.0, new HDRColor(0.24, 0.96, 0.50, 0.85));
+
+        // Haz de barrido analógico de pantalla completa
+        let scanBar: ref<inkRectangle> = new inkRectangle();
+        scanBar.SetName(n"dc_bd_scanbar");
+        scanBar.SetAnchor(inkEAnchor.TopFillHorizontaly);
+        scanBar.SetSize(3840.0, 14.0);
+        scanBar.SetTintColor(new HDRColor(0.28, 0.98, 0.56, 0.10));
+        scanBar.Reparent(overlay);
+        this.m_scanBar = scanBar;
+
+        // Tarjeta central de sincronización BD + texto narrador (2560 x 840)
+        let card: ref<inkCanvas> = new inkCanvas();
+        card.SetName(n"dc_bd_card");
+        card.SetAnchor(inkEAnchor.Centered);
+        card.SetAnchorPoint(new Vector2(0.50, 0.50));
+        card.SetSize(2560.0, 840.0);
+        card.Reparent(overlay);
+
+        let cardRim: ref<inkRectangle> = new inkRectangle();
+        cardRim.SetAnchor(inkEAnchor.Fill);
+        cardRim.SetTintColor(new HDRColor(0.24, 0.96, 0.50, 0.85));
+        cardRim.Reparent(card);
+
+        let cardBg: ref<inkRectangle> = new inkRectangle();
+        cardBg.SetAnchor(inkEAnchor.Fill);
+        cardBg.SetMargin(new inkMargin(4.0, 4.0, 4.0, 4.0));
+        cardBg.SetTintColor(new HDRColor(0.010, 0.026, 0.018, 0.96));
+        cardBg.Reparent(card);
+
+        let innerAccent: ref<inkRectangle> = new inkRectangle();
+        innerAccent.SetAnchor(inkEAnchor.TopFillHorizontaly);
+        innerAccent.SetMargin(new inkMargin(18.0, 18.0, 18.0, 0.0));
+        innerAccent.SetSize(2524.0, 6.0);
+        innerAccent.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 0.90));
+        innerAccent.Reparent(card);
+
+        let headerText: ref<inkText> = new inkText();
+        headerText.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+        headerText.SetFontStyle(n"Bold");
+        headerText.SetFontSize(34);
+        headerText.SetAnchor(inkEAnchor.TopLeft);
+        headerText.SetMargin(new inkMargin(96.0, 48.0, 96.0, 0.0));
+        headerText.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 1.0));
+        headerText.SetText("ARCHIVO 1986-X // ENLACE BD-SIMSTIM ANALÓGICO");
+        headerText.Reparent(card);
+        this.m_headerText = headerText;
+
+        let titleText: ref<inkText> = new inkText();
+        titleText.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+        titleText.SetFontStyle(n"Bold");
+        titleText.SetFontSize(58);
+        titleText.SetAnchor(inkEAnchor.TopLeft);
+        titleText.SetMargin(new inkMargin(96.0, 108.0, 96.0, 0.0));
+        titleText.SetWrapping(true, 2368.0, textWrappingPolicy.Default);
+        titleText.SetTintColor(new HDRColor(0.34, 1.00, 0.58, 1.0));
+        titleText.SetText("PISTA 00 // DÁRSENA GRIS (OCTUBRE 1984)");
+        titleText.Reparent(card);
+        this.m_titleText = titleText;
+
+        let subText: ref<inkText> = new inkText();
+        subText.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+        subText.SetFontStyle(n"Semi-Bold");
+        subText.SetFontSize(28);
+        subText.SetAnchor(inkEAnchor.TopLeft);
+        subText.SetMargin(new inkMargin(96.0, 198.0, 96.0, 0.0));
+        subText.SetTintColor(new HDRColor(0.20, 0.78, 0.42, 0.94));
+        subText.SetText("EMPALME DE CINTA NEURONAL · CERO PORTADORA INALÁMBRICA · CALIBRANDO BUS ÓPTICO");
+        subText.Reparent(card);
+        this.m_subText = subText;
+
+        // Barra de progreso de sincronización BD
+        let trackBg: ref<inkRectangle> = new inkRectangle();
+        trackBg.SetAnchor(inkEAnchor.TopLeft);
+        trackBg.SetMargin(new inkMargin(96.0, 260.0, 96.0, 0.0));
+        trackBg.SetSize(2360.0, 14.0);
+        trackBg.SetTintColor(new HDRColor(0.04, 0.14, 0.08, 0.95));
+        trackBg.Reparent(card);
+
+        let syncFill: ref<inkRectangle> = new inkRectangle();
+        syncFill.SetName(n"dc_bd_sync_fill");
+        syncFill.SetAnchor(inkEAnchor.TopLeft);
+        syncFill.SetMargin(new inkMargin(96.0, 260.0, 0.0, 0.0));
+        syncFill.SetSize(40.0, 14.0);
+        syncFill.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 1.0));
+        syncFill.Reparent(card);
+        this.m_syncFill = syncFill;
+
+        // Texto de narración del archivista
+        let narrText: ref<inkText> = new inkText();
+        narrText.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+        narrText.SetFontStyle(n"Medium");
+        narrText.SetFontSize(40);
+        narrText.SetLineHeight(1.24);
+        narrText.SetAnchor(inkEAnchor.TopLeft);
+        narrText.SetMargin(new inkMargin(96.0, 326.0, 96.0, 0.0));
+        narrText.SetWrapping(true, 2340.0, textWrappingPolicy.Default);
+        narrText.SetTintColor(new HDRColor(0.84, 1.00, 0.90, 1.0));
+        narrText.SetText("");
+        narrText.Reparent(card);
+        this.m_narrText = narrText;
+
+        // Pie de tarjeta
+        let fRule: ref<inkRectangle> = new inkRectangle();
+        fRule.SetAnchor(inkEAnchor.BottomFillHorizontaly);
+        fRule.SetMargin(new inkMargin(96.0, 0.0, 96.0, 86.0));
+        fRule.SetSize(2368.0, 2.0);
+        fRule.SetTintColor(new HDRColor(0.20, 0.74, 0.40, 0.55));
+        fRule.Reparent(card);
+
+        let fLeft: ref<inkText> = new inkText();
+        fLeft.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+        fLeft.SetFontStyle(n"Semi-Bold");
+        fLeft.SetFontSize(26);
+        fLeft.SetAnchor(inkEAnchor.BottomLeft);
+        fLeft.SetAnchorPoint(new Vector2(0.0, 1.0));
+        fLeft.SetMargin(new inkMargin(96.0, 0.0, 0.0, 32.0));
+        fLeft.SetTintColor(new HDRColor(0.24, 0.92, 0.50, 0.92));
+        fLeft.SetText("CANAL: COAXIAL CABLEADO 14,2 MHz  ·  SINCRONIZANDO MEMORIA GRABADA");
+        fLeft.Reparent(card);
+        this.m_footerLeft = fLeft;
+
+        let fRight: ref<inkText> = new inkText();
+        fRight.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+        fRight.SetFontStyle(n"Bold");
+        fRight.SetFontSize(26);
+        fRight.SetAnchor(inkEAnchor.BottomRight);
+        fRight.SetAnchorPoint(new Vector2(1.0, 1.0));
+        fRight.SetHorizontalAlignment(textHorizontalAlignment.Right);
+        fRight.SetMargin(new inkMargin(0.0, 0.0, 96.0, 32.0));
+        fRight.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 0.96));
+        fRight.SetText("NARRACIÓN DE ARCHIVO // CINTA 1986-X");
+        fRight.Reparent(card);
+        this.m_footerRight = fRight;
+
+        this.m_isShown = false;
+    }
+
+    private final func AddCornerBracket(
+        parent: ref<inkCanvas>,
+        anchor: inkEAnchor,
+        mLeft: Float,
+        mTop: Float,
+        mRight: Float,
+        mBot: Float,
+        dirX: Float,
+        dirY: Float,
+        col: HDRColor
+    ) -> Void {
+        let hBar: ref<inkRectangle> = new inkRectangle();
+        hBar.SetAnchor(anchor);
+        hBar.SetMargin(new inkMargin(mLeft, mTop, mRight, mBot));
+        hBar.SetSize(110.0, 5.0);
+        hBar.SetTintColor(col);
+        hBar.Reparent(parent);
+
+        let vBar: ref<inkRectangle> = new inkRectangle();
+        vBar.SetAnchor(anchor);
+        vBar.SetMargin(new inkMargin(mLeft, mTop, mRight, mBot));
+        vBar.SetSize(5.0, 110.0);
+        vBar.SetTintColor(col);
+        vBar.Reparent(parent);
+    }
+
+    private final func StopAllAnims() -> Void {
+        if IsDefined(this.m_fadeProxy) {
+            this.m_fadeProxy.Stop(true);
+            this.m_fadeProxy = null;
+        }
+        if IsDefined(this.m_scanProxy) {
+            this.m_scanProxy.Stop(true);
+            this.m_scanProxy = null;
+        }
+        if IsDefined(this.m_syncProxy) {
+            this.m_syncProxy.Stop(true);
+            this.m_syncProxy = null;
+        }
+    }
+
+    public final func ShowTransition(
+        headerStr: String,
+        titleStr: String,
+        subStr: String,
+        narrStr: String,
+        footerLeftStr: String,
+        footerRightStr: String,
+        totalDur: Float
+    ) -> Void {
+        if !IsDefined(this.m_rootCanvas) {
+            return;
+        }
+        this.EnsureFullscreenParent();
+        this.StopAllAnims();
+
+        if IsDefined(this.m_headerText) { this.m_headerText.SetText(headerStr); }
+        if IsDefined(this.m_titleText) { this.m_titleText.SetText(titleStr); }
+        if IsDefined(this.m_subText) { this.m_subText.SetText(subStr); }
+        if IsDefined(this.m_narrText) { this.m_narrText.SetText(narrStr); }
+        if IsDefined(this.m_footerLeft) { this.m_footerLeft.SetText(footerLeftStr); }
+        if IsDefined(this.m_footerRight) { this.m_footerRight.SetText(footerRightStr); }
+
+        this.m_rootCanvas.SetOpacity(0.0);
+        this.m_rootCanvas.SetVisible(true);
+        this.m_isShown = true;
+
+        // Fade-in rápido BD
+        let fadeInDef: ref<inkAnimDef> = new inkAnimDef();
+        let fadeInAlpha: ref<inkAnimTransparency> = new inkAnimTransparency();
+        fadeInAlpha.SetStartTransparency(0.0);
+        fadeInAlpha.SetEndTransparency(1.0);
+        fadeInAlpha.SetDuration(0.38);
+        fadeInAlpha.SetType(inkanimInterpolationType.Quadratic);
+        fadeInDef.AddInterpolator(fadeInAlpha);
+        this.m_fadeProxy = this.m_rootCanvas.PlayAnimation(fadeInDef);
+
+        // Barra de progreso de sincronización BD
+        if IsDefined(this.m_syncFill) {
+            this.m_syncFill.SetSize(40.0, 14.0);
+            let syncDef: ref<inkAnimDef> = new inkAnimDef();
+            let syncSize: ref<inkAnimSize> = new inkAnimSize();
+            syncSize.SetStartSize(new Vector2(40.0, 14.0));
+            syncSize.SetEndSize(new Vector2(2360.0, 14.0));
+            syncSize.SetDuration(MaxF(1.20, totalDur - 0.15));
+            syncSize.SetType(inkanimInterpolationType.Linear);
+            syncDef.AddInterpolator(syncSize);
+            this.m_syncProxy = this.m_syncFill.PlayAnimation(syncDef);
+        }
+
+        // Haz de barrido continuo durante el enlace
+        if IsDefined(this.m_scanBar) {
+            let scanDef: ref<inkAnimDef> = new inkAnimDef();
+            let scanMargin: ref<inkAnimMargin> = new inkAnimMargin();
+            scanMargin.SetStartMargin(new inkMargin(0.0, 144.0, 0.0, 0.0));
+            scanMargin.SetEndMargin(new inkMargin(0.0, 2004.0, 0.0, 0.0));
+            scanMargin.SetDuration(1.65);
+            scanMargin.SetType(inkanimInterpolationType.Linear);
+            scanDef.AddInterpolator(scanMargin);
+            let opts: inkAnimOptions;
+            opts.loopInfinite = true;
+            opts.loopType = inkanimLoopType.Cycle;
+            this.m_scanProxy = this.m_scanBar.PlayAnimationWithOptions(scanDef, opts);
+        }
+    }
+
+    public final func BeginFadeOut(fadeDur: Float) -> Void {
+        if !IsDefined(this.m_rootCanvas) || !this.m_isShown {
+            return;
+        }
+        if IsDefined(this.m_fadeProxy) {
+            this.m_fadeProxy.Stop(true);
+            this.m_fadeProxy = null;
+        }
+        let fadeOutDef: ref<inkAnimDef> = new inkAnimDef();
+        let fadeOutAlpha: ref<inkAnimTransparency> = new inkAnimTransparency();
+        fadeOutAlpha.SetStartTransparency(1.0);
+        fadeOutAlpha.SetEndTransparency(0.0);
+        fadeOutAlpha.SetDuration(MaxF(0.20, fadeDur));
+        fadeOutAlpha.SetType(inkanimInterpolationType.Quadratic);
+        fadeOutDef.AddInterpolator(fadeOutAlpha);
+        this.m_fadeProxy = this.m_rootCanvas.PlayAnimation(fadeOutDef);
+    }
+
+    public final func ForceHide() -> Void {
+        this.StopAllAnims();
+        if IsDefined(this.m_rootCanvas) {
+            this.m_rootCanvas.SetOpacity(0.0);
+            this.m_rootCanvas.SetVisible(false);
+        }
+        this.m_isShown = false;
+    }
+
+    public final func Destroy() -> Void {
+        this.ForceHide();
+        if IsDefined(this.m_rootCanvas) {
+            let parent: ref<inkCompoundWidget> = this.m_rootCanvas.GetParentWidget() as inkCompoundWidget;
+            if IsDefined(parent) {
+                parent.RemoveChild(this.m_rootCanvas);
+            }
+            this.m_rootCanvas = null;
         }
     }
 }

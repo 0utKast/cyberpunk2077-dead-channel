@@ -1,4 +1,4 @@
-Dead Channel / Canal Muerto (v1.0.0 — Complete 4-Act Edition + Full English & Spanish Voice/UI Localization)
+Dead Channel / Canal Muerto (v2.1.1 — Complete 4-Act Edition + Full English & Spanish Voice/UI Localization + 49-Page Illustrated Novella)
 Author: 0utKast
 Compatibility: Cyberpunk 2077 2.x — 100% Base Game Compatible (No Phantom Liberty / Zero ep1 dependencies)
 Required Core Frameworks: RED4ext, ArchiveXL, TweakXL, Codeware, redscript, Audioware, Cyber Engine Tweaks
@@ -15,6 +15,17 @@ COMPLETE CAMPAIGN (PHASE 0 + ACTS I–IV + 3 RPG ENDINGS):
 - Act IV Finale (The Deep Grid & The Ash Shore + 3 RPG Endings):
   * Subzone 4A (Deep Grid, -480 m): Monolithic cyberspace datafort with 3 physical Black ICE barriers breached with Hex's wedge, twin autonomous Black ICE turrets (destroy directly or cut the left coaxial breaker box), and final firewall showdown with Rime before crossing the Frontier Portal.
   * Subzone 4B (The Ash Shore): Dense-fog NW coastline outside Night City featuring Clara's memory echo, a brutalist coastal concrete bunker housing Mnemos, and the 1984 Copper Knife Switch offering 3 distinct endings (Ending A: Synthesis, Ending B: Geneva Protocol, Ending C: Anchor on the Shore), awarding ending keepsake shards, +4,500 E$, 1,800 XP, and iconic tech revolver "Zero Frequency" (Quasar).
+
+CHANGES IN v2.0.0 – v2.1.1:
+- Complete 1984 Zero Narrative Rewrite & Expansion: Deepened every act around Zero's mycotoxin exile from The Grid, Dr. Koga's cryo-graphene bridge surgery and 4 surgically erased hours, Elias "Hex" Ward's 1984 Read-Only ROM reveal, Ivory Villa & Third Elena Vane-Kuroda, Deep Grid (-480 m) Black ICE barriers, and The Ash Shore confrontation with Clara and Mnemos at the 1984 Copper Knife Switch.
+- Upgraded Bilingual Voiceover & Script (500 Voice Clips + 16 SFX, 708 Localized Entries): Includes 247 English + 253 Spanish studio-mastered voice clips across 12 voiced roles (with a dedicated male Zero protagonist voice and diegetic archivist narrator).
+- Clean Paginated Bottom Subtitles & 4K CRT Codex: Replaced clipped full-screen BD text boxes with clean paginated bottom narrator subtitles across all acts while preserving the 4K-readable 1984 CRT Archive Codex.
+- Fast Audioware Boot Optimization (DeadChannel.yaml): Slimmed the soundbank manifest from 1.24 MB (4,519 entries) down to 207 KB (727 entries targeting active locales en-us, es-es, and es-mx), eliminating the >100-second Audioware startup bottleneck on launch.
+- Free 49-Page Collector's Illustrated Companion Novella ("Dead Channel: Echoes of 1984"): Available separately as an optional PDF download alongside the mod on Nexus Mods and GitHub Releases.
+
+CHANGES IN v1.1.0:
+- Diegetic Analog BD / Tape-Splice Transitions with Narrator: replaced hard scene-jump cuts with a full-screen 3840x2160 1986-X Analog BD-SimStim link transition overlay, dedicated magnetic splice SFX (dc_sfx_bd_splice), and 15 bilingual (EN/ES) voiced archivist narrator bridges so off-grid sector streaming happens smoothly behind the link veil (optional [F / X] skip after sector teleport completes).
+- 4K CRT Archive Codex Typography & Controller Fix: expanded the 1984 green-phosphor CRT reader popup from 2680x1540 to 3360x1860, scaled body text from 31 px to 46 px, dossier titles to 48 px, directory index rows from 18 px to 28 px, and footer/button hints to 28 px for effortless reading on 4K displays; removed redundant global proceed/UI_Apply handling so pressing A on a directory row never accidentally flips pages.
 
 RELEASE v1.0.0 (INITIAL PUBLIC RELEASE):
 - Consolidated Complete 4-Act Campaign (Phase 0 + Acts I–IV + 3 RPG Endings), 100% bilingual EN/ES voicing (404 voice clips + 15 SFX) and 667 localized entries, 22 analog CRT dossiers, live 440x440 SimStim HUD, full anti-Arasaka visual/UI sweep, and final Act I & Act IV Deep Grid / Frontier Portal architectural grounding.

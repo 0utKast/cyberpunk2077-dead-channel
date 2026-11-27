@@ -370,17 +370,24 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Todavía me arden los nervios... ¿aguantaré una proyección por cable?",
+              "femaleVariant": "Las clínicas me desahuciaron por la toxina... ¿qué operación me ofrecen?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_p0_toxin"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Entendido. Voy al Ataúd 44 a recoger el pase y conectar la consola.",
+              "femaleVariant": "No tengo nada que perder. Voy al Ataúd 44 a pasar la prueba.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_p0_accept"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "¿Qué sentido tiene volver al Ataúd 44 tras 14 días de impago?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_p0_pod"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -409,6 +416,13 @@
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_speaker_rime"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Narrador",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_speaker_narrator"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -1028,28 +1042,56 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Ópticas selladas, cero red inalámbrica... ¿Cuánto tiempo llevas trabajando con Mercer?",
+              "femaleVariant": "¿Para quién trabaja Mercer y qué riesgo corre mi cirugía con Koga?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_sable_eyes"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Dame esa llave de cobre. Despejaré el callejón trasero y nos vemos en la clínica.",
+              "femaleVariant": "Llevas un albarán con el código de Clara... ¿qué hacía en el hangar de Mercer?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_sable_clara"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Acepto el contrato. Dame la llave y nos vemos en el quirófano de Koga.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_sable_go"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "¿Quién firma el fideicomiso de Ginebra que paga una cirugía tan cara?",
+              "femaleVariant": "¿Quiénes son esos tipos armados del callejón hacia la clínica de Koga?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_vasko_yard"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "¿Quién es esa mujer de gafas selladas y qué hace Koga exactamente?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_vasko_sable"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Gracias por el aviso, Vasko. Voy a negociar la operación con Sable.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_vasko_go"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "¿Quién controla esa Pirámide Sensora y qué hay dentro del cartucho ROM?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_mercer_who"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Koga halló cortes quirúrgicos junto a la toxina. ¿Tu patrón ordenó eso también?",
+              "femaleVariant": "Koga halló un corte quirúrgico de 4 horas. ¿Tu división ordenó tapar lo de Clara?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_mercer_tox"
@@ -2925,7 +2967,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "SECTOR: ÓRBITA BAJA // ALT: 320 KM  |  ENLACE: COAXIAL BLINDADO",
+              "femaleVariant": "SECTOR: ÓRBITA BAJA // ALT: 200 KM  |  ENLACE: COAXIAL BLINDADO",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_doc_15_meta"
@@ -4423,6 +4465,251 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "ARCHIVO 1986-X // ENLACE BD-SIMSTIM ANALÓGICO",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_header"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME DE CINTA NEURONAL · CERO PORTADORA INALÁMBRICA · CALIBRANDO BUS ÓPTICO",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_sub_sync"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "CANAL: COAXIAL CABLEADO 14,2 MHz  ·  SINCRONIZANDO MEMORIA GRABADA",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_footer_left"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "ARCHIVO 1986-X  ·  [F / X] SALTAR ENLACE",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_footer_right"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Archivo 1986-X",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_speaker_archive"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "PISTA 00 // DÁRSENA GRIS (OCTUBRE 1984)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_p0_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Enlace analógico activo. Bobina 1986-X, Pista Cero. Despiertas dentro de la piel de Vance Kovacs en octubre de 1984. Hace apenas un año vivías conectado a La Rejilla —un universo digital de datos y velocidad sin límites junto a Clara— hasta que una micotoxina te quemó las vías hacia la Red, borró tu última noche y te arrojó arruinado a Dársena Gris.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_p0_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "PISTA 01 // LÍNEA DE COBRE DE DÁRSENA GRIS (1984)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_a1_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Bobina magnética en marcha: Pista Uno en línea. Regresas al pellejo cansado de Vance Kovacs bajo la lluvia de Dársena Gris. Tras superar la prueba del Nodo de Hielo, el misterioso cliente ha reservado ya la mesa clandestina del doctor Koga para reconstruir tus sinapsis... pero exige cerrar los términos frente a frente antes de anestesiarte.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_a1_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SECTOR CERO // RETÍCULA MONOCROMA",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_grid_zero"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Pulso Kuang-0 fijado. Por primera vez desde el envenenamiento, Vance Kovacs abandona el peso de la carne y vuelve a pisar La Rejilla: un horizonte monocromo de líneas puras suspendido fuera del tiempo y lejos de todo ruido.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_grid_zero"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME 01 // BAR EL FARO ROTO",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_bar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme cero-uno. Cruzas el umbral de El Faro Roto dejando atrás el aguacero del callejón. Aquí el humo de tabaco sintético y los viejos tableros de madera protegen la única zona neutral del muelle donde nadie graba conversaciones.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_bar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME 02 // PATIO DE CARGA TRASERO",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_alley"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme cero-dos. Sales por la puerta trasera hacia el patio de mercancías bajo la lluvia. Allí aguardan Goro y los sicarios del viejo sindicato que te envenenó: saben que si el doctor Koga te devuelve los nervios esta noche, recordarás quién firmó tu caída.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_alley"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME 03 // CLÍNICA NERVIOSA DEL DR. KOGA",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_clinic"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme cero-tres. Desciendes bajo el hormigón del muelle hacia el sótano helado del doctor Koga. Aquí no existen los diagnósticos por red ni los bisturíes conectados: solo nitrógeno líquido, placas de grafeno puro y la última oportunidad de volver a caminar por el mundo digital.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_clinic"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME 04 // SALA PRIVADA DEL CORONEL MERCER",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_mercer"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme cero-cuatro. Tras el quirófano aguarda una estancia ciega sin ventanas ni cobertura. Dentro espera el Coronel Mercer: el oficial que acaba de financiar tus nervios nuevos... pero cuyo auténtico objetivo dentro de la Pirámide Sensora pondrá en duda por qué quiso devolverte a La Rejilla.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_mercer"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "PISTA 02 // PIRÁMIDE SENSORA: SALA TÉCNICA",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_sensora_ctrl"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Enlace analógico fijado: Pista Dos de 1986-X. Con las sinapsis recién reparadas por el doctor Koga, Vance Kovacs y Sable descienden por conductos de servicio olvidados bajo la Pirámide Sensora. Ninguna señal inalámbrica atraviesa sus muros de cobre... y abajo aguarda la División Ginebra dispuesta a disparar contra cualquier intruso.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_sensora_ctrl"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME 05 // GALERÍA DE SEGURIDAD GINEBRA",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_sensora_hall"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme cero-cinco. Ciclas la esclusa pesada y desciendes al subnivel de seguridad frente a las patrullas armadas de Ginebra.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_sensora_hall"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME 06 // BÓVEDA CRIOGÉNICA DE SENSORA",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_sensora_vault"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme cero-seis. Columnas de vapor blanco envuelven la bóveda donde descansa la mente digitalizada de Elias «Hex» Ward: el mentor que enseñó a Cero a conquistar La Rejilla, reducido hoy a un casete de silicio de solo lectura.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_sensora_vault"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "PISTA 03 // AGUJA ORBITAL SOLSTICIO",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_orbital"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Relé analógico fijado: Pista Tres de 1986-X. El fideicomiso clandestino sube a Vance y a Sable hasta 200 kilómetros sobre el Pacífico: la Aguja Solsticio. Tras el mirador espacial espera el Coronel Mercer... pero algo en su propia cabeza empieza a fallar.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_orbital"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME 07 // ÁTICO DE VILLA MARFIL",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_villa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme cero-siete. Cruzas la esclusa presurizada desde el acero espacial hasta el silencio aristocrático de Villa Marfil: madera tallada, oro frío y lluvia artificial tras ventanales imposibles.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_villa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "PISTA 04 // LA REJILLA PROFUNDA (NÚCLEO 1984)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_deep_grid"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Brecha analógica final: Pista Cuatro de 1986-X. Gracias a los nervios reconstruidos por Koga y a tu vieja cuña maestra, desciendes 480 metros bajo Night City hasta el núcleo primitivo de La Rejilla Profunda. Allí Escarcha ha alzado tres muros de Hielo Negro para custodiar la frontera hacia Clara.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_deep_grid"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "EMPALME FINAL // LA ORILLA DE CENIZA",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_ash_shore"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Empalme final más allá del Muro Fronterizo. Desaparecen los cables, el acero y la oscuridad de La Rejilla Profunda. Bajo tus botas suenan arena húmeda y olas grises envueltas en niebla... y junto al faro ámbar aguarda Clara.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_ash_shore"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "DESACOPLANDO CINTA // KABUKI, NIGHT CITY (2077)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_return_kabuki"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Desacoplando la bobina magnética 1986-X. La estática analógica se repliega sobre los cables de cobre y regresas bajo la lluvia del viaducto de Kabuki en el año 2077.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_return_kabuki"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
               "femaleVariant": "EXPEDIENTE 01: EL SARCÓFAGO 1986-X Y EL AÑO 1984",
               "maleVariant": "",
               "primaryKey": "0",
@@ -4584,7 +4871,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "SECTOR: ÓRBITA BAJA // ALT: 320 KM  |  ENLACE: COAXIAL BLINDADO\n\nDécadas antes de que la órbita abriera hoteles de lujo, la Aguja Solsticio funcionaba como bóveda de cuarentena de la División Ginebra: un corredor presurizado diseñado para impedir cualquier transmisión radial directa sin pasar por repetidores físicos.\n\nSolo los fideicomisarios con pase térmico accedían al mirador frente a la Tierra.\n\nOBSERVACIÓN DE CUBIERTA:\nBajo las placas del casco discurren dos conductos blindados que comunican el corredor orbital directamente con la estancia privada de los Vane-Kuroda: Villa Marfil.",
+              "femaleVariant": "SECTOR: ÓRBITA BAJA // ALT: 200 KM  |  ENLACE: COAXIAL BLINDADO\n\nDécadas antes de que la órbita abriera hoteles de lujo, la Aguja Solsticio funcionaba como bóveda de cuarentena de la División Ginebra: un corredor presurizado diseñado para impedir cualquier transmisión radial directa sin pasar por repetidores físicos.\n\nSolo los fideicomisarios con pase térmico accedían al mirador frente a la Tierra.\n\nOBSERVACIÓN DE CUBIERTA:\nBajo las placas del casco discurren dos conductos blindados que comunican el corredor orbital directamente con la estancia privada de los Vane-Kuroda: Villa Marfil.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_shard_doc_15_text"

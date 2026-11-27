@@ -6,11 +6,12 @@ Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software, CR2W entity/character/workspot/journal/localization JSON
 templates, ArchiveXL manifests, TweakXL records, redscript source modules
 (.reds), Cyber Engine Tweaks Lua scripts, Audioware YAML manifests, Python CR2W
-and localization generators, and associated documentation files (the
-"Software"), to deal in the Software without restriction, including without
-limitation the rights to use, copy, modify, merge, publish, distribute,
-sublicense, and/or sell copies of the Software, and to permit persons to whom
-the Software is furnished to do so, subject to the following conditions:
+and localization generators, Typst illustrated novella sources, and associated
+documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
 
 1. Attribution: Explicit credit to the original author (0utKast) and a link to
    the original project repository (https://github.com/0utKast/cyberpunk2077-dead-channel)

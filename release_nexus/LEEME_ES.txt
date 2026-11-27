@@ -1,4 +1,4 @@
-Canal Muerto / Dead Channel (v1.0.0 — Edición Completa Actos I–IV + Localización Bilingüe Completa ES / EN)
+Canal Muerto / Dead Channel (v2.1.1 — Edición Completa Actos I–IV + Localización Bilingüe Completa ES / EN + Novela Ilustrada de 49 Páginas)
 Autor: 0utKast
 Compatibilidad: Cyberpunk 2077 2.x — 100 % Juego Base (no requiere Phantom Liberty / cero dependencias ep1)
 Frameworks base requeridos: RED4ext, ArchiveXL, TweakXL, Codeware, redscript, Audioware, Cyber Engine Tweaks
@@ -15,6 +15,17 @@ CAMPAÑA COMPLETA (FASE 0 + ACTOS I–IV + 3 FINALES RPG):
 - Acto IV Final (La Rejilla Profunda y La Orilla de Ceniza + 3 Finales RPG):
   * Subzona 4A (La Rejilla Profunda, -480 m): Fortaleza monolítica ciberespacial con 3 barreras físicas de Hielo Negro rotas con la cuña de Hex, 2 torretas autónomas (destruibles o desconectables desde la caja coaxial izquierda) y confrontación final con Escarcha ante el Portal de la Frontera.
   * Subzona 4B (La Orilla de Ceniza): Costa NW bajo niebla densa fuera de Night City con el eco de Clara, búnker brutalista de hormigón armado frente al mar con Mnemos y el Conmutador de Núcleo de 1984 con 3 finales RPG distintos (Final A: Síntesis, Final B: Protocolo Ginebra, Final C: Ancla en la Orilla), esquirla conmemorativa según el final, +4.500 €$, 1.800 XP y revólver tecnológico icónico «Frecuencia Cero» (Quasar).
+
+NOVEDADES EN v2.0.0 – v2.1.1:
+- Reescritura y ampliación narrativa completa (Zero 1984): Historia ampliada en todos los actos en torno al exilio de Zero de La Rejilla por micotoxina, el injerto criogénico de grafeno del Dr. Koga y las 4 horas borradas, la revelación del cartucho ROM solo-lectura de Elias «Hex» Ward, Villa Marfil y Tercera Elena Vane-Kuroda, La Rejilla Profunda (-480 m) y el desenlace en La Orilla de Ceniza junto a Clara y Mnemos.
+- Doblaje y guion bilingüe ampliados (500 clips de voz + 16 SFX, 708 claves localizadas): Incluye 247 clips en inglés + 253 en español en 12 roles doblados (con voz masculina dedicada para el protagonista Zero y narrador de archivo diegético).
+- Subtítulos inferiores paginados limpios y Códice CRT 4K: Sustituidos los recuadros BD de pantalla completa que se recortaban por subtítulos inferiores paginados limpios en todos los actos, conservando el lector CRT 1984 legible en 4K.
+- Optimización de arranque rápido de Audioware (DeadChannel.yaml): Manifiesto reducido de 1,24 MB (4.519 entradas) a 207 KB (727 entradas activas en en-us, es-es y es-mx), eliminando el cuello de botella de >100 s al abrir Cyberpunk 2077.
+- Novela ilustrada complementaria gratuita de 49 páginas («Dead Channel: Echoes of 1984»): Disponible como descarga PDF opcional junto al mod en Nexus Mods y GitHub Releases.
+
+NOVEDADES EN v1.1.0:
+- Transiciones diegéticas estilo BD analógica / empalme de cinta con narrador: los saltos entre zonas narrativas dejan de cortar en seco y quedan envueltos en una cortinilla completa 3840x2160 de enlace BD-SimStim 1986-X con efecto de empalme magnético (dc_sfx_bd_splice) y 15 locuciones bilingües (ES/EN) del narrador de archivo que cubren la precarga del sector (con salto opcional [F / X] tras completarse el enlace).
+- Códice CRT 1984 con tipografía 4K y corrección de mando: ampliado el lector CRT de fósforo verde de 2680x1540 a 3360x1860, subiendo el cuerpo de lectura de 31 px a 46 px, títulos a 48 px, directorio lateral de 18 px a 28 px y botones/ayudas a 28 px para lectura cómoda en 4K; eliminada la captura global duplicada de proceed/UI_Apply al pulsar A sobre una fila.
 
 LANZAMIENTO v1.0.0 (PRIMERA VERSION PUBLICA):
 - Consolidación de la campaña completa en 4 actos (Fase 0 + Actos I–IV + 3 finales RPG), doblaje y localización integral ES/EN (404 clips de voz + 15 efectos SFX, 667 entradas localizadas), 22 expedientes CRT analógicos, visor SimStim 440x440 en vivo, barrido completo anti-Arasaka y cimentación final de Acto I y La Rejilla Profunda / Portal de la Frontera.

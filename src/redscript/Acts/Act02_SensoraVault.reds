@@ -360,7 +360,7 @@ public class DeadChannelAct02Handler extends IScriptable {
         }
         qs.SetFact(factName, 1);
         let steps: array<ref<DeadChannelSpeechStep>>;
-        ArrayPush(steps, this.m_sys.MakeSpeechStep(eventName, n"v_narr", n"V", scnDialogLineType.Regular, duration));
+        ArrayPush(steps, this.m_sys.MakeSpeechStep(eventName, n"narrator", n"Narrador", scnDialogLineType.Regular, duration));
         this.m_sys.StartSpeechSequence(steps, 0);
     }
 
@@ -463,15 +463,15 @@ public class DeadChannelAct02Handler extends IScriptable {
         if Equals(ownerTag, n"dc_act02_sable_ctrl") {
             if optionId == 1 {
                 qs.SetFact(n"dc_a2_asked_simstim", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_ask_simstim", n"player", n"Cero", scnDialogLineType.Regular, 4.08));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_ctrl_plan", n"sable", n"Sable", scnDialogLineType.Regular, 12.36));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_ask_simstim", n"player", n"Cero", scnDialogLineType.Regular, 5.17));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_ctrl_plan", n"sable", n"Sable", scnDialogLineType.Regular, 19.32));
                 this.m_sys.StartSpeechSequence(steps, 301);
                 return true;
             }
             if optionId == 2 {
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_start_op", n"player", n"Cero", scnDialogLineType.Regular, 4.12));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_ctrl_go", n"sable", n"Sable", scnDialogLineType.Regular, 10.76));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_rime_wire_ready", n"rime", n"Escarcha", scnDialogLineType.Holocall, 10.44));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_start_op", n"player", n"Cero", scnDialogLineType.Regular, 7.88));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_ctrl_go", n"sable", n"Sable", scnDialogLineType.Regular, 4.92));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_rime_wire_ready", n"rime", n"Escarcha", scnDialogLineType.Holocall, 9.24));
                 this.m_sys.StartSpeechSequence(steps, 302);
                 return true;
             }
@@ -487,9 +487,6 @@ public class DeadChannelAct02Handler extends IScriptable {
                 if nextVal > 0 {
                     this.m_sys.ShowRelicBanner(n"dc_banner_a2_simstim_on", "[SIMSTIM 440x440] Enlace óptico de Sable acoplado por cable coaxial");
                     this.m_sys.SyncUnlockedArchiveJournalEntries();
-                    if qs.GetFact(n"dc_a2_turret_down") > 0 {
-                        this.PlayNarratorOnce(qs, n"dc_a2_narr_simstim", n"dc_narr_a2_simstim", 13.24);
-                    }
                 } else {
                     this.m_sys.ShowRelicBanner(n"dc_banner_a2_simstim_off", "[SIMSTIM] Canal óptico en pausa");
                 }
@@ -521,8 +518,8 @@ public class DeadChannelAct02Handler extends IScriptable {
                 this.AdvanceStage(qs, jm, "quests/side_quest/dead_channel_act2_quest/phase_act2/03_a2_simstim_cctv", 4);
                 this.m_sys.SyncUnlockedArchiveJournalEntries();
                 this.SyncSimStimHudFromState(player, 7, qs.GetFact(n"dc_act02_stage"), qs);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_rime_turret_down", n"rime", n"Escarcha", scnDialogLineType.Holocall, 10.32));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_simstim_clear", n"sable", n"Sable", scnDialogLineType.Holocall, 10.28));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_rime_turret_down", n"rime", n"Escarcha", scnDialogLineType.Holocall, 8.37));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_simstim_clear", n"sable", n"Sable", scnDialogLineType.Holocall, 7.80));
                 this.m_sys.StartSpeechSequence(steps, 0);
                 return true;
             }
@@ -540,23 +537,23 @@ public class DeadChannelAct02Handler extends IScriptable {
         if Equals(ownerTag, n"dc_act02_hex_wire") {
             if optionId == 21 {
                 qs.SetFact(n"dc_a2_asked_curse", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_ask_curse", n"player", n"Cero", scnDialogLineType.Regular, 4.04));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_ans_curse", n"hex", n"Hex", scnDialogLineType.Holocall, 13.62));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_ask_curse", n"player", n"Cero", scnDialogLineType.Regular, 9.46));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_ans_curse", n"hex", n"Hex", scnDialogLineType.Holocall, 29.73));
                 this.m_sys.StartSpeechSequence(steps, 331);
                 return true;
             }
             if optionId == 22 {
                 qs.SetFact(n"dc_a2_twist_known", 1);
                 this.m_sys.SyncUnlockedArchiveJournalEntries();
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_ask_twist", n"player", n"Cero", scnDialogLineType.Regular, 8.32));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_ans_twist", n"hex", n"Hex", scnDialogLineType.Holocall, 17.28));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_ask_twist", n"player", n"Cero", scnDialogLineType.Regular, 12.00));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_ans_twist", n"hex", n"Hex", scnDialogLineType.Holocall, 31.25));
                 this.m_sys.StartSpeechSequence(steps, 332);
                 return true;
             }
             if optionId == 23 {
                 qs.SetFact(n"dc_a2_twist_known", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_promise_burn", n"player", n"Cero", scnDialogLineType.Regular, 4.98));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_signoff", n"hex", n"Hex", scnDialogLineType.Holocall, 9.46));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_zero_promise_burn", n"player", n"Cero", scnDialogLineType.Regular, 7.96));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_signoff", n"hex", n"Hex", scnDialogLineType.Holocall, 13.09));
                 this.m_sys.StartSpeechSequence(steps, 333);
                 return true;
             }
@@ -602,9 +599,8 @@ public class DeadChannelAct02Handler extends IScriptable {
                 this.SyncSimStimHudFromState(player, 9, 7, qs);
             }
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_geneva_purge_bark", n"geneva", n"Purga Ginebra", scnDialogLineType.Regular, 7.38));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_vault_warn", n"sable", n"Sable", scnDialogLineType.Regular, 8.82));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_narr_a2_twist", n"v_narr", n"V", scnDialogLineType.Regular, 13.56));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_geneva_purge_bark", n"geneva", n"Purga Ginebra", scnDialogLineType.Regular, 6.88));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_vault_warn", n"sable", n"Sable", scnDialogLineType.Regular, 6.35));
             this.m_sys.StartSpeechSequence(steps, 0);
             return;
         }
@@ -621,16 +617,13 @@ public class DeadChannelAct02Handler extends IScriptable {
             this.m_ctrlDiagLogged = false;
             this.m_sys.SyncUnlockedArchiveJournalEntries();
             this.m_sys.ShowRelicBanner(n"dc_banner_a2_ready", "[CANAL MUERTO — ACTO II] Sala Técnica de la Pirámide Sensora");
-            this.PlayNarratorOnce(qs, n"dc_a2_narr_entry", n"dc_narr_a2_entry", 15.40);
         } else if postActionId == 302 {
             this.AdvanceStage(qs, jm, "quests/side_quest/dead_channel_act2_quest/phase_act2/04_a2_descend_hall", 5);
-            this.PlayNarratorOnce(qs, n"dc_a2_narr_hall", n"dc_narr_a2_hall", 14.20);
         } else if postActionId == 303 {
             this.m_vaultDiagLogged = false;
             this.m_vaultStreamWaitTicks = 0;
-            this.PlayNarratorOnce(qs, n"dc_a2_narr_vault", n"dc_narr_a2_vault", 13.88);
         } else if postActionId == 306 {
-            this.PlayNarratorOnce(qs, n"dc_a2_narr_outro", n"dc_narr_a2_outro", 15.64);
+            this.PlayNarratorOnce(qs, n"dc_a2_narr_outro", n"dc_narr_a2_outro", 24.60);
         }
     }
 
@@ -704,7 +697,7 @@ public class DeadChannelAct02Handler extends IScriptable {
         if qs.GetFact(n"dc_a2_sable_cam_hint") == 0 && qs.GetFact(n"dc_a2_turret_down") == 0 && !this.m_sys.m_isPlayingDialogueSequence {
             qs.SetFact(n"dc_a2_sable_cam_hint", 1);
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_simstim_cam", n"sable", n"Sable", scnDialogLineType.Holocall, 11.80));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_simstim_cam", n"sable", n"Sable", scnDialogLineType.Holocall, 11.84));
             this.m_sys.StartSpeechSequence(steps, 0);
         }
     }
@@ -848,7 +841,7 @@ public class DeadChannelAct02Handler extends IScriptable {
             if qs.GetFact(n"dc_a2_sable_greeted") == 0 {
                 qs.SetFact(n"dc_a2_sable_greeted", 1);
                 let steps: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_ctrl_01", n"sable", n"Sable", scnDialogLineType.Regular, 12.74));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_ctrl_01", n"sable", n"Sable", scnDialogLineType.Regular, 12.04));
                 this.m_sys.StartSpeechSequence(steps, 301);
             } else {
                 this.ShowSableCtrlDialogHub();
@@ -937,7 +930,7 @@ public class DeadChannelAct02Handler extends IScriptable {
                 qs.SetFact(n"dc_a2_hex_greeted", 1);
                 this.m_sys.PlaySfx(n"dc_sfx_deck_jack_in");
                 let steps: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_wake_01", n"hex", n"Hex", scnDialogLineType.Holocall, 11.04));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_hex_wake_01", n"hex", n"Hex", scnDialogLineType.Holocall, 15.92));
                 this.m_sys.StartSpeechSequence(steps, 330);
             } else {
                 this.ShowHexWireDialogHub();
@@ -1703,7 +1696,7 @@ public class DeadChannelAct02Handler extends IScriptable {
                 this.AdvanceStage(qs, jm, "quests/side_quest/dead_channel_act2_quest/phase_act2/05_a2_security_patrol", 6);
                 this.m_sys.ShowRelicBanner(n"dc_banner_a2_vault_open", "[GALERÍA DESPEJADA] Mamparo criogénico abierto — Entra en la Bóveda Sensora");
                 let steps: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_vault_ready", n"sable", n"Sable", scnDialogLineType.Holocall, 10.26));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a2_sable_vault_ready", n"sable", n"Sable", scnDialogLineType.Holocall, 9.24));
                 this.m_sys.StartSpeechSequence(steps, 0);
                 return 0.30;
             }
@@ -1721,7 +1714,7 @@ public class DeadChannelAct02Handler extends IScriptable {
                 this.AdvanceStage(qs, jm, "quests/side_quest/dead_channel_act2_quest/phase_act2/07_a2_purge_squad", 8);
                 this.SyncSimStimHudFromState(player, 9, 8, qs);
                 let stepsP: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(stepsP, this.m_sys.MakeSpeechStep(n"dc_a2_sable_escape_ok", n"sable", n"Sable", scnDialogLineType.Regular, 9.08));
+                ArrayPush(stepsP, this.m_sys.MakeSpeechStep(n"dc_a2_sable_escape_ok", n"sable", n"Sable", scnDialogLineType.Regular, 7.20));
                 this.m_sys.StartSpeechSequence(stepsP, 0);
                 return 0.30;
             }

@@ -1,6 +1,6 @@
 [center][size=6][b]DEAD CHANNEL / CANAL MUERTO[/b][/size]
-[size=4][b]v1.0.0 — Complete 4-Act Wired Cyberpunk Narrative Expansion (Full English & Spanish Voices + UI)[/b][/size]
-[size=3][i]Phase 0 + Acts I–IV + 3 RPG Endings • 404 Custom Bilingual Voice Lines (202 EN + 202 ES) + 15 Analog SFX • 22 Analog CRT Dossiers • 440×440 Wired SimStim HUD • 5 Iconic Weapons • Active Combat Ally Sable • Base Game 2.x Compatible (0 Phantom Liberty / 0 ep1) • 100% Open Permissions[/i][/size]
+[size=4][b]v2.1.1 — Complete 4-Act Wired Cyberpunk Narrative Expansion (Full English & Spanish Voices + UI)[/b][/size]
+[size=3][i]Phase 0 + Acts I–IV + 3 RPG Endings • 500 Custom Bilingual Voice Lines (247 EN + 253 ES) + 16 Analog SFX • 22 Analog CRT Dossiers (4K Reader) • Clean Paginated Subtitles • 440×440 Wired SimStim HUD • 5 Iconic Weapons • Free 49-Page Illustrated Novella • Base Game 2.x Compatible (0 ep1) • 100% Open Permissions[/i][/size]
 [size=3][b]Official 4K Trailer (YouTube):[/b] [url=https://youtu.be/taogYMiLWqQ]youtu.be/taogYMiLWqQ[/url]  •  [b]GitHub Open Source (MIT / Open Permissions):[/b] [url=https://github.com/0utKast/cyberpunk2077-dead-channel]github.com/0utKast/cyberpunk2077-dead-channel[/url][/size]
 
 [youtube]taogYMiLWqQ[/youtube][/center]
@@ -10,7 +10,9 @@
 [size=5][b]WHAT IS DEAD CHANNEL? (ENGLISH)[/b][/size]
 [i]"The sky above the port was the color of television, tuned to a dead channel."[/i]
 
-[b]Dead Channel (v1.0.0)[/b] ([i]Canal Muerto[/i]) is a standalone, fully voiced 4-Act narrative expansion for [b]Cyberpunk 2077 (2.x Base Game — no Phantom Liberty DLC required)[/b], freely inspired by William Gibson's [i]Neuromancer[/i] (1984) and foundational 1980s analog cyberpunk fiction.
+[b]Dead Channel (v2.1.1)[/b] ([i]Canal Muerto[/i]) is a standalone, fully voiced 4-Act narrative expansion for [b]Cyberpunk 2077 (2.x Base Game — no Phantom Liberty DLC required)[/b], freely inspired by William Gibson's [i]Neuromancer[/i] (1984) and foundational 1980s analog cyberpunk fiction.
+
+[b]New in v2.0.0 – v2.1.1:[/b] Complete [b]1984 Zero narrative rewrite[/b] across all acts (mycotoxin exile from The Grid, Dr. Koga's cryo-graphene bridge surgery and 4 erased hours, Elias "Hex" Ward's 1984 Read-Only ROM, Ivory Villa & Third Elena Vane-Kuroda, and The Ash Shore 1984 Copper Knife Switch), upgraded [b]500-clip bilingual voice-over[/b] (with dedicated male Zero voice and diegetic archivist narrator), [b]clean paginated bottom subtitles[/b] replacing clipped overlays, a [b]slimmed fast-boot Audioware manifest[/b] ([font=Courier New]207 KB[/font] / [font=Courier New]727[/font] IDs eliminating slow game startup), and a free [b]49-Page Collector's Illustrated Companion Novella[/b] ([i]Dead Channel: Echoes of 1984[/i]) in Optional Files / GitHub Releases!
 
 Built from the ground up with isolated off-grid custom sectors blended cleanly into atmospheric Night City locations, Dead Channel strips away wireless netrunning inside blackout zones—forcing you onto ringing copper payphones, hardwired CCTV camera chains, green-phosphor 1984 CRT archives, monolithic cyberspace dataforts, and a coaxial [b]440×440 SimStim HUD[/b] shared live with your operative ally [b]Sable[/b].
 
@@ -21,8 +23,8 @@ Built from the ground up with isolated off-grid custom sectors blended cleanly i
 [*][b]True Wireless Blackout Corridors:[/b] Inside Grey Dock's off-grid blackout zone, mobile holocalls ([font=Courier New][T][/font]) and wireless quickhacks ([font=Courier New][TAB][/font]) are completely offline—relying on ringing copper landline payphones, hardwired junction switches, and direct tactical action.[/*]
 [*][b]Interactive 1984 Green-Phosphor Analog CRT Archive (22 Dossiers):[/b] Browse declassified pre-crash files in-world through a native Codeware monochrome CRT terminal accessible from Kabuki's [font=Courier New]1986-X[/font] Sarcophagus or the Act IV Core Switch—every unlocked dossier automatically syncs to your [b]Journal > Shards[/b].[/*]
 [*][b]Live Coaxial 440×440 SimStim Telemetry HUD:[/b] Persistent custom HUD interface displaying real-time objective link telemetry, Black ICE breach stages, turret status, and orbital/coastal extraction coordinates alongside Sable's signal without stealing movement or combat controls.[/*]
-[*][b]Hardwired CCTV Chains & Active Combat Ally (Sable):[/b] Hijack linked [font=Courier New]CAM-01 -> CAM-02[/font] surveillance feeds, override automated turrets or trip left coaxial breakers, detonate high-voltage capacitor traps, and fight alongside custom combat-ready ally [b]Sable[/b] across subterranean vault purges and an ivory penthouse dual boss fight ([b]8 custom unique NPCs[/b], [b]6 custom workspot loops[/b], and [b]38 custom CR2W entities[/b]).[/*]
-[*][b]100% Bilingual Full Voice-Over & Localization (English & Spanish in One Archive):[/b] Includes [b]404 original studio-mastered voice clips[/b] (202 English + 202 Spanish across 14 voiced characters with full Male V & Female V support) plus [b]15 custom analog SFX[/b], [b]667 localized EN/ES entries[/b], synchronized timed subtitles, localized speaker tags, Shards, SimStim labels, and an auto-detecting bilingual CET Studio overlay ([font=Courier New][UI: EN/ES][/font] toggleable live).[/*]
+[*][b]Hardwired CCTV Chains & Active Combat Ally (Sable):[/b] Hijack linked [font=Courier New]CAM-01 -> CAM-02[/font] surveillance feeds, override automated turrets or trip left coaxial breakers, detonate high-voltage capacitor traps, and fight alongside custom combat-ready ally [b]Sable[/b] across subterranean vault purges and an ivory penthouse dual boss fight ([b]8 custom unique NPCs[/b], [b]6 custom workspot loops[/b], and [b]46 custom CR2W entities[/b]).[/*]
+[*][b]100% Bilingual Full Voice-Over & Localization (English & Spanish in One Archive):[/b] Includes [b]500 original studio-mastered voice clips[/b] (247 English + 253 Spanish across 12 voiced roles with dedicated male Zero protagonist & archivist narrator) plus [b]16 custom analog SFX[/b], [b]708 localized EN/ES entries[/b], clean paginated bottom subtitles, localized speaker tags, Shards, SimStim labels, fast-boot Audioware YAML ([font=Courier New]207 KB[/font]), and an auto-detecting bilingual CET Studio overlay ([font=Courier New][UI: EN/ES][/font] toggleable live).[/*]
 [*][b]Native Yellow GPS Routing & Clean Replayability:[/b] Leads cleanly to the [font=Courier New]1986-X[/font] Magnetic Tape Archive Sarcophagus tucked under Kabuki's overpass in Watson; replay any completed act cleanly without duplicating eddies or iconic weapons.[/*]
 [/list]
 
@@ -73,20 +75,20 @@ Built from the ground up with isolated off-grid custom sectors blended cleanly i
 
 [b]Installation & Switching Languages (EN / ES):[/b]
 [list=1]
-[*]Download [font=Courier New]DeadChannel_v1.0.0.zip[/font] from the [b]Files[/b] tab and install via [b]Vortex[/b] / [b]Mod Organizer 2[/b], or extract directly into your [font=Courier New]Cyberpunk 2077[/font] root folder ([font=Courier New]archive/[/font], [font=Courier New]bin/[/font], [font=Courier New]r6/[/font]).[/*]
-[*][b]Full English or Full Spanish in One Unified Package:[/b] Set Cyberpunk 2077 [b]Settings -> Language -> Text, Subtitles, and Voice-Over[/b] all to [b]English[/b] (or [b]Spanish / Español[/b]) to enjoy all 202 studio-voiced dialogue lines per language, timed subtitles, CRT dossiers, SimStim telemetry, Journal entries, and speaker labels in that language. CET's Studio panel also auto-detects language and adds a live [font=Courier New][UI: EN/ES][/font] toggle.[/*]
+[*]Download [font=Courier New]DeadChannel_v2.1.1.zip[/font] from the [b]Files[/b] tab (plus the optional [b]49-Page Illustrated Companion Novella PDF[/b]) and install via [b]Vortex[/b] / [b]Mod Organizer 2[/b], or extract directly into your [font=Courier New]Cyberpunk 2077[/font] root folder ([font=Courier New]archive/[/font], [font=Courier New]bin/[/font], [font=Courier New]r6/[/font]).[/*]
+[*][b]Full English or Full Spanish in One Unified Package:[/b] Set Cyberpunk 2077 [b]Settings -> Language -> Text, Subtitles, and Voice-Over[/b] all to [b]English[/b] (or [b]Spanish / Español[/b]) to enjoy all 247 EN / 253 ES studio-voiced dialogue lines, paginated bottom subtitles, CRT dossiers, SimStim telemetry, Journal entries, and speaker labels in that language. CET's Studio panel also auto-detects language and adds a live [font=Courier New][UI: EN/ES][/font] toggle.[/*]
 [/list]
 
 [line]
 
-[center][size=6][b]EDICIÓN COMPLETA EN ESPAÑOL — CANAL MUERTO v1.0.0[/b][/size]
-[size=4][b]Expansión Narrativa Ciberpunk en 4 Actos + Fase 0 (Doblaje y Localización Completa ES / EN — Juego Base 2.x)[/b][/size]
+[center][size=6][b]EDICIÓN COMPLETA EN ESPAÑOL — CANAL MUERTO v2.1.1[/b][/size]
+[size=4][b]Expansión Narrativa Ciberpunk en 4 Actos + Fase 0 + Novela Ilustrada de 49 Páginas (Doblaje y Localización ES / EN — Juego Base 2.x)[/b][/size]
 [size=3][b]Tráiler Oficial 4K (YouTube):[/b] [url=https://youtu.be/taogYMiLWqQ]youtu.be/taogYMiLWqQ[/url]  •  [b]Repositorio GitHub (MIT):[/b] [url=https://github.com/0utKast/cyberpunk2077-dead-channel]github.com/0utKast/cyberpunk2077-dead-channel[/url][/size][/center]
 
 [size=4][b]¿Qué es Canal Muerto / Dead Channel?[/b][/size]
 [i]"El cielo sobre el puerto tenía el color de un televisor sintonizado en un canal muerto."[/i]
 
-[b]Canal Muerto (v1.0.0)[/b] ([i]Dead Channel[/i]) es una expansión narrativa independiente y doblada al completo en [b]4 Actos + Fase 0[/b] para el [b]Juego Base de Cyberpunk 2077 (2.x — no requiere Phantom Liberty)[/b], inspirada libremente en [i]Neuromante[/i] (1984) de William Gibson y el ciberpunk analógico-cableado de los años 80. Combina sectores cerrados propios sin red inalámbrica con localizaciones atmosféricas de Night City, obligando a usar cabinas públicas de cobre, cámaras CCTV enlazadas, un terminal CRT de fósforo verde de 1984 con [b]22 expedientes[/b] y un monitor coaxial [b]SimStim de 440×440[/b] compartido con Sable.
+[b]Canal Muerto (v2.1.1)[/b] ([i]Dead Channel[/i]) es una expansión narrativa independiente y doblada al completo en [b]4 Actos + Fase 0[/b] para el [b]Juego Base de Cyberpunk 2077 (2.x — no requiere Phantom Liberty)[/b], inspirada libremente en [i]Neuromante[/i] (1984) de William Gibson y el ciberpunk analógico-cableado de los años 80. Incluye la historia reescrita y ampliada (exilio de Zero, injerto de grafeno del Dr. Koga, ROM solo-lectura de Hex y Orilla de Ceniza), [b]500 clips de voz bilingües[/b] (247 EN + 253 ES), subtítulos inferiores paginados limpios, manifiesto [b]Audioware de arranque rápido[/b] (207 KB), un terminal CRT de fósforo verde de 1984 con [b]22 expedientes[/b] en 4K, monitor coaxial [b]SimStim de 440×440[/b] compartido con Sable y una [b]novela ilustrada complementaria gratuita de 49 páginas[/b] ([i]Dead Channel: Echoes of 1984[/i]).
 
 [size=4][b]Campaña Completa Incluida (Fase 0 + Actos I–IV + 3 Finales RPG)[/b][/size]
 [list]
@@ -101,7 +103,7 @@ Built from the ground up with isolated off-grid custom sectors blended cleanly i
 [size=4][b]Doblaje Completo, Instalación y Permisos[/b][/size]
 [list=1]
 [*]Instala por separado los frameworks open-source requeridos ([b]RED4ext, ArchiveXL, TweakXL, Codeware, redscript, Audioware y Cyber Engine Tweaks[/b]; nunca van incluidos en el ZIP).[/*]
-[*]Extrae [font=Courier New]DeadChannel_v1.0.0.zip[/font] en la raíz de [b]Cyberpunk 2077[/b] (o instálalo con Vortex / MO2). El archivo único incluye los [b]202 clips de voz en español + 202 en inglés[/b] (para V femenino y masculino) y [b]667 claves localizadas[/b]: selecciona Español o English en Texto, Subtítulos y Voces dentro del juego para cambiar de idioma al instante.[/*]
+[*]Extrae [font=Courier New]DeadChannel_v2.1.1.zip[/font] en la raíz de [b]Cyberpunk 2077[/b] (o instálalo con Vortex / MO2). El archivo único incluye los [b]253 clips de voz en español + 247 en inglés[/b] y [b]708 claves localizadas[/b]: selecciona Español o English en Texto, Subtítulos y Voces dentro del juego para cambiar de idioma al instante. Además puedes descargar gratis el PDF opcional con la [b]Novela Ilustrada de 49 páginas[/b].[/*]
 [/list]
 
 [line]

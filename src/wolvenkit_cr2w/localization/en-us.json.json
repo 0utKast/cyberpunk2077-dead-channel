@@ -370,17 +370,24 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "My nerves still burn—can a wall port even hold me inside the Grid?",
+              "femaleVariant": "Street clinics gave up on the toxin... what kind of surgery are they offering?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_p0_toxin"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Got it. Heading into Coffin 44 for the thermal pass and the deck.",
+              "femaleVariant": "I've got nothing to lose. Heading into Coffin 44 for your test.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_p0_accept"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "What's the point of going back into Coffin 44? I'm 14 days overdue.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_p0_pod"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -409,6 +416,13 @@
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_speaker_rime"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Narrator",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_speaker_narrator"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
@@ -1028,28 +1042,56 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Sealed mirror optics, zero wireless telemetry... How long have you worked with Mercer?",
+              "femaleVariant": "Who backs Colonel Mercer... and what are my odds on Koga's table?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_sable_eyes"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Give me the copper key. I'll clear the back alley and meet you at Koga's clinic.",
+              "femaleVariant": "A manifest with Clara's courier tag slipped out of your lapel—what's the link?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_sable_clara"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Deal. Hand over that relay key—I'll clear the alley and meet you on Koga's bench.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_sable_go"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Who owns the Geneva blind trust bankrolling a nerve rebuild this expensive?",
+              "femaleVariant": "Who are the armed men waiting in the alley toward Dr. Koga's clinic?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_vasko_yard"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Who is the woman in sealed lenses, and what does Koga actually do?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_vasko_sable"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Thanks for laying the cards out, Vasko. Heading over to settle the deal with Sable.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_choice_a1_vasko_go"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "You paid for my nerves—what is the Sensora Pyramid and what's inside that cartridge?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_mercer_who"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Koga found surgical memory cuts alongside the toxin. Did your patron order that too?",
+              "femaleVariant": "Koga found a surgical 4-hour memory excision. Did Geneva order that too?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_choice_a1_mercer_tox"
@@ -2925,7 +2967,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "SECTOR: LOW EARTH ORBIT // ALT: 320 KM  |  COMMS: HARDLINE COAX",
+              "femaleVariant": "SECTOR: LOW EARTH ORBIT // ALT: 200 KM  |  COMMS: HARDLINE COAX",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_doc_15_meta"
@@ -4423,6 +4465,251 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "1986-X ARCHIVE // ANALOG BD-SIMSTIM LINK",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_header"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "NEURAL TAPE SPLICE · ZERO WIRELESS CARRIER · CALIBRATING OPTIC BUS",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_sub_sync"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "CHANNEL: HARDWIRE COAX 14.2 MHz  ·  SYNCING RECORDED MEMORY",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_footer_left"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "1986-X ARCHIVE  ·  [F / X] SKIP LINK",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_footer_right"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "1986-X Archive",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_speaker_archive"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "TRACK 00 // GREY DOCK (OCTOBER 1984)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_p0_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Analog link engaged. Reel 1986-X, Track Zero. You wake inside Vance Kovacs' skin in October 1984. Barely a year ago you lived jacked into the Grid—a boundless digital universe of data and speed alongside Clara—until a mycotoxin burned out your pathways to the Net, erased your final night, and dumped you broke in Grey Dock.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_p0_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "TRACK 01 // GREY DOCK COPPER LINE (1984)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_a1_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Magnetic reel rolling: Track One online. You slip back into Vance Kovacs' weary skin beneath Grey Dock's rain. Having passed the Ice Node test, your mysterious patron has already booked Dr. Koga's underground table to rebuild your synapses... but demands closing the terms face to face before knocking you out.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_a1_greydock"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SECTOR ZERO // MONOCHROME LATTICE",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_grid_zero"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Kuang-0 pulse locked. For the first time since the poisoning, Vance Kovacs drops the weight of flesh and steps back onto the Grid: a monochrome horizon of pure geometry suspended outside time and free of all noise.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_grid_zero"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SPLICE 01 // THE BROKEN BEACON",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_bar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tape splice zero-one. You step inside The Broken Beacon out of the alley downpour. Synthetic tobacco haze and scarred timber shield the dock's only neutral ground where runners close deals off camera.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_bar"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SPLICE 02 // FREIGHT SERVICE YARD",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_alley"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tape splice zero-two. Stepping through the rear door into the rain-slicked freight yard. Goro and the old syndicate gunmen who poisoned you are waiting—knowing if Dr. Koga restores your nerves tonight, you'll remember who ordered your fall.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_alley"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SPLICE 03 // DR. KOGA'S NERVE CLINIC",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_clinic"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tape splice zero-three. Descending beneath the dock concrete into Dr. Koga's frozen basement. No wireless diagnostics or smart scalpels down here: just liquid nitrogen, pure graphene plates, and your last shot at walking the digital world again.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_clinic"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SPLICE 04 // COLONEL MERCER'S BACKROOM",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_mercer"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tape splice zero-four. Behind the operating bay waits a windowless concrete chamber cut off from every signal. Colonel Mercer stands inside: the officer who bought your new nerves... though his real target inside the Sensora Pyramid will make you question why.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_mercer"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "TRACK 02 // SENSORA PYRAMID CONTROL ROOM",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_sensora_ctrl"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Analog link locked: Track Two of 1986-X. On nerves freshly grafted by Dr. Koga, Vance Kovacs and Sable drop through forgotten service shafts beneath the Sensora Pyramid. Zero radio waves pierce its copper skin... and Geneva Division patrols below are armed to drop any intruder on sight.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_sensora_ctrl"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SPLICE 05 // GENEVA SECURITY GALLERY",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_sensora_hall"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tape splice zero-five. Cycling the heavy bulkhead down into Geneva Division's armed security gallery.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_sensora_hall"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SPLICE 06 // SENSORA CRYOGENIC VAULT",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_sensora_vault"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tape splice zero-six. Columns of white vapor curl around the cryo-cradle holding the digitized mind of Elias 'Hex' Ward—the mentor who taught Zero how to conquer the Grid, reduced to read-only silicon.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_sensora_vault"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "TRACK 03 // SOLSTICE ORBITAL SPIRE",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_orbital"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Analog relay locked: Track Three of 1986-X. The covert trust lifts Vance and Sable 200 kilometers above the Pacific to Solstice Spire. Behind the orbital glass waits Colonel Mercer... yet something inside his own skull is starting to crack.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_orbital"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "SPLICE 07 // IVORY VILLA PENTHOUSE",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_villa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Tape splice zero-seven. You cross the pressurized seal out of orbital steel into Ivory Villa's aristocratic hush: carved timber, cold gold leaf, and synthetic rain.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_villa"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "TRACK 04 // THE DEEP GRID (1984 CORE)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_deep_grid"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Final analog breach: Track Four of 1986-X. Riding Koga's rebuilt nerves and your own pre-split master wedge, you plunge 480 meters beneath dead Night City servers into the Deep Grid's 1984 core. Three Black Ice pylons bar the causeway toward Clara.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_deep_grid"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "FINAL SPLICE // THE ASH SHORE",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_ash_shore"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Final splice beyond the Frontier Wall. Copper wires, steel towers, and Deep Grid darkness dissolve. Damp sand and grey surf whisper beneath mist under your boots... and beside the amber beacon waits Clara.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_ash_shore"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "DISENGAGING REEL // KABUKI, NIGHT CITY (2077)",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_title_return_kabuki"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Disengaging the 1986-X magnetic reel. Analog static folds back along copper conduits as you return beneath Kabuki's rain in 2077.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "dc_bd_narr_return_kabuki"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
               "femaleVariant": "FILE 01: THE 1986-X SARCOPHAGUS & THE YEAR 1984",
               "maleVariant": "",
               "primaryKey": "0",
@@ -4584,7 +4871,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "SECTOR: LOW EARTH ORBIT // ALT: 320 KM  |  COMMS: HARDLINE COAX\n\nLong before orbital crystal palaces welcomed Night City VIPs, Solstice Spire served as Geneva Division's silent radiation vault—a pressurized steel spine engineered so no radio burst could bridge Earth without passing through copper repeaters.\n\nOnly senior trustees holding thermal boarding passes stepped inside its Earth-facing gallery.\n\nLOCAL OBSERVATION:\nBeneath the outer hull plates run twin armored conduits connecting the orbital infirmary directly to House Vane-Kuroda's private suite—code-named Ivory Villa.",
+              "femaleVariant": "SECTOR: LOW EARTH ORBIT // ALT: 200 KM  |  COMMS: HARDLINE COAX\n\nLong before orbital crystal palaces welcomed Night City VIPs, Solstice Spire served as Geneva Division's silent radiation vault—a pressurized steel spine engineered so no radio burst could bridge Earth without passing through copper repeaters.\n\nOnly senior trustees holding thermal boarding passes stepped inside its Earth-facing gallery.\n\nLOCAL OBSERVATION:\nBeneath the outer hull plates run twin armored conduits connecting the orbital infirmary directly to House Vane-Kuroda's private suite—code-named Ivory Villa.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "dc_shard_doc_15_text"

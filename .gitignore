@@ -7,6 +7,10 @@
 *.rar
 *.7z
 
+# Rendered page QA previews
+fanfic/preview/
+fanfic/assets/frames_qa_grid.jpg
+
 # Python / OS / Env artifacts
 __pycache__/
 *.pyc

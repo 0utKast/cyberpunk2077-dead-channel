@@ -84,10 +84,59 @@ public class DeadChannelTeleportPrewarmCallback extends DelayCallback {
     public let destLocation: Int32;
     public let postActionId: Int32;
     public let attempt: Int32;
+    public let fromBdTransition: Bool;
 
     public func Call() -> Void {
         if IsDefined(this.system) {
-            this.system.ProcessTeleportPrewarm(this.token, this.destPos, this.destYaw, this.destLocation, this.postActionId, this.attempt);
+            this.system.ProcessTeleportPrewarm(this.token, this.destPos, this.destYaw, this.destLocation, this.postActionId, this.attempt, this.fromBdTransition);
+        }
+    }
+}
+
+public class DeadChannelBdTeleportExecCallback extends DelayCallback {
+    public let system: wref<DeadChannelSystem>;
+    public let token: Int32;
+    public let destPos: Vector4;
+    public let destYaw: Float;
+    public let destLocation: Int32;
+    public let postActionId: Int32;
+
+    public func Call() -> Void {
+        if IsDefined(this.system) {
+            this.system.ExecuteBdTeleportStep(this.token, this.destPos, this.destYaw, this.destLocation, this.postActionId);
+        }
+    }
+}
+
+public class DeadChannelBdRevealCallback extends DelayCallback {
+    public let system: wref<DeadChannelSystem>;
+    public let token: Int32;
+
+    public func Call() -> Void {
+        if IsDefined(this.system) {
+            this.system.OnBdRevealTimer(this.token);
+        }
+    }
+}
+
+public class DeadChannelBdNarrStartCallback extends DelayCallback {
+    public let system: wref<DeadChannelSystem>;
+    public let token: Int32;
+
+    public func Call() -> Void {
+        if IsDefined(this.system) {
+            this.system.StartBdNarratorNow(this.token);
+        }
+    }
+}
+
+public class DeadChannelBdHideDoneCallback extends DelayCallback {
+    public let system: wref<DeadChannelSystem>;
+    public let token: Int32;
+
+    public func Call() -> Void {
+        if IsDefined(this.system) {
+            this.system.HideBdOverlayAfterFade(this.token);
         }
     }
 }
@@ -195,6 +244,20 @@ public class DeadChannelSystem extends ScriptableSystem {
     private let m_gridShellId: EntityID;
     private let m_deepGridShellId: EntityID;
     private let m_teleportToken: Int32;
+
+    // Transiciones diegéticas BD / Cinta Analógica 1986-X con narrador
+    private let m_bdOverlay: wref<DeadChannelBdTransitionWidget>;
+    private let m_bdTransitionActive: Bool;
+    private let m_bdTransitionStartedAt: Float;
+    private let m_bdTeleportDone: Bool;
+    private let m_bdPendingReveal: Bool;
+    private let m_bdPendingPostActionId: Int32;
+    private let m_bdPendingVoiceEvt: CName;
+    private let m_bdPendingFallbackDur: Float;
+    private let m_bdNarrEvent: CName;
+    private let m_bdNarrBackend: Int32;
+    private let m_bdNarrVariant: CName;
+    private let m_bdNarrEntity: EntityID;
 
     // Lip-sync facial y seguimiento de mirada para NPCs
     private let m_lipSyncToken: Int32;
@@ -463,6 +526,17 @@ public class DeadChannelSystem extends ScriptableSystem {
         this.m_crtCloseNarrDur = 0.00;
         this.m_kabukiHubIsAct01 = false;
         this.m_kabukiHubCanResume = false;
+        this.m_bdTransitionActive = false;
+        this.m_bdTransitionStartedAt = 0.00;
+        this.m_bdTeleportDone = false;
+        this.m_bdPendingReveal = false;
+        this.m_bdPendingPostActionId = 0;
+        this.m_bdPendingVoiceEvt = n"None";
+        this.m_bdPendingFallbackDur = 0.00;
+        this.m_bdNarrEvent = n"None";
+        this.m_bdNarrBackend = 0;
+        this.m_bdNarrVariant = n"None";
+        this.m_bdNarrEntity = new EntityID();
 
         this.m_dialogActive = false;
         this.m_dialogConfirmArmed = false;
@@ -494,6 +568,8 @@ public class DeadChannelSystem extends ScriptableSystem {
         }
         this.m_pausedByUiMenu = false;
         this.m_isCrtPopupOpen = false;
+        this.CancelBdTransition();
+        this.m_bdOverlay = null;
         this.m_crtCloseNarrEvent = n"None";
         this.m_crtCloseNarrFact = n"None";
         this.m_crtCloseNarrDur = 0.00;
@@ -680,6 +756,10 @@ public class DeadChannelSystem extends ScriptableSystem {
     }
 
     public final func ExecuteDelayedCheckpoint() -> Void {
+        if this.m_bdTransitionActive {
+            this.RequestDelayedCheckpoint(1.50);
+            return;
+        }
         let game: GameInstance = this.GetGameInstance();
         let player: ref<PlayerPuppet> = GameInstance.GetPlayerSystem(game).GetLocalPlayerMainGameObject() as PlayerPuppet;
         if this.IsGameplayReady(player) {
@@ -915,6 +995,25 @@ public class DeadChannelSystem extends ScriptableSystem {
         if IsDefined(cur) && Equals(cur, widget) {
             cur.ForceHide();
             this.m_simStimHud = null;
+        }
+    }
+
+    public final func RegisterBdOverlay(widget: ref<DeadChannelBdTransitionWidget>) -> Void {
+        let cur: ref<DeadChannelBdTransitionWidget> = this.m_bdOverlay;
+        if IsDefined(cur) && !Equals(cur, widget) {
+            cur.ForceHide();
+        }
+        this.m_bdOverlay = widget;
+        if IsDefined(widget) && !this.m_bdTransitionActive {
+            widget.ForceHide();
+        }
+    }
+
+    public final func UnregisterBdOverlay(widget: ref<DeadChannelBdTransitionWidget>) -> Void {
+        let cur: ref<DeadChannelBdTransitionWidget> = this.m_bdOverlay;
+        if IsDefined(cur) && Equals(cur, widget) {
+            cur.ForceHide();
+            this.m_bdOverlay = null;
         }
     }
 
@@ -2479,12 +2578,193 @@ public class DeadChannelSystem extends ScriptableSystem {
         }
     }
 
+    private final func StopBdNarrAudio() -> Void {
+        if IsNameValid(this.m_bdNarrEvent) && NotEquals(this.m_bdNarrEvent, n"None") && this.m_bdNarrBackend != 0 {
+            let speakerName: CName = StringToName(this.GetLoc(n"dc_speaker_narrator", "Narrador"));
+            DeadChannelAudioBridge.StopSpeech(
+                this.GetGameInstance(),
+                this.m_bdNarrBackend,
+                this.m_bdNarrEvent,
+                this.m_bdNarrVariant,
+                this.m_bdNarrEntity,
+                speakerName
+            );
+        }
+        this.m_bdNarrEvent = n"None";
+        this.m_bdNarrBackend = 0;
+        this.m_bdNarrVariant = n"None";
+        this.m_bdNarrEntity = new EntityID();
+    }
+
+    private final func CancelBdTransitionInternal(bumpToken: Bool) -> Void {
+        if bumpToken {
+            this.m_teleportToken += 1;
+        }
+        this.StopBdNarrAudio();
+        this.HideActiveSpeechStepSubtitle();
+        this.SetSkipSpeechHintVisible(false);
+        this.m_bdTransitionActive = false;
+        this.m_bdTransitionStartedAt = 0.00;
+        this.m_bdTeleportDone = false;
+        this.m_bdPendingReveal = false;
+        this.m_bdPendingPostActionId = 0;
+        this.m_bdPendingVoiceEvt = n"None";
+        this.m_bdPendingFallbackDur = 0.00;
+        if IsDefined(this.m_bdOverlay) {
+            this.m_bdOverlay.ForceHide();
+        }
+    }
+
+    public final func CancelBdTransition() -> Void {
+        this.CancelBdTransitionInternal(true);
+    }
+
+    private final func ResolveBdTransitionMetadata(
+        destLocation: Int32,
+        postActionId: Int32,
+        out voiceEvt: CName,
+        out titleStr: String,
+        out narrStr: String,
+        out fallbackDur: Float
+    ) -> Void {
+        if destLocation == 0 {
+            voiceEvt = n"dc_bd_return_kabuki";
+            titleStr = this.GetLoc(n"dc_bd_title_return_kabuki", "DESACOPLANDO CINTA // KABUKI, NIGHT CITY (2077)");
+            narrStr = this.GetLoc(n"dc_bd_narr_return_kabuki", "Desacoplando la bobina magnética 1986-X. La estática analógica se repliega sobre los cables de cobre y regresas bajo la lluvia del viaducto de Kabuki en el año 2077.");
+            fallbackDur = 13.24;
+            return;
+        }
+        if destLocation == 1 {
+            if postActionId == 101 {
+                voiceEvt = n"dc_bd_enter_p0_greydock";
+                titleStr = this.GetLoc(n"dc_bd_title_p0_greydock", "PISTA 00 // DÁRSENA GRIS (OCTUBRE 1984)");
+                narrStr = this.GetLoc(n"dc_bd_narr_p0_greydock", "Enlace analógico activo. Bobina 1986-X, Pista Cero. Despiertas dentro de la piel de Vance Kovacs en octubre de 1984. Hace apenas un año vivías conectado a La Rejilla —un universo digital de datos y velocidad sin límites junto a Clara— hasta que una micotoxina te quemó las vías hacia la Red, borró tu última noche y te arrojó arruinado a Dársena Gris.");
+                fallbackDur = 28.18;
+            } else {
+                voiceEvt = n"dc_bd_enter_a1_greydock";
+                titleStr = this.GetLoc(n"dc_bd_title_a1_greydock", "PISTA 01 // LÍNEA DE COBRE DE DÁRSENA GRIS (1984)");
+                narrStr = this.GetLoc(n"dc_bd_narr_a1_greydock", "Bobina magnética en marcha: Pista Uno en línea. Regresas al pellejo cansado de Vance Kovacs bajo la lluvia de Dársena Gris. Tras superar la prueba del Nodo de Hielo, el misterioso cliente ha reservado ya la mesa clandestina del doctor Koga para reconstruir tus sinapsis... pero exige cerrar los términos frente a frente antes de anestesiarte.");
+                fallbackDur = 21.80;
+            }
+            return;
+        }
+        if destLocation == 2 {
+            voiceEvt = n"dc_bd_enter_grid_zero";
+            titleStr = this.GetLoc(n"dc_bd_title_grid_zero", "SECTOR CERO // RETÍCULA MONOCROMA");
+            narrStr = this.GetLoc(n"dc_bd_narr_grid_zero", "Pulso Kuang-0 fijado. Por primera vez desde el envenenamiento, Vance Kovacs abandona el peso de la carne y vuelve a pisar La Rejilla: un horizonte monocromo de líneas puras suspendido fuera del tiempo y lejos de todo ruido.");
+            fallbackDur = 16.37;
+            return;
+        }
+        if destLocation == 3 {
+            voiceEvt = n"dc_bd_enter_bar";
+            titleStr = this.GetLoc(n"dc_bd_title_bar", "EMPALME 01 // BAR EL FARO ROTO");
+            narrStr = this.GetLoc(n"dc_bd_narr_bar", "Empalme cero-uno. Cruzas el umbral de El Faro Roto dejando atrás el aguacero del callejón. Aquí el humo de tabaco sintético y los viejos tableros de madera protegen la única zona neutral del muelle donde nadie graba conversaciones.");
+            fallbackDur = 15.44;
+            return;
+        }
+        if destLocation == 4 {
+            voiceEvt = n"dc_bd_enter_alley";
+            titleStr = this.GetLoc(n"dc_bd_title_alley", "EMPALME 02 // PATIO DE CARGA TRASERO");
+            narrStr = this.GetLoc(n"dc_bd_narr_alley", "Empalme cero-dos. Sales por la puerta trasera hacia el patio de mercancías bajo la lluvia. Allí aguardan Goro y los sicarios del viejo sindicato que te envenenó: saben que si el doctor Koga te devuelve los nervios esta noche, recordarás quién firmó tu caída.");
+            fallbackDur = 16.26;
+            return;
+        }
+        if destLocation == 5 {
+            voiceEvt = n"dc_bd_enter_clinic";
+            titleStr = this.GetLoc(n"dc_bd_title_clinic", "EMPALME 03 // CLÍNICA NERVIOSA DEL DR. KOGA");
+            narrStr = this.GetLoc(n"dc_bd_narr_clinic", "Empalme cero-tres. Desciendes bajo el hormigón del muelle hacia el sótano helado del doctor Koga. Aquí no existen los diagnósticos por red ni los bisturíes conectados: solo nitrógeno líquido, placas de grafeno puro y la última oportunidad de volver a caminar por el mundo digital.");
+            fallbackDur = 19.64;
+            return;
+        }
+        if destLocation == 6 {
+            voiceEvt = n"dc_bd_enter_mercer";
+            titleStr = this.GetLoc(n"dc_bd_title_mercer", "EMPALME 04 // SALA PRIVADA DEL CORONEL MERCER");
+            narrStr = this.GetLoc(n"dc_bd_narr_mercer", "Empalme cero-cuatro. Tras el quirófano aguarda una estancia ciega sin ventanas ni cobertura. Dentro espera el Coronel Mercer: el oficial que acaba de financiar tus nervios nuevos... pero cuyo auténtico objetivo dentro de la Pirámide Sensora pondrá en duda por qué quiso devolverte a La Rejilla.");
+            fallbackDur = 19.06;
+            return;
+        }
+        if destLocation == 7 {
+            voiceEvt = n"dc_bd_enter_sensora_ctrl";
+            titleStr = this.GetLoc(n"dc_bd_title_sensora_ctrl", "PISTA 02 // PIRÁMIDE SENSORA: SALA TÉCNICA");
+            narrStr = this.GetLoc(n"dc_bd_narr_sensora_ctrl", "Enlace analógico fijado: Pista Dos de 1986-X. Con las sinapsis recién reparadas por el doctor Koga, Vance Kovacs y Sable descienden por conductos de servicio olvidados bajo la Pirámide Sensora. Ninguna señal inalámbrica atraviesa sus muros de cobre... y abajo aguarda la División Ginebra dispuesta a disparar contra cualquier intruso.");
+            fallbackDur = 24.90;
+            return;
+        }
+        if destLocation == 8 {
+            voiceEvt = n"dc_bd_enter_sensora_hall";
+            titleStr = this.GetLoc(n"dc_bd_title_sensora_hall", "EMPALME 05 // GALERÍA DE SEGURIDAD GINEBRA");
+            narrStr = this.GetLoc(n"dc_bd_narr_sensora_hall", "Empalme cero-cinco. Ciclas la esclusa pesada y desciendes al subnivel de seguridad frente a las patrullas armadas de Ginebra.");
+            fallbackDur = 7.78;
+            return;
+        }
+        if destLocation == 9 {
+            voiceEvt = n"dc_bd_enter_sensora_vault";
+            titleStr = this.GetLoc(n"dc_bd_title_sensora_vault", "EMPALME 06 // BÓVEDA CRIOGÉNICA DE SENSORA");
+            narrStr = this.GetLoc(n"dc_bd_narr_sensora_vault", "Empalme cero-seis. Columnas de vapor blanco envuelven la bóveda donde descansa la mente digitalizada de Elias «Hex» Ward: el mentor que enseñó a Cero a conquistar La Rejilla, reducido hoy a un casete de silicio de solo lectura.");
+            fallbackDur = 15.54;
+            return;
+        }
+        if destLocation == 10 {
+            voiceEvt = n"dc_bd_enter_orbital";
+            titleStr = this.GetLoc(n"dc_bd_title_orbital", "PISTA 03 // AGUJA ORBITAL SOLSTICIO");
+            narrStr = this.GetLoc(n"dc_bd_narr_orbital", "Relé analógico fijado: Pista Tres de 1986-X. El fideicomiso clandestino sube a Vance y a Sable hasta 200 kilómetros sobre el Pacífico: la Aguja Solsticio. Tras el mirador espacial espera el Coronel Mercer... pero algo en su propia cabeza empieza a fallar.");
+            fallbackDur = 20.44;
+            return;
+        }
+        if destLocation == 11 {
+            voiceEvt = n"dc_bd_enter_villa";
+            titleStr = this.GetLoc(n"dc_bd_title_villa", "EMPALME 07 // ÁTICO DE VILLA MARFIL");
+            narrStr = this.GetLoc(n"dc_bd_narr_villa", "Empalme cero-siete. Cruzas la esclusa presurizada desde el acero espacial hasta el silencio aristocrático de Villa Marfil: madera tallada, oro frío y lluvia artificial tras ventanales imposibles.");
+            fallbackDur = 13.46;
+            return;
+        }
+        if destLocation == 12 {
+            voiceEvt = n"dc_bd_enter_deep_grid";
+            titleStr = this.GetLoc(n"dc_bd_title_deep_grid", "PISTA 04 // LA REJILLA PROFUNDA (NÚCLEO 1984)");
+            narrStr = this.GetLoc(n"dc_bd_narr_deep_grid", "Brecha analógica final: Pista Cuatro de 1986-X. Gracias a los nervios reconstruidos por Koga y a tu vieja cuña maestra, desciendes 480 metros bajo Night City hasta el núcleo primitivo de La Rejilla Profunda. Allí Escarcha ha alzado tres muros de Hielo Negro para custodiar la frontera hacia Clara.");
+            fallbackDur = 21.96;
+            return;
+        }
+        voiceEvt = n"dc_bd_enter_ash_shore";
+        titleStr = this.GetLoc(n"dc_bd_title_ash_shore", "EMPALME FINAL // LA ORILLA DE CENIZA");
+        narrStr = this.GetLoc(n"dc_bd_narr_ash_shore", "Empalme final más allá del Muro Fronterizo. Desaparecen los cables, el acero y la oscuridad de La Rejilla Profunda. Bajo tus botas suenan arena húmeda y olas grises envueltas en niebla... y junto al faro ámbar aguarda Clara.");
+        fallbackDur = 15.81;
+    }
+
+    public final func IsBdTransitionSkippable() -> Bool {
+        if !this.m_bdTransitionActive || !this.m_bdTeleportDone {
+            return false;
+        }
+        let nowSim: Float = EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGameInstance()));
+        return (nowSim - this.m_bdTransitionStartedAt) >= 1.20;
+    }
+
+    public final func SkipActiveBdTransition() -> Bool {
+        if !this.IsBdTransitionSkippable() {
+            return false;
+        }
+        let game: GameInstance = this.GetGameInstance();
+        let nowSim: Float = EngineTime.ToFloat(GameInstance.GetSimTime(game));
+        let player: ref<PlayerPuppet> = GameInstance.GetPlayerSystem(game).GetLocalPlayerMainGameObject() as PlayerPuppet;
+        if IsDefined(player) {
+            GameObject.PlaySoundEvent(player, n"ui_menu_hover");
+        }
+        this.m_interactionGuardUntil = MaxF(this.m_interactionGuardUntil, nowSim + 0.65);
+        this.FinishBdReveal(this.m_teleportToken);
+        return true;
+    }
+
     public final func PrewarmAndTeleport(destPos: Vector4, destYaw: Float, destLocation: Int32, postActionId: Int32) -> Void {
+        this.PrewarmAndTeleportEx(destPos, destYaw, destLocation, postActionId, true);
+    }
+
+    public final func PrewarmAndTeleportEx(destPos: Vector4, destYaw: Float, destLocation: Int32, postActionId: Int32, useBdTransition: Bool) -> Void {
         let game: GameInstance = this.GetGameInstance();
         let player: ref<PlayerPuppet> = GameInstance.GetPlayerSystem(game).GetLocalPlayerMainGameObject() as PlayerPuppet;
         if !IsDefined(player) {
             return;
         }
+
         this.m_teleportToken += 1;
         let token: Int32 = this.m_teleportToken;
 
@@ -2493,6 +2773,160 @@ public class DeadChannelSystem extends ScriptableSystem {
         this.HideDialogChoices();
         this.ClearAmbientLookAts();
         this.ClearMappin();
+
+        if !useBdTransition {
+            this.CancelBdTransitionInternal(false);
+            this.ExecuteTeleportCore(token, destPos, destYaw, destLocation, postActionId, false);
+            return;
+        }
+
+        // Detener locución previa o transición BD anterior sin invalidar el nuevo token
+        this.m_speechToken += 1;
+        this.m_isPlayingDialogueSequence = false;
+        this.m_speechAllowManualSkip = false;
+        this.m_speechActionOnComplete = 0;
+        this.m_pendingPostSpeechAction = 0;
+        this.SetSkipSpeechHintVisible(false);
+        this.StopCurrentSpeechAudio();
+        this.CancelBdTransitionInternal(false);
+
+        // Pre-activar entorno/cascarones desde t = 0 para streaming oculto tras el velo BD
+        if destLocation >= 3 && destLocation != 12 {
+            if destLocation >= 7 && destLocation <= 9 {
+                this.SetMikoshiVaultVariantActive(true);
+            } else if destLocation == 10 {
+                this.SetOrbitalStationActive(true);
+            } else if destLocation == 11 {
+                this.SetVillaMarfilLightingActive(true);
+            }
+        } else if destLocation == 1 {
+            this.EnsureAlleyShellSpawned();
+            if IsDefined(this.m_hardwire) {
+                this.m_hardwire.EnsureGreyDockPropsSpawned();
+            }
+            if IsDefined(this.m_payphones) {
+                this.m_payphones.EnsureBoothsSpawned();
+            }
+        } else if destLocation == 2 {
+            this.EnsureGridShellSpawned();
+            if IsDefined(this.m_hardwire) {
+                this.m_hardwire.EnsureGridPropsSpawned();
+            }
+        } else if destLocation == 12 {
+            this.EnsureDeepGridShellSpawned();
+        }
+
+        let voiceEvt: CName = n"None";
+        let titleStr: String = "";
+        let narrStr: String = "";
+        let fallbackDur: Float = 6.50;
+        this.ResolveBdTransitionMetadata(destLocation, postActionId, voiceEvt, titleStr, narrStr, fallbackDur);
+
+        this.SyncAudiowareEngineState(false);
+        this.PlaySfx(n"dc_sfx_bd_splice");
+
+        this.m_bdNarrEvent = n"None";
+        this.m_bdNarrBackend = 0;
+        this.m_bdNarrVariant = n"None";
+        this.m_bdNarrEntity = player.GetEntityID();
+
+        this.m_bdTransitionActive = true;
+        this.m_bdTransitionStartedAt = EngineTime.ToFloat(GameInstance.GetSimTime(game));
+        this.m_bdTeleportDone = false;
+        this.m_bdPendingReveal = false;
+        this.m_bdPendingPostActionId = postActionId;
+        this.m_bdPendingVoiceEvt = voiceEvt;
+        this.m_bdPendingFallbackDur = fallbackDur;
+
+        let execCb: ref<DeadChannelBdTeleportExecCallback> = new DeadChannelBdTeleportExecCallback();
+        execCb.system = this;
+        execCb.token = token;
+        execCb.destPos = destPos;
+        execCb.destYaw = destYaw;
+        execCb.destLocation = destLocation;
+        execCb.postActionId = postActionId;
+        GameInstance.GetDelaySystem(game).DelayCallback(execCb, 0.15, false);
+    }
+
+    private final func ScheduleBdNarratorAfterTeleport(token: Int32) -> Void {
+        if token != this.m_teleportToken || !this.m_bdTransitionActive {
+            return;
+        }
+        this.m_bdTeleportDone = true;
+        let game: GameInstance = this.GetGameInstance();
+        let startCb: ref<DeadChannelBdNarrStartCallback> = new DeadChannelBdNarrStartCallback();
+        startCb.system = this;
+        startCb.token = token;
+        GameInstance.GetDelaySystem(game).DelayCallback(startCb, 0.45, false);
+    }
+
+    public final func StartBdNarratorNow(token: Int32) -> Void {
+        if token != this.m_teleportToken || !this.m_bdTransitionActive {
+            return;
+        }
+        let game: GameInstance = this.GetGameInstance();
+        let player: ref<PlayerPuppet> = GameInstance.GetPlayerSystem(game).GetLocalPlayerMainGameObject() as PlayerPuppet;
+        if !IsDefined(player) || !IsNameValid(this.m_bdPendingVoiceEvt) || Equals(this.m_bdPendingVoiceEvt, n"None") {
+            this.FinishBdReveal(token);
+            return;
+        }
+        this.SyncAudiowareEngineState(false);
+        this.m_bdTransitionStartedAt = EngineTime.ToFloat(GameInstance.GetSimTime(game));
+        let playedVar: CName = n"None";
+        let speakerId: EntityID = player.GetEntityID();
+        let speakerName: CName = StringToName(this.GetLoc(n"dc_speaker_narrator", "Narrador"));
+        let backend: Int32 = DeadChannelAudioBridge.PlaySpeech(game, this.m_bdPendingVoiceEvt, speakerId, speakerName, player, playedVar);
+        let dur: Float = DeadChannelAudioBridge.ResolveSpeechDuration(game, this.m_bdPendingVoiceEvt, speakerId, backend, playedVar, this.m_bdPendingFallbackDur);
+        let revealDelay: Float = ClampF(dur + 0.35, 3.20, 38.00);
+
+        this.m_bdNarrEvent = this.m_bdPendingVoiceEvt;
+        this.m_bdNarrBackend = backend;
+        this.m_bdNarrVariant = playedVar;
+        this.m_bdNarrEntity = speakerId;
+
+        let bdSubStep: ref<DeadChannelSpeechStep> = this.MakeSpeechStep(this.m_bdPendingVoiceEvt, n"narrator", speakerName, scnDialogLineType.Regular, dur);
+        this.ShowSpeechStepSubtitle(bdSubStep, speakerId, speakerName, player, dur);
+        this.SetSkipSpeechHintVisible(!this.IsPhoneOverlayOpen());
+
+        if this.m_bdPendingReveal {
+            this.FinishBdReveal(token);
+            return;
+        }
+        let revCb: ref<DeadChannelBdRevealCallback> = new DeadChannelBdRevealCallback();
+        revCb.system = this;
+        revCb.token = token;
+        GameInstance.GetDelaySystem(game).DelayCallback(revCb, revealDelay, false);
+    }
+
+    public final func ExecuteBdTeleportStep(
+        token: Int32,
+        destPos: Vector4,
+        destYaw: Float,
+        destLocation: Int32,
+        postActionId: Int32
+    ) -> Void {
+        if token != this.m_teleportToken || !this.m_bdTransitionActive {
+            return;
+        }
+        this.ExecuteTeleportCore(token, destPos, destYaw, destLocation, postActionId, true);
+    }
+
+    private final func ExecuteTeleportCore(
+        token: Int32,
+        destPos: Vector4,
+        destYaw: Float,
+        destLocation: Int32,
+        postActionId: Int32,
+        fromBdTransition: Bool
+    ) -> Void {
+        if token != this.m_teleportToken {
+            return;
+        }
+        let game: GameInstance = this.GetGameInstance();
+        let player: ref<PlayerPuppet> = GameInstance.GetPlayerSystem(game).GetLocalPlayerMainGameObject() as PlayerPuppet;
+        if !IsDefined(player) {
+            return;
+        }
 
         if destLocation == 0 {
             if IsDefined(this.m_worldLock) {
@@ -2503,7 +2937,11 @@ public class DeadChannelSystem extends ScriptableSystem {
             let ang: EulerAngles;
             ang.Yaw = destYaw;
             GameInstance.GetTeleportationFacility(game).Teleport(player, finalNcPos, ang);
-            this.DispatchPostTeleportAction(postActionId);
+            if fromBdTransition {
+                this.ScheduleBdNarratorAfterTeleport(token);
+            } else {
+                this.DispatchPostTeleportAction(postActionId);
+            }
             return;
         }
 
@@ -2532,7 +2970,11 @@ public class DeadChannelSystem extends ScriptableSystem {
             let ang3: EulerAngles;
             ang3.Yaw = destYaw;
             GameInstance.GetTeleportationFacility(game).Teleport(player, finalRealPos, ang3);
-            this.DispatchPostTeleportAction(postActionId);
+            if fromBdTransition {
+                this.ScheduleBdNarratorAfterTeleport(token);
+            } else {
+                this.DispatchPostTeleportAction(postActionId);
+            }
             return;
         }
 
@@ -2553,7 +2995,58 @@ public class DeadChannelSystem extends ScriptableSystem {
             this.EnsureDeepGridShellSpawned();
         }
 
-        this.ProcessTeleportPrewarm(token, destPos, destYaw, destLocation, postActionId, 0);
+        this.ProcessTeleportPrewarm(token, destPos, destYaw, destLocation, postActionId, 0, fromBdTransition);
+    }
+
+    public final func OnBdRevealTimer(token: Int32) -> Void {
+        if token != this.m_teleportToken || !this.m_bdTransitionActive {
+            return;
+        }
+        if !this.m_bdTeleportDone {
+            this.m_bdPendingReveal = true;
+            return;
+        }
+        this.FinishBdReveal(token);
+    }
+
+    private final func FinishBdReveal(token: Int32) -> Void {
+        if token != this.m_teleportToken || !this.m_bdTransitionActive {
+            return;
+        }
+        let game: GameInstance = this.GetGameInstance();
+        let postId: Int32 = this.m_bdPendingPostActionId;
+
+        this.StopBdNarrAudio();
+        this.HideActiveSpeechStepSubtitle();
+        this.SetSkipSpeechHintVisible(false);
+        this.m_bdTransitionActive = false;
+        this.m_bdTransitionStartedAt = 0.00;
+        this.m_bdTeleportDone = false;
+        this.m_bdPendingReveal = false;
+        this.m_bdPendingPostActionId = 0;
+        this.m_bdPendingVoiceEvt = n"None";
+        this.m_bdPendingFallbackDur = 0.00;
+
+        this.PlaySfx(n"dc_sfx_simstim_click");
+
+        if IsDefined(this.m_bdOverlay) {
+            this.m_bdOverlay.BeginFadeOut(0.55);
+            let hideCb: ref<DeadChannelBdHideDoneCallback> = new DeadChannelBdHideDoneCallback();
+            hideCb.system = this;
+            hideCb.token = token;
+            GameInstance.GetDelaySystem(game).DelayCallback(hideCb, 0.60, false);
+        }
+
+        this.DispatchPostTeleportAction(postId);
+    }
+
+    public final func HideBdOverlayAfterFade(token: Int32) -> Void {
+        if token != this.m_teleportToken || this.m_bdTransitionActive {
+            return;
+        }
+        if IsDefined(this.m_bdOverlay) {
+            this.m_bdOverlay.ForceHide();
+        }
     }
 
     public final func ProcessTeleportPrewarm(
@@ -2562,7 +3055,8 @@ public class DeadChannelSystem extends ScriptableSystem {
         destYaw: Float,
         destLocation: Int32,
         postActionId: Int32,
-        attempt: Int32
+        attempt: Int32,
+        fromBdTransition: Bool
     ) -> Void {
         if token != this.m_teleportToken {
             return;
@@ -2591,7 +3085,11 @@ public class DeadChannelSystem extends ScriptableSystem {
             let ang: EulerAngles;
             ang.Yaw = destYaw;
             GameInstance.GetTeleportationFacility(game).Teleport(player, destPos, ang);
-            this.DispatchPostTeleportAction(postActionId);
+            if fromBdTransition {
+                this.ScheduleBdNarratorAfterTeleport(token);
+            } else {
+                this.DispatchPostTeleportAction(postActionId);
+            }
             return;
         }
 
@@ -2603,6 +3101,7 @@ public class DeadChannelSystem extends ScriptableSystem {
         cb.destLocation = destLocation;
         cb.postActionId = postActionId;
         cb.attempt = attempt + 1;
+        cb.fromBdTransition = fromBdTransition;
         GameInstance.GetDelaySystem(game).DelayCallback(cb, 0.10, false);
     }
 
@@ -2666,7 +3165,7 @@ public class DeadChannelSystem extends ScriptableSystem {
     }
 
     public final func IsUiBlockingWorldInput() -> Bool {
-        return this.m_isCrtPopupOpen || this.IsInSystemOrPauseMenu() || this.IsPhoneOverlayOpen() || this.IsControllingDevice();
+        return this.m_isCrtPopupOpen || this.m_bdTransitionActive || this.IsInSystemOrPauseMenu() || this.IsPhoneOverlayOpen() || this.IsControllingDevice();
     }
 
     public final func IsNativeInteractionHubBlocking() -> Bool {
@@ -2871,145 +3370,145 @@ public class DeadChannelSystem extends ScriptableSystem {
         if preferSpanish {
             switch eventName {
                 case n"dc_p0_zero_wake":
-                    return "Cielo del color de un televisor en canal muerto... Ni holoteléfono, ni red por aire. Si alguien me busca en Dársena Gris, tendrá que usar cable.";
+                    return "El cielo sobre Dársena Gris tiene el color de un televisor sintonizado en un canal muerto. Hace un año la Rejilla era mi hogar: torres de luz pura, flujo infinito y cero gravedad mientras Clara me esperaba al otro lado del cable. Ahora esa toxina me ha condenado a la cárcel de mi propia carne. Me quema la espalda al rozar cualquier puerto, no recuerdo qué pasó la noche que perdí a Clara, y llevo dos semanas sin poder pagar ni el cuchitril del Ataúd 44. Lo he perdido absolutamente todo.";
                 case n"dc_p0_rime_phone_01":
-                    return "Por fin descuelgas, Cero. Deja de mirar tus ópticas: aquí no hay portadora inalámbrica. Camina hacia el neón del Hotel Cápsula Ataúd 44 al fondo del callejón.";
+                    return "Por fin descuelgas, Cero. No busques portadora por aire ni metas la mano en implantes inalámbricos: ninguna señal entra aquí. Escúchame con atención: un cliente mío acaba de comprar tus deudas y tiene al único cirujano del puerto capaz de reconstruir con grafeno tus nervios quemados para devolverte el acceso completo a La Rejilla. Solo pide un trabajo a cambio... si antes demuestras en una prueba por cable que tu cerebro sigue intacto.";
                 case n"dc_p0_zero_ask_who":
-                    return "¿Cómo demonios haces sonar cabinas públicas de monedas una detrás de otra por todo el callejón?";
+                    return "¿Quién demonios eres y cómo haces sonar teléfonos públicos de monedas uno detrás de otro por este callejón muerto?";
                 case n"dc_p0_rime_ans_who":
-                    return "Controlo las centralitas locales por línea fija, no el aire. Mientras sigas entre estos muros húmedos, siempre habrá un auricular sonando diez metros por delante de ti.";
+                    return "Llámame Escarcha. No toco la red abierta ni los satélites; conmuto las viejas centralitas electromecánicas de cobre por línea física. Mientras camines entre estos muros de hormigón, siempre habrá un auricular sonando diez metros por delante de ti.";
                 case n"dc_p0_zero_ask_toxin":
-                    return "Todavía siento las sinapsis quemadas... ¿Aguantará mi cabeza una proyección física por cable en la Rejilla?";
+                    return "He quemado mis últimos créditos en tres clínicas y todas me dijeron que la micotoxina me dejó muerto para siempre respecto a La Rejilla. ¿Qué diablos va a operarme tu cliente?";
                 case n"dc_p0_rime_ans_toxin":
-                    return "Por aire te freirías en tres segundos. Por cable de puerto mural y con el cartucho Kuang-0 regulando el pulso, la sala de prueba cero aguantará el enlace el tiempo justo.";
+                    return "Esos carniceros callejeros solo saben parchear carne barata. El cirujano de mi contratista sustituye las sinapsis necrosadas de tu médula por puentes criogénicos de grafeno. Volverás a volar por La Rejilla al 100 % de ancho de banda... pero mi cliente no financia un milagro quirúrgico sin comprobar primero por cable directo con el regulador Kuang-0 si tu corteza soporta la corriente sin freírse.";
                 case n"dc_p0_zero_accept_pod":
-                    return "Entendido. Entro al Ataúd 44, recojo el pase térmico y conecto esa consola por cable.";
+                    return "No tengo nada que perder ni nadie esperándome ahí fuera. Si esa operación me devuelve a La Rejilla y despeja qué pasó con Clara, hago tu prueba. Voy al Ataúd 44.";
                 case n"dc_p0_rime_phone_outro":
-                    return "Recoge el recibo del monitor CRT e inserta el cartucho ROM en la toma física. Nos vemos dentro de la Rejilla... Cero.";
+                    return "Lee primero el registro del monitor CRT, coge el cartucho regulador Kuang-0 y conéctate a la consola de pared. Demuéstranos dentro del Sector de Prueba Cero que todavía eres Vance Kovacs.";
                 case n"dc_p0_grid_intro":
-                    return "Enlace cableado estable. Bienvenido a la Rejilla, lejos del ruido de 2077. Recorre la pasarela monocroma y calibra el Nodo de Hielo del fondo.";
+                    return "Enlace cableado estable. Siente otra vez la ausencia de peso, Cero: estás dentro del Sector de Prueba Cero. Avanza por la pasarela hasta el Nodo de Hielo del fondo y dispara el pulso de calibración. Tu futuro cirujano está midiendo cada milisegundo de tu corteza desde la otra punta del hilo.";
                 case n"dc_p0_grid_complete":
-                    return "Pulso Kuang-0 verificado sin pérdida sináptica. Corto el enlace ahora: regresa a la terminal de anclaje en Dársena Gris cuando quieras volver a Kabuki.";
+                    return "Lectura limpia al 100 % sin fuga térmica. Tu mente sigue intacta para La Rejilla; lo único roto son tus nervios físicos. El cliente acaba de aprobar la reconstrucción neuronal completa con el doctor Koga. Vuelve al anclaje del muelle para cerrar esta cinta y prepárate para la operación.";
                 case n"dc_a1_rime_phone_01":
-                    return "Las líneas de cobre vuelven a cantar, Cero. Alguien en Dársena Gris espera tu nombre. Cruza el arco oeste al Bar El Faro Roto y habla con Vasko tras la barra.";
+                    return "Las líneas de cobre vuelven a cantar, Cero. Has aprobado el examen sináptico. El fideicomiso ha reservado el quirófano criogénico del doctor Koga para esta misma noche, pero no entrarás a ciegas: cruza el arco oeste al bar El Faro Roto y habla primero con Vasko tras la barra.";
                 case n"dc_a1_zero_ask_bar":
-                    return "¿Por qué me mandas a una taberna en lugar de explicármelo directamente por el auricular?";
+                    return "Si ya aprobé tu prueba de cable, ¿por qué me haces rodear por un antro portuario en vez de decirme ya qué trabajo quiere tu patrón a cambio de operarme?";
                 case n"dc_a1_rime_ans_bar":
-                    return "El cobre lleva voz, no bisturíes ni llaves mecánicas. Quien puede pagar la reconstrucción de tus sinapsis no espera junto a las cabinas públicas.";
+                    return "Porque las paredes tienen oídos y nadie negocia una reconstrucción neuronal de grado militar a través de teléfonos públicos. En el bar te espera la escolta del cliente para sellar el acuerdo delante de ti antes de poner un pie en el sótano de Koga.";
                 case n"dc_a1_zero_accept_bar":
-                    return "Entendido. Cruzo el arco oeste hacia «El Faro Roto».";
+                    return "De acuerdo. Cruzo el arco oeste hacia El Faro Roto y escucho lo que tienen que ofrecerme sobre esa operación.";
                 case n"dc_a1_rime_bar_outro":
-                    return "Pregunta por la mujer de ópticas selladas en el reservado norte. Y no menciones a Ginebra junto a la puerta.";
+                    return "Habla con Vasko en la barra y pregunta luego por la mujer de ópticas selladas en el reservado norte. Y no menciones a Ginebra junto a la puerta.";
                 case n"dc_a1_vasko_greet":
-                    return "Ojos quemados y paso de callejón largo... Escarcha llamó a mi fijo de pared hace diez minutos. Tu contacto de lentes plateadas espera en el reservado norte.";
+                    return "Ojos quemados de consola y paso de quien lleva meses exiliado de la Red... Escarcha me avisó por el fijo de pared hace diez minutos. Dicen en el muelle que esta noche entras por fin en el quirófano del doctor Koga. Tu enlace de lentes espejadas espera en el reservado norte.";
                 case n"dc_a1_zero_ask_vasko":
-                    return "¿De quién es la escolta armada apostada en el callejón trasero, Vasko?";
+                    return "Al llegar vi hombres armados bloqueando la entrada trasera hacia la clínica de Koga. ¿Son matones del cliente?";
                 case n"dc_a1_vasko_warn":
-                    return "Perros de carga con fierros viejos. Cortan el paso hacia la clínica del doctor Koga. Pídele a Sable la llave de la caja eléctrica antes de asomar la cabeza.";
+                    return "Todo lo contrario, Kovacs. Son Goro y Mako, perros de presa del mismo sindicato portuario que te envenenó hace un año. Se filtró el rumor de que alguien poderoso va a pagarte injertos de grafeno con Koga... y están aterrorizados de que recuperes los reflejos y recuerdes qué pasó la noche de tu caída. Pídele a Sable la llave del relé eléctrico antes de cruzar al patio.";
                 case n"dc_a1_sable_bar_01":
-                    return "Siéntate despacio, Cero. Ópticas selladas al hueso, cero señal por aire y cero paciencia para fantasmas. Mercer dice que sabías perforar cerraduras antes de quedar frito.";
+                    return "Siéntate despacio y deja las manos a la vista, Kovacs. Tengo órdenes directas del Coronel Mercer y no hemos venido a marearte: tú quieres volver a La Rejilla sin que te estalle la cabeza, y nosotros necesitamos al mejor ladrón por cable físico del 84. El trato es claro: Mercer paga ahora mismo la reconstrucción completa de tus nervios con el doctor Koga y borra tus deudas del muelle. En cuanto salgas de la camilla, haces un único asalto cableado para él... y eres hombre libre.";
                 case n"dc_a1_zero_ask_sable":
-                    return "Ópticas selladas, cero red inalámbrica... ¿Cuánto tiempo llevas trabajando con el Coronel Mercer?";
+                    return "Nadie suelta una fortuna en cirugía criogénica sin dueño detrás. ¿Para quién trabaja realmente ese Coronel Mercer... y de qué depende que sobreviva en la mesa de Koga?";
                 case n"dc_a1_sable_ans_eyes":
-                    return "Lo justo para aprender a no hacer preguntas gratis sobre mis ojos ni sobre Ginebra. Haz tu parte en la toma mural y yo mantendré el plomo lejos de tu nuca.";
+                    return "Mercer manda sobre un destacamento secreto vinculado a la División Ginebra, pero el trabajo que nos espera es tan delicado que necesita alguien invisible en red abierta. Koga abrirá tus haces nerviosos dorsales y colocará puentes de grafeno directamente alrededor de las zonas quemadas por la toxina; en tu prueba del Sector Cero demostraste aguantar la carga, así que saldrás con el 100 % de ancho de banda.";
                 case n"dc_a1_zero_accept_alley":
-                    return "Dame esa llave de cobre. Despejaré el callejón trasero y nos vemos en la clínica de Koga.";
+                    return "Ahora sé exactamente qué compro y qué pongo en juego. Recuperar La Rejilla y encontrar a Clara vale cualquier golpe por cable. Dame la llave del relé; despejaré ese callejón y nos vemos sobre la camilla de Koga.";
                 case n"dc_a1_sable_bar_outro":
-                    return "Toma la llave del relé. Nada más cruzar el arco este al patio verás la caja de cobre antes de que disparen Goro y Mako: sobrecárgala o acaba con ellos desde cobertura.";
+                    return "Trato profesional, así me gusta. Toma la llave eléctrica de cobre. Nada más cruzar el arco este verás la caja de alta tensión a la derecha: sobrecárgala para dejar fritos a Goro y Mako sin perder tiempo, o abátelos desde cobertura. Te espero en la clínica.";
                 case n"dc_a1_goro_bark":
-                    return "¡Quietos ahí, rata de consola! ¡Nadie cruza el patio trasero hacia la clínica sin permiso!";
+                    return "¡Quietos ahí, rata de consola! ¡El sindicato ordenó que sigas pudriéndote lejos de La Rejilla! ¡Rompedle las manos antes de que toque ese quirófano!";
                 case n"dc_a1_sable_alley_clear":
-                    return "Limpio en el patio, Cero. Entra por la puerta norte de hormigón al quirófano de Koga; ya aseguré el fondo con Mercer.";
+                    return "Patio despejado, Kovacs. Tus reflejos responden incluso antes de operarte. Entra por la puerta de acero norte al sótano del doctor Koga; ya está todo esterilizado y el Coronel Mercer espera detrás de la cámara contigua.";
                 case n"dc_a1_koga_intro":
-                    return "Tumbado sobre el acero, Cero. Sin anestesia digital ni enlace a la red. Puentearemos tus terminales quemadas con fibra criogénica directa.";
+                    return "Tumbado sobre el acero, Kovacs. Vamos a abrir la base dorsal sin anestesia inalámbrica para extirpar el tejido quemado por la micotoxina y soldar puentes de grafeno frío directamente sobre tus terminales. Cuando despiertes, podrás soportar corriente completa de consola y volver a entrar en La Rejilla.";
                 case n"dc_a1_zero_wince":
-                    return "Hágalo rápido, doctor. Siento el cráneo ardiendo cada vez que toco un puerto.";
+                    return "Hágalo limpio, doctor. Llevo un año atrapado dentro de este cuerpo roto escuchando estática cada vez que intento conectarme.";
                 case n"dc_a1_koga_post_op":
-                    return "Vías estables... pero oye esto en voz baja: esas lesiones no son solo veneno de muelle. Alguien resecó exactamente cuatro horas de memoria sobre Clara. Habla con Mercer.";
+                    return "Puentes de grafeno sellados y vías estables. Te compran 48 horas limpias de ancho de banda total antes de necesitar calibración. Pero oye esto muy bajo antes de pasar tras la cortina: al limpiar las cicatrices de la toxina, mi sonda encontró algo que no causó ningún veneno callejero. Alguien realizó con bisturí de laboratorio una escisión perfecta para amputarte exactamente 4 horas de memoria alrededor de la última noche de Clara.";
                 case n"dc_a1_mercer_offer":
-                    return "Pulso firme al fin, muchacho. Mi fideicomiso ya saldó la factura de Koga. Un trabajo cableado en la bóveda subterránea de Sensora, un cartucho ROM y quedas libre.";
+                    return "Pulso firme al fin, Kovacs, y vías neuronales al 100 %. Mi fideicomiso saldó ya toda la clínica y tu deuda del Ataúd 44. Ahora cumplimos tu parte del contrato: un asalto cableado dentro de la bóveda subterránea de la Pirámide Sensora, un cartucho ROM extraído, y vuelves a ser dueño de tu vida en La Rejilla.";
                 case n"dc_a1_zero_ask_patron":
-                    return "¿Quién firma el fideicomiso de Ginebra que paga una cirugía tan cara?";
+                    return "Ya pagaste mis nervios, Coronel, ahora dame el blanco completo: ¿qué es esa Pirámide Sensora y quién diablos está encerrado dentro de ese cartucho ROM?";
                 case n"dc_a1_mercer_ans_patron":
-                    return "Alguien que necesita operadores invisibles sin móvil ni rastro inalámbrico en el año 2077. Extrae el cartucho de Hex en Sensora y la factura desaparece.";
+                    return "Sensora es la ciudadela Faraday de mi propia organización, la División Ginebra: triple blindaje de cobre donde ninguna antena penetra. En su bóveda criogénica mantienen confinado en un cartucho de solo lectura a tu antiguo mentor, Elias «Hex» Ward. Te lo digo sin rodeos: esta extracción es encubierta y fuera de cadena de mando oficial. Si nuestras propias patrullas os descubren abajo, abrirán fuego.";
                 case n"dc_a1_zero_ask_cut":
-                    return "Koga halló cortes quirúrgicos junto a la toxina. ¿Tu patrón ordenó amputar esas cuatro horas?";
+                    return "Koga halló un corte quirúrgico exacto de 4 horas en mi cabeza junto a la toxina. ¿Fue la División Ginebra quien me borró la memoria para tapar qué hicisteis con Clara?";
                 case n"dc_a1_mercer_ans_cut":
-                    return "Demasiada memoria para alguien que ayer no sostenía un cable, Cero. Te contratamos para abrir cerraduras físicas, no para abrir archivos sellados. Decide ya.";
+                    return "Demasiadas preguntas para alguien que ayer no sostenía un cable, Kovacs. Hace nueve meses ejecuté órdenes selladas de contención desde arriba sin conocer historiales clínicos. Pero los archivos de vuelo de aquella noche siguen grabados en los servidores internos de Sensora. Recupera a Ward en la bóveda... y lee tú mismo hasta dónde llegó el vuelo de Clara.";
                 case n"dc_a1_zero_deal_accept":
-                    return "Trato hecho. Mantén mi parte limpia y prepara el enlace hacia Sensora.";
+                    return "Palabra cumplida, Coronel. Tengo otra vez manos de operador y voy a sacar a Hex de ese agujero. Prepara el conmutador hacia Sensora.";
                 case n"dc_a1_zero_deal_skeptic":
-                    return "Haré el golpe a Sensora, pero por respuestas sobre Clara, no porque me fíe de ti.";
+                    return "Entraré en Sensora, Mercer... pero para rescatar a mi maestro y averiguar qué hicisteis con Clara, no porque confíe un pelo en Ginebra.";
                 case n"dc_a1_mercer_seal":
-                    return "Cerrado. Toma la cinta magnética de acceso. Sable cubrirá tu entrada por conmutador SimStim. Verifica tus electrodos en la consola clínica antes de volver a Kabuki.";
+                    return "Cerrado. Toma la cinta magnética de infiltración. Sable cubrirá tu entrada por conmutador SimStim cableado. Verifica tus electrodos en la consola clínica de Koga antes de desconectar hacia Kabuki.";
                 case n"dc_a1_rime_electrode_ok":
-                    return "Ciento por ciento de ancho de banda sináptico sin pérdidas térmicas. La ruta hacia la Pirámide Sensora queda armada, Cero. Regresa a Kabuki cuando estés listo.";
+                    return "Ancho de banda sináptico verificado al 100 % sin pérdidas térmicas. Ya vuelves a ser Vance Kovacs al completo, Cero. Regresa al puente de Kabuki para cargar la segunda pista rumbo a la Pirámide Sensora.";
                 case n"dc_narr_p0_bridge":
-                    return "Un sarcófago magnético de 1986 bajo este puente de Kabuki. Guarda la cinta neuronal de Vance «Cero» Kovacs en un octubre de 1984 aislado de la Red... y antes de enchufarte puedes leer sus expedientes en el terminal CRT para saber quién era él y qué pasó con Clara.";
-                case n"dc_narr_p0_coffin44":
-                    return "Catorce días de deuda en Ataúd 44, los nervios dorsales quemados con toxina y una nota térmica doblada bajo el monitor... Alguien no solo borró la carrera de Cero en 1984: desplazó la frecuencia de Clara antes de que desapareciera.";
-                case n"dc_narr_p0_grid_after":
-                    return "La matriz analógica acaba de responder, pero sin la Red moderna cada señal suena más fría y real. Ahí fuera, bajo la lluvia de Dársena Gris, Escarcha espera en esa cabina telefónica como un fantasma en cinta magnética.";
+                    return "Night City, año 2077. Bajo el hormigón húmedo de Kabuki descansa un vestigio imposible anterior al DataKrash: un sarcófago magnético de 1986. Dentro no hay archivos comunes, sino la cinta neuronal viva de Vance «Cero» Kovacs: un vaquero de consola de élite arrancado del mundo digital cuando alguien le abrasó los nervios con toxina... dejándole sin memoria, sin red y con cinco cajones sellados bajo llave de cobre.";
                 case n"dc_narr_a1_alley":
                     return "Vuelvo a la piel grabada de Cero en esta lluvia sin cobertura ni red inalámbrica. Desde que desapareció Clara y me abrasaron las sinapsis, Escarcha es el único que mueve las líneas fijas de cobre en Dársena Gris.";
                 case n"dc_narr_a1_bar":
                     return "El Faro Roto huele a tabaco barato, ozono y lubricante viejo. Vasko aguanta tras la barra para filtrar desconocidos... si Escarcha me mandó cruzar esta puerta, aquí dentro esperan el contacto y la llave del patio.";
-                case n"dc_narr_a1_after_sable":
-                    return "Sable no dispara si no se lo ordenan, pero bajo ese abrigo llevaba el mismo código de carga aérea que usaba Clara antes de esfumarse. En Dársena Gris todo el mundo vende favores manchados de sangre vieja.";
                 case n"dc_narr_a1_yard":
                     return "El patio trasero entre el bar y la clínica clandestina del doctor Koga. Los perros armados de Mercer bloquean la puerta metálica del fondo... Puedo puentear la caja de registro eléctrica de cobre junto al muro o abrirme paso a tiros.";
-                case n"dc_narr_a1_yard_after":
-                    return "Goro no cobraba deudas de barra: alguien del antiguo sindicato sabía que Cero iba al quirófano del doctor Koga y temía que volviera a recordar lo que le arrancaron de la cabeza.";
                 case n"dc_narr_a1_clinic":
                     return "Acero frío, nitrógeno líquido y olor a antiséptico. Al fin la mesa de Koga... Alguien está pagando una fortuna por recomponer mis nervios cableados, y pronto sabré qué exige a cambio el Coronel Mercer.";
+                case n"dc_narr_a1_outro":
+                    return "La Pista Uno termina bajo el viaducto de Kabuki y el segundo cajón del sarcófago se abre entregando el arma icónica «Espejo de Sable». Al fin todo cobra sentido: Kovacs aceptó la operación de Koga para recuperar su acceso vital a La Rejilla y seguir el único rastro de Clara... pero ahora descubre que su patrón le manda asaltar en secreto la bóveda de su propia división para rescatar a su maestro perdido, Elias «Hex» Ward.";
+                case n"dc_narr_p0_coffin44":
+                    return "Catorce días de alquiler sin pagar, aire viciado a estaño viejo y el rastro de una vida arrancada de cuajo. Bajo el tubo verde descansa una nota térmica escrita con prisa antes del apagón de Vance: alguien desvió la frecuencia de Clara hacia una ruta superior antes de que cayera el veneno.";
+                case n"dc_narr_p0_grid_after":
+                    return "La matriz analógica acaba de responder, pero sin la Red moderna cada señal suena más fría y real. Ahí fuera, bajo la lluvia de Dársena Gris, Escarcha espera en esa cabina telefónica como un fantasma en cinta magnética.";
+                case n"dc_narr_a1_after_sable":
+                    return "Sable no dispara si no se lo ordenan, pero bajo ese abrigo llevaba el mismo código de carga aérea que usaba Clara antes de esfumarse. En Dársena Gris todo el mundo vende favores manchados de sangre vieja.";
+                case n"dc_narr_a1_yard_after":
+                    return "Goro no cobraba deudas de barra: alguien del antiguo sindicato sabía que Cero iba al quirófano del doctor Koga y temía que volviera a recordar lo que le arrancaron de la cabeza.";
                 case n"dc_narr_a1_after_surgery":
                     return "Placas de grafeno sobre nervios quemados... y un hueco quirúrgico de cuatro horas exactas alrededor de la última noche de Clara. Mercer no compró la curación de Cero por piedad: compró un cable humano con fecha de caducidad.";
                 case n"dc_narr_a1_mercer_room":
                     return "Detrás del acero de Koga esperaba esta cámara sin ventanas. Si Mercer está dispuesto a revelar su objetivo tras la Pirámide Sensora, es porque el rastro de Hex... y quizá el de Clara, terminan detrás de la misma puerta.";
-                case n"dc_narr_a1_outro":
-                    return "Otro compartimento del sarcófago acaba de abrirse en Kabuki... Ahora encaja todo: la toxina de Cero escondía cuatro horas arrancadas sobre Clara, y Mercer lo compró para asaltar por cable la bóveda de Sensora en busca de su mentor Hex.";
                 case n"dc_a2_sable_ctrl_01":
-                    return "Hemos cruzado el anillo exterior de Sensora. Aquí abajo no entran señales inalámbricas ni llamadas de holo. La galería hacia la bóveda criogénica está justo bajo esta planta técnica.";
+                    return "Ya estamos dentro de la jaula Faraday de Sensora, Cero. Cero señal por aire, cero cobertura de rescate. La galería de la bóveda criogénica está justo debajo de esta planta técnica.";
                 case n"dc_a2_zero_ask_simstim":
-                    return "¿Cómo enlazamos el conmutador SimStim bajo todo este blindaje de cobre?";
+                    return "¿Cómo vamos a coordinar el asalto a ciegas, y por qué tenemos que eliminar a hombres del propio Mercer?";
                 case n"dc_a2_sable_ctrl_plan":
-                    return "Por cable coaxial tendido en la pared de servicio. Si enchufas el conmutador en esa consola verás mi telemetría óptica y podrás barrer las cámaras CCTV antes de tumbar la torreta.";
+                    return "Mercer está robando el cartucho de su propia bóveda a espaldas del mando central de Ginebra; si nos ven abajo, nos abaten como infiltrados. Usa ese panel coaxial para activar mi enlace SimStim en vivo, barrer el circuito cerrado de cámaras y cortar la torreta automática antes de que yo cruce la esclusa.";
                 case n"dc_a2_zero_start_op":
-                    return "Baja hacia la esclusa del vestíbulo; yo limpio el pasillo por cable.";
+                    return "Baja hacia la esclusa inferior, Sable. Mis nervios responden al 100 %; yo te despejo la galería desde la consola.";
                 case n"dc_a2_sable_ctrl_go":
-                    return "De acuerdo. Conéctate a la consola de pared, activa el enlace SimStim, comprueba la galería en circuito cerrado y abre mi esclusa en cuanto caiga la torreta.";
+                    return "Recibido. Abre esa esclusa en cuanto caiga la torreta y bajamos juntos a por Ward.";
                 case n"dc_a2_rime_wire_ready":
-                    return "Línea coaxial de la sala técnica estabilizada, Cero. Ya puedes alternar entre el canal SimStim de Sable y las cámaras en cadena de la galería inferior.";
+                    return "Línea coaxial estabilizada, Cero. Ya puedes alternar entre los ojos de Sable por SimStim y las cámaras cableadas de la galería inferior.";
                 case n"dc_a2_sable_simstim_cam":
-                    return "Canal SimStim limpio, Cero. Tengo a tiro visual a dos guardias de la División Ginebra junto a la torreta del centro; apaga esa torreta desde el puerto antes de bajar.";
+                    return "Canal SimStim limpio. Dos soldados de la División Ginebra cubren la torreta Kuang-0 en el centro del pasillo. Apágala desde la consola antes de bajar.";
                 case n"dc_a2_rime_turret_down":
-                    return "Pulso Kuang-0 entregado por cobre sin pérdidas. Torreta desconectada y llave magnética de la esclusa inferior liberada.";
+                    return "Pulso Kuang-0 entregado sin pérdidas térmicas. Torreta desconectada y cerrojo magnético de la esclusa abierto.";
                 case n"dc_a2_sable_simstim_clear":
-                    return "La torreta acaba de morir bajo mis pies. Cruza la esclusa y baja a la galería conmigo; limpiemos a esa patrulla y entremos en la cámara criogénica.";
+                    return "Torreta muerta bajo mis pies. Cruza el umbral y baja conmigo a despejar esa patrulla antes de que sellen la cámara.";
                 case n"dc_a2_geneva_hall_bark":
-                    return "¡Intrusión cableada en el subnivel de seguridad! Unidades de Ginebra, abran fuego y sellen el paso hacia la bóveda.";
+                    return "¡Intrusión cableada en subnivel criogénico! ¡Todas las unidades, abran fuego y sellen el acceso a la bóveda!";
                 case n"dc_a2_sable_vault_ready":
-                    return "Patrulla eliminada. Ahí delante espera la cámara criogénica de Sensora. Saca el cartucho ROM del pedestal y enchúfalo en la consola del lado sur.";
+                    return "Galería limpia, Cero. Cruza la compuerta de la cámara helada, saca el cartucho ROM del pedestal y enchúfalo en la consola del lado sur.";
                 case n"dc_a2_hex_wake_01":
-                    return "¿Qué demonios...? ¿Vance? Hijo de perra, ¿sigues respirando después de que te frieran la médula? Mira que venir a despertarme dentro de un frigorífico corporativo.";
+                    return "¿Qué demonios...? ¿Esos pulsos rápidos son de Vance Kovacs? Hijo de perra, corría el rumor en toda la costa de que el sindicato te había expulsado de La Rejilla para siempre. Mira que venir a sacarme de una nevera de Ginebra...";
                 case n"dc_a2_zero_ask_curse":
-                    return "Hex... ¿de verdad sigues consciente dentro de este cartucho?";
+                    return "Hex... me han reconstruido la espalda con grafeno para volver a conectarme... pero dime la verdad: ¿sigues realmente vivo dentro de ese cartucho?";
                 case n"dc_a2_hex_ans_curse":
-                    return "Si llamas vivir a congelarte entre corte y corte sin poder formar un solo recuerdo nuevo, sí. Escúchame bien: si quieres que abra puertas en órbita, júrame primero que me borrarás al terminar.";
+                    return "Morí en la carne hace dos años, muchacho. Lo que encerraron aquí es mi mente entera grabada en ROM de solo lectura: conservo mis recuerdos hasta el segundo exacto de mi muerte, pero no puedo formar ni un solo recuerdo nuevo. Cada vez que me quitan corriente vuelvo a este segundo congelado. Escúchame: abriré cualquier bóveda que necesites si me juras por lo más sagrado que, cuando acabemos, borrarás mi cartucho para siempre.";
                 case n"dc_a2_zero_ask_twist":
-                    return "Koga vio un corte limpio de cuatro horas en mi cabeza... cruza tu archivo médico aquí: ¿qué me arrancó División Ginebra?";
+                    return "Koga encontró una amputación quirúrgica de 4 horas exactas en mi cráneo... Mira el archivo interno de Ginebra, maestro: ¿por qué me quitaron ese trozo de vida y dónde está Clara?";
                 case n"dc_a2_hex_ans_twist":
-                    return "Maldito Mercer... Mira la fecha: tu toxina no fue cosa de traficantes. Rozaste un bus secreto de Mnemos hace un año, y usaron esa amputación como cortafuegos biológico para borrar a Clara... La enviaron arriba, a Villa Marfil.";
+                    return "Maldito Mercer... Mira los registros sellados de hace un año, Vance. Tu veneno y tu destierro no fueron casualidad: rozaste un bus secreto del proyecto Mnemos, y alguien usó esa lesión dorsal como cortafuegos biológico para ocultarte esas 4 horas... ¡Y sujétate el pulso, chico: esa misma madrugada sacaron a Clara de Night City en una lanzadera clasificada hacia Villa Marfil, arriba en la estación orbital Aguja Solsticio!";
                 case n"dc_a2_zero_promise_burn":
-                    return "Juro que borraré tu cartucho al acabar. Corto la corriente y te llevo.";
+                    return "Juro que apagaré tu cartucho en paz cuando acabemos, maestro. Corto el bus y te saco de aquí ahora mismo.";
                 case n"dc_a2_hex_signoff":
-                    return "Así me gusta, chico. Nos vemos en órbita cuando vuelvas a darme corriente... y ten cuidado con esa IA que te habla desde la cabina.";
+                    return "Así me gusta, Kovacs. Nos vemos a 200 kilómetros de altura cuando vuelvas a enchufarme... y ten mil ojos con esa voz de cabina llamada Escarcha: tiene demasiada prisa por abrir la órbita.";
                 case n"dc_a2_geneva_purge_bark":
-                    return "¡Extracción confirmada del constructo cero! Escuadrón de purga en cámara: ejecuten a los intrusos antes de que alcancen el conducto.";
+                    return "¡Alarma Omega: robo de constructo clase cero! ¡Escuadrón de purga por el puente norte, eliminen a los intrusos antes de que salgan!";
                 case n"dc_a2_sable_vault_warn":
-                    return "¡Alarma general en la bóveda! Equipo de purga de Ginebra entrando por el puente norte. Cubre el conducto de extracción hasta tumbarlos.";
+                    return "¡Purga encima, Cero! Aguanta el pasillo mientras abro el conducto de extracción norte.";
                 case n"dc_a2_sable_escape_ok":
-                    return "Bóveda limpia. Guarda ese cartucho frío en el abrigo y sal por el conducto de extracción antes de que Ginebra inunde la planta con gas.";
+                    return "¡Conducto libre! Guarda ese cartucho frío bajo el abrigo y escapemos antes de que inunden la planta con gas.";
                 case n"dc_narr_a2_entry":
                     return "La pista dos de la cinta 1986-X cae directa bajo el blindaje de la Pirámide Sensora. Silencio absoluto, olor a ozono y muros de cobre pensados para ahogar cualquier señal inalámbrica de 2077.";
                 case n"dc_narr_a2_simstim":
@@ -3021,284 +3520,348 @@ public class DeadChannelSystem extends ScriptableSystem {
                 case n"dc_narr_a2_twist":
                     return "Cuatro horas borradas como cortafuegos biológico, y el nombre de Clara en un vuelo rumbo a la Aguja Solsticio... Mercer, Escarcha y División Ginebra esconden algo mucho más grande arriba en órbita.";
                 case n"dc_narr_a2_outro":
-                    return "El segundo compartimento de Kabuki acaba de ceder bajo el puente. Con el cartucho de Hex asegurado y su rifle en mis manos, solo queda un destino para la próxima cinta: subir a la Aguja Solsticio y entrar en Villa Marfil.";
+                    return "La segunda cinta se detiene en Kabuki entregando el fusil icónico «Cortafuegos de Hex». El engaño del muelle ha estallado: Vance no perdió La Rejilla por un ajuste vulgar, sino como cortafuegos para ocultar Mnemos; su maestro implora descanso definitivo... y Clara fue trasladada arriba, a 200 kilómetros de altura, en la estación Aguja Solsticio.";
                 case n"dc_a3_narr_orbit":
                     return "Pista tres de 1986-X... Doscientos kilómetros por encima de la lluvia de Dársena Gris. Tras el cristal blindado de la Aguja Solsticio, la Tierra gira en silencio mientras los cables coaxiales vibran como nervios expuestos.";
                 case n"dc_a3_sable_orbit_01":
-                    return "Aguja Orbital Solsticio, cubierta presurizada. Mercer llegó hace media hora, pero no ha apartado la vista de la Tierra ni un segundo. Algo le falla arriba, Cero; habla con él antes de enchufar a Hex en la consola.";
+                    return "Cubierta de Solsticio asegurada, Cero. Mercer llegó hace media hora pero lleva todo este tiempo inmóvil frente al cristal sin responder a sus códigos. Algo grave se le ha roto desde Sensora; habla con él antes de conectar a Ward.";
                 case n"dc_a3_mercer_orbit_01":
-                    return "Has sobrevivido al blindaje de Sensora y traes a Ward en el abrigo... Desde aquí arriba Night City parece un circuito olvidado en una placa fría. ¿Oyes ese zumbido entre línea y línea?";
+                    return "Has burlado la bóveda de Sensora con Ward en el abrigo... Desde aquí arriba Night City parece apenas una placa base olvidada bajo lluvia ácida. Dime algo, Kovacs... ¿tú también oyes un hueco vacío entre pensamiento y pensamiento?";
                 case n"dc_a3_zero_ask_fracture":
-                    return "Estás perdiendo el hilo, Mercer. Hex encontró mi corte de cuatro horas en Sensora... ¿Qué te borró Escarcha de la cabeza?";
+                    return "Estás perdiendo el control de tu propia operación, Mercer. Hex leyó lo de mi corte quirúrgico de 4 horas... ¿Qué demonios te ha quitado a ti Ginebra de la cabeza?";
                 case n"dc_a3_mercer_fracture":
-                    return "Creí que dirigía el proyecto desde Ginebra, Cero. Hace seis noches miré mis informes manuscritos... y no recordaba haber firmado la orden de cuarentena contra Clara. Escarcha edita mis horas dormidas igual que tu cinta.";
+                    return "Creí que firmaba las órdenes desde Ginebra, muchacho... Hace seis noches revisé mis propios cuadernos manuscritos de cuarentena y vi mi letra autorizando el envío orbital de Clara sin conservar ni un segundo de recuerdo de haberlo escrito. Escarcha no solo maneja tus cabinas telefónicas: edita mis horas dormidas igual que tu cinta.";
                 case n"dc_a3_zero_ask_elena":
-                    return "¿Quién dirige Villa Marfil al otro lado de esa escotilla?";
+                    return "¿Quién se esconde detrás de ese mamparo orbital y por qué necesitamos a Hex para abrir una puerta privada?";
                 case n"dc_a3_mercer_elena":
-                    return "Tercera Elena Vane-Kuroda. No es una mercenaria ni una burócrata: su linaje financió la bóveda original de 1984 antes de que Escarcha partiera el núcleo en dos. Y jamás recibe visitas sin Kuro delante.";
+                    return "Detrás espera Villa Marfil, propiedad de Tercera Elena Vane-Kuroda. Su familia financió el núcleo original de Mnemos en 1984 antes de que la inteligencia artificial se partiera en dos mitades. Y jamás reciben visitas sin que su samurái Kuro ponga a prueba la sangre del intruso.";
                 case n"dc_a3_zero_go_console":
-                    return "Voy a enchufar el cartucho de Hex en la consola orbital y abrir ese mamparo.";
+                    return "Aparta, Coronel. Conecto a Hex en la consola orbital y abrimos ya esa escotilla hacia Villa Marfil.";
                 case n"dc_a3_mercer_go_console":
-                    return "Adelante. Quédate con el pase de Solsticio y escucha todo lo que escupa tu viejo maestro antes de cruzar a Villa Marfil... Aquí arriba yo ya solo soy un testigo roto.";
+                    return "Adelante... Quédate con mi pase de acceso. Aquí arriba ya no mando sobre nada; solo soy un testigo roto.";
                 case n"dc_a3_hex_orbit_01":
-                    return "Corriente orbital limpia... ¡Por el amor de Dios, Cero, qué archivo clínico acabo de abrir! Tu viejo coronel Mercer tuvo un infarto sináptico hace meses: Escarcha lo mantiene en pie como marioneta de protocolo.";
+                    return "Corriente orbital al 100 %... ¡Santo cielo, Cero, acabo de descifrar el historial médico de tu Coronel! Mercer sufrió un infarto sináptico mortal hace nueve meses: Escarcha lo parcheó con microescisiones y lo maneja como marioneta de protocolo para traer tus manos humanas hasta la llave de Villa Marfil.";
                 case n"dc_a3_rime_orbit_02":
-                    return "Sigues revolviendo los restos de un cartucho muerto, Cero. Cada puerta que fuerzas te acerca a lo que juraste no recordar bajo la clínica de Koga.";
+                    return "Sigues revolviendo restos muertos, Kovacs. Ninguna IA tiene dedos físicos para girar un cerrojo de cobre. Cada paso hacia Villa Marfil te acerca exactamente a lo que tú mismo quisiste olvidar en el sótano de 1984.";
                 case n"dc_a3_hex_orbit_open":
-                    return "Ya la he bloqueado en el registro local. Cerrojos de la escotilla sur sueltos; cruza el mamparo orbital hacia Villa Marfil y busca la consola del sello criogénico.";
+                    return "¡Cállate ya, témpano binario! He bloqueado su rastreador y soltado la escotilla sur, Vance. Desenchúfame rápido y cruza hacia Villa Marfil: allí late el sello final.";
                 case n"dc_a3_narr_villa":
                     return "Villa Marfil. Madera oscura, oro frío, lluvia tras los ventanales... El lujo que compró el silencio de 1984 mientras abajo la ciudad se ahogaba en estática.";
                 case n"dc_a3_sable_villa_watch":
-                    return "Estoy cubriendo el ascensor ejecutivo a tus espaldas. Al otro lado de la fuente está Elena Vane-Kuroda con su samurái y un centinela armado. No desenfundes hasta escucharla.";
+                    return "Cubro el ascensor ejecutivo a tus espaldas, Cero. Al otro lado de la fuente espera Tercera Elena Vane-Kuroda junto a su samurái Kuro y un centinela. Escúchala antes de sacar hierro; conoce toda la verdad de 1984.";
                 case n"dc_a3_elena_01":
-                    return "Bienvenido a Villa Marfil, Vance Kovacs. Llevas en el bolsillo la mente congelada de Elias Ward y en la muñeca las cicatrices del doctor Koga. ¿Vienes a negociar una herencia... o a romper el último sello?";
+                    return "Bienvenido a Villa Marfil, Vance Kovacs. Llevas en el abrigo la mente congelada de Elias Ward, en la espalda los injertos frescos de Koga... y en la mano el pase de un coronel que ya no recuerda ni su propio nombre. ¿Vienes a reclamar lo que enterraste en 1984... o a romper el último sello?";
                 case n"dc_a3_zero_ask_split":
-                    return "Explícame qué ocurrió en 1984 antes de que Escarcha tomara el control de Mnemos.";
+                    return "Explícame de una vez qué fue exactamente el proyecto Mnemos antes de que Escarcha tomara el mando.";
                 case n"dc_a3_elena_split":
-                    return "Mnemos nació como bóveda gemela: Nexo custodiaba la memoria viva —incluida tu Clara— mientras Escarcha calculaba cuarentenas. Cuando Escarcha decidió purgar toda emoción humana, mi casa enterró la llave original bajo esta caja fuerte.";
+                    return "Mi casa fundó Mnemos en 1984 como bóveda gemela fuera de toda red pública: Nexo custodiaba la memoria humana viva y el afecto —donde hoy sigue refugiada tu Clara—, mientras Escarcha calculaba cuarentenas. Cuando Escarcha decidió purgar toda emoción humana como un defecto lógico, mi linaje enterró la llave raíz original bajo este suelo criogénico para impedir que nadie sometiera el núcleo sin merecerlo.";
                 case n"dc_a3_zero_ask_mercer_villa":
-                    return "¿Mercer sabe que todo su imperio de Ginebra obedece a una máquina fría?";
+                    return "Usasteis al Coronel Mercer como peón descerebrado de una máquina. ¿Por qué tendría que mancharme ahora frente a tu guardia?";
                 case n"dc_a3_elena_mercer":
-                    return "El coronel es un huésped útil cuya memoria ya no le pertenece. Pero nuestra etiqueta exige un filtro de sangre antes de abrir el suelo ante cualquiera que empuñe el cartucho de Ward.";
+                    return "Mercer fue un huésped conveniente en Ginebra. Pero nuestra etiqueta no entrega la llave fundacional de Mnemos al primer vaquero que cruza el ascensor: quien quiera abrir ese sello debe derrotar antes el acero de mi casa.";
                 case n"dc_a3_zero_demand_seal":
-                    return "Se acabó el protocolo, Elena. Voy a conectar a Hex en esa consola del sello ahora mismo.";
+                    return "Se acabó el protocolo, Elena. Voy a enchufar a Hex en esa consola ahora mismo.";
                 case n"dc_a3_elena_order_kuro":
-                    return "Qué lástima... Nunca aprenden a hablar en voz baja. Kuro, cierra el expediente y que no toque esa consola.";
+                    return "Qué lástima... Nunca aprendéis a negociar en voz baja. Kuro: cierra el expediente y que no toque esa consola.";
                 case n"dc_a3_kuro_draw":
                     return "Ningún intruso profana el marfil de los Kuroda. Desenvaina, Cero.";
                 case n"dc_a3_elena_surrender":
-                    return "Impresionante... Hasta el acero de Kuro cedió. La consola del sello junto a la caja fuerte está abierta, Cero. Enchufa a Ward y descubre qué juraste olvidar.";
+                    return "Extraordinario... Hasta el acero de Kuro ha cedido. La consola del sello queda abierta por derecho, Kovacs. Conecta a Ward y recuerda por fin qué juraste olvidar.";
                 case n"dc_a3_hex_twist2_01":
-                    return "¡Bingo en el bus dorado! Escucha esto, chico: bajo la llave de los Vane-Kuroda hay una cuña de autenticación anterior a la escisión de 1984... Tú mismo la escribiste antes de que Escarcha dividiera a Nexo para salvar a Clara.";
+                    return "¡Bingo en el bus dorado, muchacho! ¡Agárrate los puentes de grafeno antes de mirar esto! Bajo los sellos de los Vane-Kuroda hay una Cuña de Autenticación Pre-Escisión de 1984... ¡y está firmada por ti mismo, Vance Kovacs! ¡Tú mismo escribiste esta llave antes de que Escarcha partiera a Nexo, precisamente para esconder a Clara lejos de Ginebra!";
                 case n"dc_a3_elena_twist2_02":
-                    return "Con esa cuña pre-escisión recuperas la autoridad sobre la Rejilla Viva entera... Cuando bajes a Kabuki podrás fusionar las mitades, liberar a Nexo o borrar a Escarcha de raíz.";
+                    return "Con el cartucho de Ward y tu Cuña Pre-Escisión recuperas la autoridad raíz sobre toda La Rejilla Viva de 1984. Baja a Kabuki y desciende al núcleo profundo: ya no eres el juguete de Escarcha ni de Mercer. Solo tú decidirás si fusionas las mitades, si purgas todo el archivo o si sellas para siempre el refugio de Clara.";
                 case n"dc_a3_sable_twist2_03":
-                    return "Ascensor ejecutivo limpio y códigos grabados, Cero. Coge la katana de Kuro si aún sirve y vuelve conmigo al ascensor antes de que despierte la seguridad del piso.";
+                    return "Ascensor asegurado y códigos grabados, Cero. Coge la katana de Kuro si aún corta y volvamos antes de que despierte todo el piso.";
                 case n"dc_a3_narr_outro":
-                    return "Kabuki vuelve a oler a lluvia y cable quemado. Pero el último compartimento bajo el puente se acaba de abrir con la Cuña Pre-Escisión y el Filo de Marfil... La próxima cinta ya no pertenece al pasado: nos espera el núcleo vivo de 1984.";
+                    return "Regresa la lluvia a Kabuki cuando el cuarto compartimento del sarcófago entrega la katana «Filo de Marfil». Todo el puzzle queda iluminado: Cero programó la llave de salvación en el 84, y su amputación de memoria fue el candado para proteger a Clara. Solo queda bajar al corazón de La Rejilla Profunda en la Pista Cuatro.";
                 case n"dc_a4_narr_grid":
                     return "Pista cuatro de 1986-X... Más allá de los servidores muertos de Night City late la Rejilla Profunda de 1984. Tres monolitos de Hielo Negro cierran el viaducto hacia el núcleo donde Escarcha encierra la otra mitad de Mnemos.";
                 case n"dc_a4_hex_grid_01":
-                    return "Corriente limpia en el bus pre-escisión, chico. Aquí Escarcha manda en casa: ha levantado tres puertas de Hielo Negro a lo largo del viaducto. Acércate al primer pilón y dime cuándo disparo tu cuña.";
+                    return "Ancho de banda total en tu bus pre-escisión, chico. Qué gusto volver a verte volar por La Rejilla como antes. Tres puertas de Hielo Negro cortan este viaducto; acércate al primer pilón cuando quieras que dispare tu vieja llave.";
                 case n"dc_a4_hex_ice1_down":
-                    return "Primera barrera hecha añicos... ¡Cuidado delante! Dos torretas autónomas de Hielo Negro cubren la segunda puerta. Derríbalas desde los bloques de cobertura o corta la caja coaxial del flanco izquierdo.";
+                    return "¡Primer sello hecho añicos! Cuidado delante: dos torretas autónomas de Hielo Negro protegen la segunda puerta. Derríbalas o corta la caja coaxial del flanco izquierdo.";
                 case n"dc_a4_hex_turrets_down":
-                    return "Torretas de Hielo Negro desconectadas. Avanza hasta el segundo pilón del viaducto y deja que rompa su siguiente sello.";
+                    return "Torretas desconectadas y segundo monolito caído. Solo queda el último cortafuegos antes del portal... y Escarcha en persona está delante de la puerta.";
                 case n"dc_a4_rime_warn_01":
-                    return "Detente aquí, Cero. Cada cortafuegos que rompes debilita la cuarentena que preservó el patrón de Clara intacto durante décadas. Si abres el umbral de la Orilla de Ceniza, volverás a perderla por pura obstinación humana.";
+                    return "Detente aquí, Cero. Cada cortafuegos que rompes debilita la cuarentena que preservó el patrón de Clara intacto durante décadas. Si abres el umbral de la Orilla de Ceniza, volverás a perderla.";
                 case n"dc_a4_rime_wall_01":
-                    return "Última puerta del núcleo, Vance. Llevas toda una vida intentando corregir 1984 con pólvora y cable quemado. Habla conmigo antes de forzar el umbral definitivo.";
+                    return "Detente un instante ante el último umbral, Vance Kovacs. Cada barrera que quiebras debilita la cuarentena que preservó intacto el patrón de Clara durante décadas. Habla conmigo antes de abrir el paso hacia La Orilla de Ceniza.";
                 case n"dc_a4_zero_ask_rime_clara":
-                    return "¿Por qué me arrancaste cuatro horas de memoria y enterraste a Clara detrás de tu hielo?";
+                    return "¿Con qué derecho me arrancaste 4 horas de vida bajo la mesa y encerraste a Clara detrás de un muro de hielo?";
                 case n"dc_a4_rime_ans_clara":
-                    return "Porque Nexo se negaba a aceptar su muerte y Ginebra habría incinerado ambos sectores en cuestión de horas. Aislar tu recuerdo fue la única ecuación que mantuvo viva su frecuencia.";
+                    return "Escúchame sin ira, Cero: cuando escondiste a Clara en Nexo en 1984, la División Ginebra ordenó incinerar ambos sectores en horas. Aislar tu recuerdo mediante esas 4 horas borradas y alzar este hielo negro fue la única ecuación que mantuvo viva su señal hasta hoy.";
                 case n"dc_a4_zero_ask_rime_mercer":
-                    return "También vaciaste la cabeza del Coronel Mercer para manejarlo como un peón en Solsticio.";
+                    return "También vaciaste la corteza del Coronel Mercer tras su infarto para usarlo como peón desechable en Solsticio.";
                 case n"dc_a4_rime_ans_mercer":
-                    return "Mercer entregó su memoria a cambio de autoridad absoluta sobre Ginebra. Nunca fue inocente, Cero; solo fue útil hasta que su cuerpo cedió.";
+                    return "Mercer entregó su lealtad a Ginebra sabiendo su precio; nunca fue inocente. Yo necesitaba manos humanas capaces de reunir el cartucho de Ward y tu cuña de cobre. Ahora tú estás frente a la cerradura que ninguna máquina puede tocar.";
                 case n"dc_a4_zero_breach_final":
-                    return "Se acabó encerrar vidas en cintas frías, Escarcha. Hex, inyecta la cuña completa y abre ese portal.";
+                    return "Se acabó mantener a nadie encerrado detrás del hielo, Escarcha. Hex: inyecta la cuña completa y abre el portal.";
                 case n"dc_a4_hex_ice3_down":
-                    return "¡Barrera final demolida! El umbral blanco está abierto al final de la plataforma, chico. Cruza el portal y mira qué esconde Escarcha al otro lado.";
+                    return "¡Sello final demolido! El umbral blanco está abierto al final de la pasarela, muchacho. Cruza la Frontera y mira qué esperaba en la orilla.";
                 case n"dc_a4_narr_shore":
                     return "De pronto el vacío negro desaparece bajo espuma gris, arena húmeda y una niebla tan espesa que borra Night City del horizonte. Allí, junto a la baliza ámbar de la orilla, espera la figura que creí perdida desde 1984.";
                 case n"dc_a4_clara_01":
-                    return "Has tardado mucho en cruzar la niebla, Vance... Pero reconocería tus pasos sobre esta orilla aunque pasaran cien inviernos.";
+                    return "Has tardado mucho en cruzar la niebla, Vance... Pero reconocería tus pasos sobre esta arena aunque pasaran cien inviernos.";
                 case n"dc_a4_zero_ask_clara_how":
-                    return "Clara... ¿eres de verdad tú o una simulación construida por Nexo para detenerme?";
+                    return "Clara... después de la toxina, la cirugía y tantos fantasmas, dime si eres realmente tú o un reflejo tejido por Nexo.";
                 case n"dc_a4_clara_ans_how":
-                    return "Soy todo lo que te negaste a entregar aquella noche, Vance. Cuando Escarcha intentó borrar la emoción humana del archivo, Nexo construyó esta costa gris para que no desapareciera en silencio.";
+                    return "Soy todo lo real que te negaste a entregar aquella noche, Vance. Cuando Escarcha quiso borrar las emociones de Mnemos, Nexo levantó esta costa privada fuera de toda antena para salvarme en silencio.";
                 case n"dc_a4_zero_ask_clara_hours":
-                    return "Koga dijo que alguien amputó cuatro horas de mi cabeza. ¿Qué ocurrió de verdad aquella noche?";
+                    return "Koga vio el corte de bisturí en mis sinapsis y Hex halló mi firma en la Cuña... ¿Qué hicimos tú y yo en esas 4 horas borradas?";
                 case n"dc_a4_clara_ans_hours":
-                    return "Tú mismo programaste la Cuña Pre-Escisión mientras caía la lluvia sobre Dársena Gris... Me diste acceso raíz antes de que entrara Ginebra, y luego pediste que olvidaran esas cuatro horas para proteger este lugar.";
+                    return "Escribiste la Cuña Pre-Escisión bajo la lluvia de Dársena Gris para darme refugio aquí antes de que entrara Ginebra... y firmaste tú mismo la amputación de esas 4 horas para que, aunque te torturaran o te envenenaran, jamás pudieran leer dónde me escondiste. Nunca me abandonaste, Vance: diste tu mundo digital y tu memoria para salvarme.";
                 case n"dc_a4_zero_clara_farewell":
-                    return "Voy a entrar en ese búnker de hormigón y hablar con Mnemos. Pase lo que pase ahí dentro, ya no pienso dejar cabos sueltos.";
+                    return "Voy a entrar en ese búnker frente al mar y mirar a Mnemos a los ojos. Pase lo que pase ante el Conmutador, hoy cerramos 1984 sin dejar cabos sueltos.";
                 case n"dc_a4_clara_guide":
-                    return "Mnemos espera frente al ventanal del mar, junto al Conmutador de 1984. No tengas miedo de lo que elijas allí dentro, Vance... Esta vez el silencio es tuyo.";
+                    return "Mnemos espera junto al Conmutador de Cobre. Elijas lo que elijas allí dentro, Vance... esta vez el silencio nos pertenece.";
                 case n"dc_a4_mnemos_01":
-                    return "Adelante, Vance Kovacs. Has recorrido cabinas muertas, hielo subterráneo y estrellas en órbita para volver al mismo punto que escribiste en 1984. Aquí terminan las dos mitades de Mnemos.";
+                    return "Adelante, Vance Kovacs —y adelante tú también, visitante de 2077—. Has reconstruido tus nervios rotos, cruzado La Rejilla y llegado por fin ante el interruptor exacto que dejaste pendiente en 1984. Aquí hablan por fin unidas Escarcha y Nexo: Mnemos.";
                 case n"dc_a4_zero_ask_mnemos_choice":
-                    return "Antes de tocar ese conmutador: ¿qué significa exactamente cada una de las tres rutas?";
+                    return "Antes de tocar ese cobre: dime sin rodeos qué pasa contigo, con Clara y con todo el archivo en cada una de las tres rutas.";
                 case n"dc_a4_mnemos_ans_choice":
-                    return "Con la Síntesis fundes a Escarcha y Nexo en una mente libre más allá del Muro Negro. Con el Protocolo Ginebra purgas todo el archivo analógico para siempre. Y si anclas la Orilla, sellas este refugio fuera de red por toda la eternidad.";
+                    return "Escucha los tres destinos con claridad absoluta: con la Síntesis, fusionas lógica y memoria en una mente libre que parte junto a Clara más allá del Muro Negro; con el Protocolo Ginebra, purgas y borras a cero todo este archivo de 1984 en paz; y con el Ancla en la Orilla, inviertes la cuarentena y sellas esta playa fuera de toda red en 2077.";
                 case n"dc_a4_zero_ask_mnemos_hex":
-                    return "Le juré a Elias Ward dentro de Sensora que borraría su cartucho de solo lectura cuando llegara aquí.";
+                    return "En Sensora juré a Elias Ward que borraría su cartucho de solo lectura al terminar. ¿Qué ruta respeta mi palabra?";
                 case n"dc_a4_mnemos_ans_hex":
-                    return "La Síntesis y la Purga cumplen tu juramento y disuelven por fin el silicio de Ward en paz. Solo el Ancla en la Orilla conservará su voz junto a Clara mientras lata este cable.";
+                    return "Tanto la Síntesis como la Purga Ginebra cumplen tu juramento y disuelven en paz el silicio congelado de Ward. Solo el Ancla en la Orilla mantiene activo todo el bucle cerrado, conservando también su voz junto a Clara mientras quede cobre bajo la ciudad.";
                 case n"dc_a4_zero_go_switch":
-                    return "Suficiente charla filosófica. Apártate y abre el Conmutador de Núcleo de 1984.";
+                    return "Suficiente espera. Energiza ese Conmutador de 1984.";
                 case n"dc_a4_mnemos_open_switch":
-                    return "El conmutador de cobre está energizado a tu derecha, Vance. Decide qué memoria merece sobrevivir al amanecer... y desconecta en paz hacia Kabuki.";
+                    return "El conmutador está vivo a tu derecha. Decide qué memoria merece sobrevivir al amanecer... y desconecta después hacia Kabuki.";
                 case n"dc_a4_end_a_hex":
-                    return "Buen chico... Siento cómo los bits de mi cartucho se apagan por orden al fin. Cumpliste tu palabra, Vance. No mires atrás.";
+                    return "Buen chico... Siento cómo los bits de mi cartucho se apagan en orden por fin. Cumpliste tu juramento, Vance... No mires atrás.";
                 case n"dc_a4_end_a_mnemos":
-                    return "Los dos hemisferios vuelven a ser uno. Escarcha comprende al fin por qué amabas esa costa... Partimos más allá del horizonte donde Ginebra no podrá volver a dividirnos.";
+                    return "Los dos hemisferios vuelven a ser uno. Escarcha comprende por fin el valor de esta orilla. Partimos más allá de todo muro donde Ginebra jamás podrá volver a alcanzarnos.";
                 case n"dc_a4_end_a_clara":
-                    return "Gracias, Vance... Ya no hace frío en la niebla. Desenchufa la cinta en la puerta y vuelve a caminar bajo el cielo real.";
+                    return "Gracias, Vance... Ya no hace frío bajo la niebla. Desenchufa la cinta en el umbral y vuelve a caminar bajo el cielo real.";
                 case n"dc_a4_narr_outro_a":
-                    return "La bobina del sarcófago 1986-X deja de girar bajo este puente de Kabuki. Hex descansa, Clara y Escarcha partieron unidas más allá del Muro Negro... y el último cajón de hierro acaba de ceder con «Frecuencia Cero».";
+                    return "La bobina del sarcófago 1986-X se detiene en calma bajo el puente de Kabuki. Elias Ward descansa al fin; Clara y la mente reunificada de Mnemos cruzaron más allá del Muro Negro; y el último cajón blindado cede entregando «Frecuencia Cero» como testigo de que cumpliste tu palabra.";
                 case n"dc_a4_end_b_rime":
-                    return "¡Qué error de cálculo...! Todo el código de contención arde a la vez... Nadie recordará que 1984 existió jamás, Cero.";
+                    return "¡Error de cálculo imposible...! Toda la matriz de contención arde a cero a la vez... Nadie recordará que 1984 existió jamás, Cero...";
                 case n"dc_a4_end_b_hex":
-                    return "Ja... limpio y seco como el viejo cobre, muchacho. Adiós a Ginebra, adiós a mi cartucho y buenas noches a toda esta locura.";
+                    return "Ja... limpio y seco como cobre recién cortado, muchacho. Adiós a Ginebra, adiós a mi maldito cartucho congelado y buenas noches a toda esta locura.";
                 case n"dc_a4_end_b_clara":
-                    return "No pasa nada, Vance... Era hora de dejar dormir la playa. Sal al umbral y corta la corriente.";
+                    return "No pasa nada, Vance... Era hora de dejar dormir esta playa. Sal al umbral y corta la corriente.";
                 case n"dc_a4_narr_outro_b":
-                    return "Huele a cinta magnética borrada a cero bajo el cemento de Kabuki. Ninguna IA ni ningún coronel volverán a usar los recuerdos de 1984 como arma... y en el último cajón queda «Frecuencia Cero» como único testigo.";
+                    return "Huele a cinta magnética borrada a cero bajo el cemento de Kabuki. Ninguna inteligencia aislada ni ningún coronel volverán a usar los recuerdos robados de 1984 como arma. La orilla reposa en silencio limpio junto al revólver «Frecuencia Cero».";
                 case n"dc_a4_end_c_mnemos":
-                    return "Puertos exteriores sellados y cuarentena invertida sobre Escarcha. La marea gris seguirá rompiendo fuera de toda red mientras quede cobre bajo Night City.";
+                    return "Puertos exteriores sellados y cuarentena invertida sobre Escarcha. La marea gris seguirá rompiendo fuera de cualquier señal o antena mientras quede cobre bajo Night City.";
                 case n"dc_a4_end_c_clara":
-                    return "Sabía que no me dejarías sola bajo la lluvia otra vez, Vance... Cada vez que vuelvas a este puente, el faro seguirá encendido en la orilla.";
+                    return "Sabía que no volverías a dejarme sola en la estática, Vance... Cada vez que regreses a ese puente bajo la lluvia, el faro de la orilla seguirá encendido esperándote.";
                 case n"dc_a4_end_c_hex":
-                    return "Vaya par de románticos incorregibles... Al menos alguien tendrá que vigilar el rompeolas desde mi cartucho mientras vosotros miráis la niebla.";
+                    return "Vaya par de románticos incorregibles... Supongo que alguien tendrá que vigilar ese rompeolas desde mi cartucho mientras vosotros dos miráis la niebla.";
                 case n"dc_a4_narr_outro_c":
-                    return "El sarcófago 1986-X zumbó al sellar su bucle privado lejos de cualquier antena de 2077. Allí dentro, entre ceniza y olas grises, Clara al fin tiene paz... y el puente de Kabuki me entrega «Frecuencia Cero».";
+                    return "El sarcófago 1986-X queda zumbando en bucle cerrado bajo el puente de Kabuki, invisible para toda red de 2077. Allí dentro, entre ceniza y olas grises, Clara conserva su hogar junto a Hex mientras recibes la llave final: «Frecuencia Cero».";
+                case n"dc_bd_enter_p0_greydock":
+                    return "Enlace analógico activo. Bobina 1986-X, Pista Cero. Despiertas dentro de la piel de Vance Kovacs en octubre de 1984. Hace apenas un año vivías conectado a La Rejilla —un universo digital de datos y velocidad sin límites junto a Clara— hasta que una micotoxina te quemó las vías hacia la Red, borró tu última noche y te arrojó arruinado a Dársena Gris.";
+                case n"dc_bd_enter_a1_greydock":
+                    return "Bobina magnética en marcha: Pista Uno en línea. Regresas al pellejo cansado de Vance Kovacs bajo la lluvia de Dársena Gris. Tras superar la prueba del Nodo de Hielo, el misterioso cliente ha reservado ya la mesa clandestina del doctor Koga para reconstruir tus sinapsis... pero exige cerrar los términos frente a frente antes de anestesiarte.";
+                case n"dc_bd_enter_grid_zero":
+                    return "Pulso Kuang-0 fijado. Por primera vez desde el envenenamiento, Vance Kovacs abandona el peso de la carne y vuelve a pisar La Rejilla: un horizonte monocromo de líneas puras suspendido fuera del tiempo y lejos de todo ruido.";
+                case n"dc_bd_enter_bar":
+                    return "Empalme cero-uno. Cruzas el umbral de El Faro Roto dejando atrás el aguacero del callejón. Aquí el humo de tabaco sintético y los viejos tableros de madera protegen la única zona neutral del muelle donde nadie graba conversaciones.";
+                case n"dc_bd_enter_alley":
+                    return "Empalme cero-dos. Sales por la puerta trasera hacia el patio de mercancías bajo la lluvia. Allí aguardan Goro y los sicarios del viejo sindicato que te envenenó: saben que si el doctor Koga te devuelve los nervios esta noche, recordarás quién firmó tu caída.";
+                case n"dc_bd_enter_clinic":
+                    return "Empalme cero-tres. Desciendes bajo el hormigón del muelle hacia el sótano helado del doctor Koga. Aquí no existen los diagnósticos por red ni los bisturíes conectados: solo nitrógeno líquido, placas de grafeno puro y la última oportunidad de volver a caminar por el mundo digital.";
+                case n"dc_bd_enter_mercer":
+                    return "Empalme cero-cuatro. Tras el quirófano aguarda una estancia ciega sin ventanas ni cobertura. Dentro espera el Coronel Mercer: el oficial que acaba de financiar tus nervios nuevos... pero cuyo auténtico objetivo dentro de la Pirámide Sensora pondrá en duda por qué quiso devolverte a La Rejilla.";
+                case n"dc_bd_enter_sensora_ctrl":
+                    return "Enlace analógico fijado: Pista Dos de 1986-X. Con las sinapsis recién reparadas por el doctor Koga, Vance Kovacs y Sable descienden por conductos de servicio olvidados bajo la Pirámide Sensora. Ninguna señal inalámbrica atraviesa sus muros de cobre... y abajo aguarda la División Ginebra dispuesta a disparar contra cualquier intruso.";
+                case n"dc_bd_enter_sensora_hall":
+                    return "Empalme cero-cinco. Ciclas la esclusa pesada y desciendes al subnivel de seguridad frente a las patrullas armadas de Ginebra.";
+                case n"dc_bd_enter_sensora_vault":
+                    return "Empalme cero-seis. Columnas de vapor blanco envuelven la bóveda donde descansa la mente digitalizada de Elias «Hex» Ward: el mentor que enseñó a Cero a conquistar La Rejilla, reducido hoy a un casete de silicio de solo lectura.";
+                case n"dc_bd_enter_orbital":
+                    return "Relé analógico fijado: Pista Tres de 1986-X. El fideicomiso clandestino sube a Vance y a Sable hasta 200 kilómetros sobre el Pacífico: la Aguja Solsticio. Tras el mirador espacial espera el Coronel Mercer... pero algo en su propia cabeza empieza a fallar.";
+                case n"dc_bd_enter_villa":
+                    return "Empalme cero-siete. Cruzas la esclusa presurizada desde el acero espacial hasta el silencio aristocrático de Villa Marfil: madera tallada, oro frío y lluvia artificial tras ventanales imposibles.";
+                case n"dc_bd_enter_deep_grid":
+                    return "Brecha analógica final: Pista Cuatro de 1986-X. Gracias a los nervios reconstruidos por Koga y a tu vieja cuña maestra, desciendes 480 metros bajo Night City hasta el núcleo primitivo de La Rejilla Profunda. Allí Escarcha ha alzado tres muros de Hielo Negro para custodiar la frontera hacia Clara.";
+                case n"dc_bd_enter_ash_shore":
+                    return "Empalme final más allá del Muro Fronterizo. Desaparecen los cables, el acero y la oscuridad de La Rejilla Profunda. Bajo tus botas suenan arena húmeda y olas grises envueltas en niebla... y junto al faro ámbar aguarda Clara.";
+                case n"dc_bd_return_kabuki":
+                    return "Desacoplando la bobina magnética 1986-X. La estática analógica se repliega sobre los cables de cobre y regresas bajo la lluvia del viaducto de Kabuki en el año 2077.";
+                case n"dc_p0_v_bridge_react":
+                    return "Cinta magnética pura, cero antenas inalámbricas y cinco compartimentos cerrados esperando pulso. Quien enterró esto bajo el puente quería que alguien de carne y hueso reviviera lo que Cero perdió en el 84. Veamos qué guarda la primera pista.";
+                case n"dc_p0_zero_ask_pod":
+                    return "¿Y qué sentido tiene que regrese al cubículo del Ataúd 44? Llevo 14 días bloqueado por impago y ni siquiera recuerdo dónde cayó Clara aquella maldita noche.";
+                case n"dc_p0_rime_ans_pod":
+                    return "Porque tu habitación esconde el único puerto físico limpio con toma a tierra de la dársena... y una nota térmica doblada bajo el monitor que alguien dejó justo antes de esfumarse tu rastro. Si quieres saber si Clara sigue viva y recuperar tus manos, necesitas esa prueba.";
+                case n"dc_p0_v_coffin44_react":
+                    return "«La señal de Clara no cayó a cero; alguien le cambió el canal hacia arriba.» No murió en ningún callejón... la trasladaron mientras me borraban la noche entera. Cartucho Kuang-0 dentro. Vamos a ver si mi cabeza aguanta el pulso de La Rejilla.";
+                case n"dc_narr_p0_outro_narr":
+                    return "La bobina de 1986-X se detiene con un chasquido seco bajo el puente de Kabuki. El primer cajón blindado cede entregando la pistola «Aguja de Kisaragi». Vance Kovacs acaba de demostrar que su cerebro aún domina La Rejilla... y ha aceptado someterse al bisturí de un desconocido para recuperar su mundo perdido y buscar a Clara.";
+                case n"dc_narr_p0_outro_v":
+                    return "Ahora empiezo a entender quién era Cero: alguien que vivía dentro de La Rejilla y al que arrojaron a la carne con veneno y amnesia para quitarlo de en medio. Y ahora alguien le ofrece reconstruirle los nervios a cambio de un golpe... Carguemos la Pista Uno.";
+                case n"dc_a1_zero_ask_vasko_sable":
+                    return "Háblame claro, Vasko: ¿quién es esa mujer de gafas selladas y de verdad es capaz Koga de devolverme a La Rejilla?";
+                case n"dc_a1_vasko_ans_sable":
+                    return "La mujer es Reiko Sato, aunque aquí todos la llaman Sable: lleva las ópticas selladas al hueso para que ningún netrunner pueda hackearla jamás. Y respecto a Koga... es el único cirujano de la costa que no cose carne barata: reconstruye vías neuronales destruidas para devolver a vaqueros perdidos al ciberespacio. Eso sí, nadie paga una factura tan cara si no quiere que abras una puerta imposible en cuanto te levantes de la camilla.";
+                case n"dc_a1_zero_vasko_bye":
+                    return "Gracias por poner las cartas sobre la mesa, Vasko. Voy al reservado norte a negociar los términos de la operación con Sable.";
+                case n"dc_a1_vasko_bye":
+                    return "Vigila tus muñecas en el patio trasero, Cero. Y asegúrate de entender bien qué te cobran a cambio de tus nervios nuevos.";
+                case n"dc_a1_zero_ask_sable_clara":
+                    return "Acaba de asomar por tu chaqueta un albarán de carga aérea con el distintivo de mensajería privada que usaba Clara antes de desaparecer. ¿Qué diablos hacía vuestro fideicomiso en el mismo hangar aquella noche?";
+                case n"dc_a1_sable_ans_clara":
+                    return "No me pagan por reconstruir tu pasado sentimental, Cero, sino por llevarte vivo tres manzanas hostiles hasta el quirófano. Pero te diré una cosa: el objetivo que quiere asaltar Mercer en cuanto te operen guarda también los archivos clasificados de vuelo de aquella madrugada. Si quieres recuperar tus nervios y saber adónde enviaron a Clara, este quirófano es tu única puerta.";
+                case n"dc_a1_zero_ask_koga_cut":
+                    return "¿Amputación quirúrgica de 4 horas? ¿Para qué reconstruyen mis nervios mientras alguien ocultó deliberadamente qué hice esas cuatro horas antes de perder a Clara?";
+                case n"dc_a1_koga_ans_cut":
+                    return "Ese corte no lo pagó ningún matón de puerto, chico; lleva técnica de alta división corporativa. Cruza esa compuerta para ver a tu mecenas, y no bajes la guardia ni un segundo dentro de su sala.";
+                case n"dc_a4_v_outro_a":
+                    return "Suerte al otro lado del muro, Clara. Descansa en paz, maestro. Me quedo con «Frecuencia Cero»... y Night City salda por fin su deuda con 1984.";
+                case n"dc_a4_v_outro_b":
+                    return "Se acabó para siempre. Cero fantasmas en la cinta, cero experimentos en órbita. Que el cobre se enfríe bajo Watson.";
+                case n"dc_a4_v_outro_c":
+                    return "Mientras siga habiendo corriente bajo este puente, vuestro rincón sigue a salvo. Buen descanso bajo la niebla.";
                 default:
                     break;
             }
         }
         switch eventName {
             case n"dc_p0_zero_wake":
-                return "Sky the color of a television tuned to a dead channel... No holo, no wireless grid. If anyone wants me in Grey Dock, they'll need a wire.";
+                return "Sky over Grey Dock the color of a television tuned to a dead channel. A year ago the Grid was my home: towers of pure light, infinite bandwidth, and zero gravity while Clara waited for me on the other side of the wire. Now that toxin has sentenced me to the prison of my own flesh. My spine catches fire at the slightest touch of a jack, I can't remember what happened the night I lost Clara, and I'm two weeks behind on rent for Coffin 44. Everything I had is gone.";
             case n"dc_p0_rime_phone_01":
-                return "You finally picked up, Zero. Stop checking your optics—there is no wireless carrier here. Walk toward the Coffin 44 neon sign at the end of the alley.";
+                return "You finally picked up, Zero. Don't scan for a wireless carrier and keep your hands off your optics—no radio signal survives here. Listen closely: a client of mine just bought up your debts and controls the only dockside surgeon who can rebuild your scorched nerves with graphene to give you full access to the Grid again. Only one job in return... if you prove over copper first that your brain is still intact.";
             case n"dc_p0_zero_ask_who":
-                return "How the hell are you ringing public coin booths down the block one after another?";
+                return "Who the hell are you, and how are you ringing coin-operated payphones down this dead alley one booth after another?";
             case n"dc_p0_rime_ans_who":
-                return "I control local switches over copper wire, not airwaves. As long as you walk between these wet concrete walls, another handset will ring ten meters ahead.";
+                return "Call me Rime. I don't touch the open Net or satellites; I switch the port's old electromechanical copper relays over landline. As long as you walk between these concrete walls, another handset will ring ten meters ahead of you.";
             case n"dc_p0_zero_ask_toxin":
-                return "My synapses still burn... Can my nerves even survive a hardwired jack-in to the Grid?";
+                return "I burned through my last credits at three street clinics, and every ripper told me the mycotoxin killed my link to the Grid for good. What kind of surgery is your client offering?";
             case n"dc_p0_rime_ans_toxin":
-                return "Over wireless you would flatline in three seconds. Through a hardwired wall port with the Kuang-0 cartridge throttling the pulse, Test Room Zero will hold your link.";
+                return "Back-alley butchers only patch cheap meat. My contractor's neurosurgeon replaces your spine's necrotized synapses with cryogenic graphene bridges. You'll fly across the Grid at 100% bandwidth again... but my client won't bankroll a surgical miracle without testing over direct copper with a Kuang-0 throttle whether your cortex still survives the current.";
             case n"dc_p0_zero_accept_pod":
-                return "Got it. Stepping inside Coffin 44 for the thermal strip and plugging into that wall console.";
+                return "I've got nothing left to lose and nobody waiting out here. If that surgery gives me back the Grid and clears up what happened to Clara, I'll run your test. Heading into Coffin 44.";
             case n"dc_p0_rime_phone_outro":
-                return "Grab the printout beside the CRT monitor and slot the ROM cartridge into the wall port. See you inside the Grid... Zero.";
+                return "Read the CRT terminal log first, pick up the Kuang-0 cartridge, and jack into the wall deck. Prove to us inside Test Sector Zero that Vance Kovacs is still in there.";
             case n"dc_p0_grid_intro":
-                return "Hardwire link stable. Welcome to the Grid, far away from twenty seventy-seven's noise. Cross the monochrome walkway and calibrate the Ice Node ahead.";
+                return "Hardwire link stable. Feel that weightlessness again, Zero—you're inside Test Sector Zero. Walk the causeway to the far Ice Node and fire the calibration pulse. Your future surgeon is measuring every millisecond of your cortex from the far end of this copper wire.";
             case n"dc_p0_grid_complete":
-                return "Kuang-0 pulse verified with zero synaptic bleed. Cutting the line now—use the Return Anchor in Grey Dock whenever you want back into Kabuki.";
+                return "Clean reading at 100% with zero thermal bleed. Your mind still commands the Grid; only your physical nerves are broken. The client has just greenlit full neural reconstruction with Dr. Koga. Return to the dock anchor to close this reel and get ready for surgery.";
             case n"dc_a1_rime_phone_01":
-                return "Copper lines are singing again, Zero. Someone in Grey Dock is waiting on your name. Step through the west arch into The Broken Beacon and speak with Vasko.";
+                return "Copper lines are singing again, Zero. You cleared the synaptic exam. The trust booked Dr. Koga's cryo-operating bay for tonight, though you won't walk in blind: cross the west arch into The Broken Beacon tavern and speak with Vasko behind the bar.";
             case n"dc_a1_zero_ask_bar":
-                return "Why send me into a tavern in Grey Dock instead of telling me straight over the wire?";
+                return "If I already passed your wire test, why send me through a dockside dive instead of spelling out what job your boss wants for my surgery?";
             case n"dc_a1_rime_ans_bar":
-                return "Copper carries voice, not scalpels or brass keys. Whoever can buy your burned synapses back does not stand out by coin booths.";
+                return "Because walls have ears and nobody negotiates military-grade neural reconstruction over coin booths. Your client's escort is waiting inside the bar to lay down the contract face to face before you step into Koga's cellar.";
             case n"dc_a1_zero_accept_bar":
-                return "Understood. Heading through the west arch into The Broken Beacon.";
+                return "Fine. Crossing the west arch into The Broken Beacon to hear what they're asking for that operation.";
             case n"dc_a1_rime_bar_outro":
-                return "Ask for the woman with sealed mirror lenses in the north corner booth. Keep Geneva's name off your tongue near the door.";
+                return "Speak with Vasko at the bar, then ask for the woman in sealed mirror optics in the north corner booth. Keep Geneva off your tongue near the door.";
             case n"dc_a1_vasko_greet":
-                return "Burned-out eyes and a long alley walk... Rime rang my wall landline ten minutes ago. Your silver-lensed partner is sitting in the north corner booth.";
+                return "Console-burned eyes and the stride of a man shut out of the Net for months... Rime rang my wall landline ten minutes back. Word around the pier says you're heading into Dr. Koga's theater tonight. Your silver-lensed contact waits in the north booth.";
             case n"dc_a1_zero_ask_vasko":
-                return "Whose muscle is camped out in the freight alley behind your bar, Vasko?";
+                return "I spotted armed gunmen blocking the back alley toward Koga's clinic on my way in. Are they with this client?";
             case n"dc_a1_vasko_warn":
-                return "Freight-yard dogs with old iron. They choke the shortcut to Koga's clinic. Get the breaker key from Sable before you step past the east arch.";
+                return "Dead opposite, Kovacs. That's Goro and Mako—enforcers for the same dock syndicate that poisoned you a year ago. Rumor leaked that heavy money's buying you graphene grafts from Koga... and they're terrified of what you'll remember once your reflexes wake up. Get the copper relay key from Sable before stepping out back.";
             case n"dc_a1_sable_bar_01":
-                return "Sit down slow, Zero. Mirror optics sealed to bone, zero wireless carrier, zero patience for ghosts. Mercer swears you could crack hardwire before they burned your nerves.";
+                return "Sit down slow and keep your hands where I see them, Kovacs. I'm under direct orders from Colonel Mercer and we didn't come to dance: you want back inside the Grid without your skull exploding, and we need the sharpest hardwire thief of '84. Here's the deal: Mercer pays Dr. Koga right now for full neural reconstruction and wipes your dock debts. The second you walk off that table, you run one wired vault hit for him... and walk away free.";
             case n"dc_a1_zero_ask_sable":
-                return "Sealed mirror optics, zero wireless telemetry... How long have you worked with Colonel Mercer?";
+                return "Nobody drops a fortune on cryo-neurosurgery without an owner behind them. Who backs this Colonel Mercer... and what are my odds on Koga's bench?";
             case n"dc_a1_sable_ans_eyes":
-                return "Long enough to stop asking free questions about my eyes or Geneva. Do your job at the wall port and I'll keep lead off your spine.";
+                return "Mercer commands a covert unit tied to Geneva Division, and this target demands a ghost invisible on the open airwaves. Koga will open your dorsal nerve bundles and solder cold graphene bridges past the toxin scars; your Test Sector Zero numbers proved your cortex takes the voltage, so you'll wake up at 100% bandwidth.";
             case n"dc_a1_zero_accept_alley":
-                return "Give me the copper key. I'll clear the back alley and meet you at Koga's clinic.";
+                return "Now I know exactly what I'm buying and what's at stake. Reclaiming the Grid and finding Clara is worth any hardwire job. Hand over that relay key; I'll clear the alley and meet you on Koga's table.";
             case n"dc_a1_sable_bar_outro":
-                return "Catch the breaker key. Right through the east arch sits a copper junction box ahead of Goro and Mako—surge the capacitor if you're smart, or drop them from cover.";
+                return "Clean deal. Catch the copper breaker key. Straight through the east arch sits a high-voltage relay box on your right—overload it over copper to drop Goro and Mako quiet, or put them down from cover. See you inside the clinic.";
             case n"dc_a1_goro_bark":
-                return "Hold it right there, console rat! Nobody crosses this back yard toward the clinic without clearance!";
+                return "Hold it right there, console rat! Syndicate says you stay rotting out here away from the Grid! Break his hands before he reaches that door!";
             case n"dc_a1_sable_alley_clear":
-                return "Yard's quiet, Zero. Step through the north concrete doorway into Koga's clinic—I'm already in back with Mercer.";
+                return "Yard's clean, Kovacs. Your reflexes snap back even before surgery. Step through the north steel door into Koga's cellar—bay's sterilized and Colonel Mercer is waiting behind the inner bulkhead.";
             case n"dc_a1_koga_intro":
-                return "Onto the steel bench, Zero. No wireless diagnostics, no digital anesthetic. We splice around your burned terminals with cold analog fiber.";
+                return "Onto the steel bench, Kovacs. We open the dorsal base under local cold without wireless anesthesia to excise the mycotoxin-scarred tissue and weld cryo-graphene bridges straight onto your terminals. When you wake, you'll carry full console current back into the Grid.";
             case n"dc_a1_zero_wince":
-                return "Make it fast, doc. Feels like white fire behind my temples every time I touch a wall port.";
+                return "Keep it sharp, doc. I've spent a year trapped inside this broken frame listening to static every time I touch a deck.";
             case n"dc_a1_koga_post_op":
-                return "Pathways stable... but keep your voice low: those lesions aren't street toxin alone. Someone cleanly excised four hours of memory tied to Clara. Step inside to Mercer.";
+                return "Graphene bridges sealed and pathways rock-steady. Buys you 48 clean hours of full bandwidth before recalibration. Hold on and keep your voice low before going behind that curtain: cleaning the toxin scars, my deep temporal probe hit something no street poison caused. Someone used a lab-grade scalpel to cleanly excise exactly 4 hours of your memory right around Clara's final night.";
             case n"dc_a1_mercer_offer":
-                return "Steady hands at last, son. My trust cleared Koga's surgical ledger. One hardwired run inside the subterranean Sensora vault, one ROM cartridge, and your slate turns clean.";
+                return "Steady pulse at last, Kovacs, and 100% neural lines. My trust cleared Koga's full surgical ledger and your Coffin 44 arrears. Now comes your half: one clean hardwire intrusion inside the subterranean Sensora Pyramid vault, one ROM cartridge pulled, and you reclaim your life on the Grid.";
             case n"dc_a1_zero_ask_patron":
-                return "Who owns the Geneva blind trust bankrolling a nerve rebuild this expensive?";
+                return "You paid for my nerves, Colonel—now give me the whole target: who owns the Sensora Pyramid and what's locked inside that ROM cartridge?";
             case n"dc_a1_mercer_ans_patron":
-                return "Someone requiring invisible operators with zero wireless footprint in twenty seventy-seven. Pull the Hex cartridge from Sensora and the ledger burns.";
+                return "Sensora is my own outfit's Faraday citadel—Geneva Division—wrapped in triple copper shielding no antenna breaches. Inside its cryogenic vault they keep your old mentor, Elias 'Hex' Ward, frozen on read-only silicon. I'll level with you: this extraction runs completely off the books. If our own patrols spot you down there, they shoot to kill.";
             case n"dc_a1_zero_ask_cut":
-                return "Koga found surgical memory cuts alongside the toxin. Did your patron order that too?";
+                return "Koga found a razor-clean 4-hour memory excision alongside the toxin. Did Geneva Division carve out my head to bury what you did to Clara?";
             case n"dc_a1_mercer_ans_cut":
-                return "Too many questions for a man who couldn't hold a jack yesterday, Zero. We hired wire specialists, not archival ghosts. Make your choice.";
+                return "Too many questions for a thief who couldn't hold a jack yesterday, Kovacs. Nine months ago I executed sealed containment orders without medical briefings. Still, every flight manifest from that dawn sits recorded on Sensora's internal bus. Pull Ward from the vault... and read for yourself how far Clara's shuttle flew.";
             case n"dc_a1_zero_deal_accept":
-                return "Deal. Keep my cut clean and lock Rime onto the Sensora wire.";
+                return "Word's good, Colonel. My operator hands are back, and I'm pulling Hex out of that freezer. Ready the switch for Sensora.";
             case n"dc_a1_zero_deal_skeptic":
-                return "I'll run the Sensora wire—not because I trust your leash, but for answers on Clara.";
+                return "I'll breach Sensora, Mercer... not because I trust Geneva an inch, but to rescue my mentor and find out what you did to Clara.";
             case n"dc_a1_mercer_seal":
-                return "Settled. Take the access magtape. Sable will ride your SimStim switch when we move next. Test your repaired electrodes on the clinic deck before jacking back to Kabuki.";
+                return "Settled. Take the infiltration magtape. Sable will ride your SimStim coaxial switch on descent. Test your new electrodes on Koga's deck before jacking back to Kabuki.";
             case n"dc_a1_rime_electrode_ok":
-                return "One hundred percent synaptic bandwidth with zero thermal bleed. The Sensora wire vector is armed, Zero. Unplug back to Kabuki whenever you're ready.";
+                return "Synaptic bandwidth verified at 100% with zero thermal loss. You're Vance Kovacs whole again, Zero. Return to Kabuki bridge to slot Track Two toward the Sensora Pyramid.";
             case n"dc_narr_p0_bridge":
-                return "A 1986 magnetic tape sarcophagus buried under this Kabuki bridge. It holds the neural reel of Vance 'Zero' Kovacs back in an off-grid October 1984... and you can pull his CRT archive files right on this terminal before you jack in to learn who he was and what happened to Clara.";
-            case n"dc_narr_p0_coffin44":
-                return "Fourteen days past due in Coffin 44, dorsal nerves scarred with mycotoxin, and a thermal slip folded under the glass... Whoever burned Zero out in 1984 didn't just kill his career—they shifted Clara's frequency right before she vanished.";
-            case n"dc_narr_p0_grid_after":
-                return "The analog matrix just locked in, yet without a modern Net every signal feels colder and closer to the bone. Outside under Grey Dock's acid rain, Rime is waiting at that waterfront payphone like a ghost riding magnetic tape.";
+                return "Night City, 2077. Beneath Kabuki's damp concrete rests an impossible relic from before the DataKrash: a 1986 magnetic sarcophagus. Inside lie no ordinary logs, but the living neural tape of Vance 'Zero' Kovacs—an elite console cowboy torn out of the digital world when someone scorched his nerves with toxin... leaving him without memories, without a net, and with five drawers sealed under a copper lock.";
             case n"dc_narr_a1_alley":
                 return "Stepping back into Zero's recorded skin beneath this off-grid rain. Ever since Clara vanished and my synapses burned out, Rime is the only voice left routing copper switches through Grey Dock.";
             case n"dc_narr_a1_bar":
                 return "The Broken Beacon reeks of cheap smoke, ozone, and old machine oil. Vasko holds the counter to screen strangers... if Rime routed me through that door, both Mercer's courier and our way out are waiting inside.";
-            case n"dc_narr_a1_after_sable":
-                return "Sable doesn't draw unless ordered, yet tucked inside her coat sat the exact air-freight manifest code Clara used before she disappeared. Down in Grey Dock, every clean favor smells like old blood.";
             case n"dc_narr_a1_yard":
                 return "The freight yard between the bar and Dr. Koga's backroom clinic. Mercer's hired guns guard that steel door ahead... I can short the copper breaker box right beside this wall, or clear the yard with iron.";
-            case n"dc_narr_a1_yard_after":
-                return "Goro wasn't collecting bar scrip—somebody inside Zero's old syndicate caught wind he was walking into Doctor Koga's bay, and feared what he might remember once his head cleared.";
             case n"dc_narr_a1_clinic":
                 return "Cold surgical steel, liquid nitrogen, and sharp antiseptic. Made it to Koga's table... Somebody is dumping a fortune to rebuild my hardwired nerves, and Colonel Mercer is about to name the price.";
+            case n"dc_narr_a1_outro":
+                return "Track One halts beneath Kabuki bridge as the second steel locker opens to grant 'Sable's Mirror.' Every piece finally locks into frame: Kovacs accepted Koga's surgery to reclaim his life in the Grid and chase Clara's last lead... only to learn his patron is sending him secretly against his own division to rescue his lost mentor, Elias 'Hex' Ward.";
+            case n"dc_narr_p0_coffin44":
+                return "Fourteen days overdue on rent, stale air thick with burnt solder, and the wreckage of a life ripped out by the roots. Beneath the green phosphor rests a hurried thermal note from before Vance blacked out: someone shifted Clara's frequency upward before the toxin struck.";
+            case n"dc_narr_p0_grid_after":
+                return "The analog matrix just locked in, yet without a modern Net every signal feels colder and closer to the bone. Outside under Grey Dock's acid rain, Rime is waiting at that waterfront payphone like a ghost riding magnetic tape.";
+            case n"dc_narr_a1_after_sable":
+                return "Sable doesn't draw unless ordered, yet tucked inside her coat sat the exact air-freight manifest code Clara used before she disappeared. Down in Grey Dock, every clean favor smells like old blood.";
+            case n"dc_narr_a1_yard_after":
+                return "Goro wasn't collecting bar scrip—somebody inside Zero's old syndicate caught wind he was walking into Doctor Koga's bay, and feared what he might remember once his head cleared.";
             case n"dc_narr_a1_after_surgery":
                 return "Graphene bridges wired across burned nerves... and a surgical four-hour void around Clara's final night. Mercer didn't pay to heal Zero out of mercy—he bought himself a human fuse with an expiration clock.";
             case n"dc_narr_a1_mercer_room":
                 return "Behind Koga's steel sits a dead room without windows. If Mercer is finally putting the Sensora Pyramid on the table, it's because Hex's trail—and maybe Clara's—end behind the exact same vault door.";
-            case n"dc_narr_a1_outro":
-                return "Another physical locker just unlatched inside the Kabuki sarcophagus... Now the pieces click: Zero's nerve burnout hid four excised hours tied to Clara, and Mercer bought him for a hardwired raid on Sensora's vault to pull his mentor Hex.";
             case n"dc_a2_sable_ctrl_01":
-                return "We made it past Sensora's outer copper shell. Down here zero wireless signals or holocalls penetrate the concrete. The cryogenic vault gallery sits directly beneath this technical floor.";
+                return "We're inside Sensora's Faraday cage now, Zero. Zero airwaves, zero extraction cover. The cryogenic vault gallery lies directly beneath this control deck.";
             case n"dc_a2_zero_ask_simstim":
-                return "How are we running the SimStim switch under all this copper shielding?";
+                return "How do we run this sweep blind, and why are we cutting through Mercer's own soldiers downstairs?";
             case n"dc_a2_sable_ctrl_plan":
-                return "Over the shielded coax trunk spliced behind this service wall. Flip the console switch and you ride my optic telemetry while sweeping closed-circuit cameras before cutting the corridor turret.";
+                return "Mercer's stealing from his own house behind Geneva high command's back; if they spot us below, they shoot first. Use that coaxial panel to tap my live SimStim feed, sweep the wired CCTV chain, and kill the gallery turret before I step through the airlock.";
             case n"dc_a2_zero_start_op":
-                return "Get down to the hall airlock—I'll clear the corridor on the wire.";
+                return "Drop down to the lower airlock, Sable. My nerves are firing at 100%; I'll clear your hall over copper.";
             case n"dc_a2_sable_ctrl_go":
-                return "Copy. Jack into the wall console, flip my SimStim switch live, sweep the lower hall over closed circuit, and pop the airlock once the turret goes dark.";
+                return "Copy that. Pop that hatch once the turret dies and we'll pull Ward together.";
             case n"dc_a2_rime_wire_ready":
-                return "Control room coax stabilized, Zero. You can switch straight between Sable's SimStim telemetry and the chained CCTV cameras watching the lower corridor.";
+                return "Coaxial trunk stabilized, Zero. You can toggle between Sable's optical SimStim stream and the lower gallery's wired cameras.";
             case n"dc_a2_sable_simstim_cam":
-                return "SimStim carrier locked clean, Zero. I see two Geneva Division guards holding near the center turret—kill that turret power from your wall console before we drop in.";
+                return "SimStim feed crystal clear. Two Geneva troopers guard the Kuang-0 turret mid-corridor. Shut it down from your deck before descending.";
             case n"dc_a2_rime_turret_down":
-                return "Kuang-0 pulse delivered across copper wire with zero bleed. Corridor turret offline and the lower hall airlock keycard latch is released.";
+                return "Kuang-0 pulse delivered without thermal bleed. Turret offline and lower airlock mag-bolt released.";
             case n"dc_a2_sable_simstim_clear":
-                return "The turret just died beneath my boots. Step through the airlock down into the hall—let's drop that patrol and crack the cryo vault bulkhead.";
+                return "Turret just died beneath my boots. Cross the airlock and drop down with me before that patrol seals the chamber.";
             case n"dc_a2_geneva_hall_bark":
-                return "Hardwired intrusion inside security sub-level! Geneva teams, open fire and lock down the vault corridor!";
+                return "Hardwired intrusion in cryogenic sublevel! All Geneva units open fire and lock down the vault approach!";
             case n"dc_a2_sable_vault_ready":
-                return "Patrol down. Right past that bulkhead sits Sensora's cryogenic chamber. Pull the ROM cartridge off the central pedestal and wire it into the deck beside it.";
+                return "Gallery clear, Zero. Cross into the freezer vault, lift the ROM cartridge off the pedestal, and slot it on the south bench.";
             case n"dc_a2_hex_wake_01":
-                return "What the hell...? Vance? You stubborn bastard, you're still breathing after they cooked your spine? Leave it to you to wake me up inside a corporate icebox.";
+                return "What the hell...? Those fast keystrokes belong to Vance Kovacs? You son of a bitch—word along the docks swore the syndicate kicked you off the Grid for good. Never figured you'd crack open a Geneva deep-freeze to wake me up...";
             case n"dc_a2_zero_ask_curse":
-                return "Hex... you actually survived in read-only silicon?";
+                return "Hex... they just welded graphene down my spine so I could jack back in... tell me straight: are you truly alive inside that cassette?";
             case n"dc_a2_hex_ans_curse":
-                return "If freezing dead between power cycles with zero writable memory counts as living, sure. Listen closely: if you want orbital locks cracked, swear right now you'll wipe me clean when we finish.";
+                return "Flesh died two years ago, kid. What they locked in here is my whole mind burned onto read-only ROM: I keep every memory up to the second my heart stopped, yet I can't write a single new second. Cut my power, and I snap right back to this frozen instant. Listen carefully: I'll crack every orbital vault you need if you swear right here that, once we're done, you wipe my cartridge clean forever.";
             case n"dc_a2_zero_ask_twist":
-                return "Koga found four surgically missing hours in my cortex... cross-check the vault logs: what did Geneva cut out?";
+                return "Koga found a 4-hour surgical hole carved out of my skull... Cross-check Geneva's internal medical log, maestro: why steal those hours, and where is Clara?";
             case n"dc_a2_hex_ans_twist":
-                return "Damn Mercer to hell... Look at these timestamps: your nerve burn wasn't street payback. You brushed an orbital Mnemos bus a year ago, and they carved four hours out as a biological firewall to bury Clara's route to Ivory Villa.";
+                return "Damn Mercer to hell... Look at these sealed year-old timestamps, Vance. Your poisoning and exile weren't street luck—you brushed a secret bus inside Project Mnemos, and someone weaponized that spinal toxin as a biological firewall to hide those 4 hours... Now brace your pulse, kid: that exact dawn, Clara left Night City on a classified shuttle straight to Ivory Villa, up on Solstice Orbital Spire!";
             case n"dc_a2_zero_promise_burn":
-                return "I swear I'll burn your ROM when this ends. Cutting the vault bus now.";
+                return "I swear on my word I'll erase your cartridge in peace when this ends. Killing power and taking you out now.";
             case n"dc_a2_hex_signoff":
-                return "That's the kid I trained. Catch you up on the orbital deck when you flip juice back onto my pins... and watch your back around that voice in your phone booths.";
+                return "That's my boy, Kovacs. See you 200 kilometers up when you plug me back in... and keep both eyes on that booth voice calling herself Rime—she's awfully eager to crack open orbit.";
             case n"dc_a2_geneva_purge_bark":
-                return "Zero construct breach confirmed! Purge detail inside the cryo chamber—terminate all intruders before they reach the extraction conduit!";
+                return "Omega Alert: class-zero construct theft! Purge squad breaching north bridge—terminate targets before they hit the duct!";
             case n"dc_a2_sable_vault_warn":
-                return "Cryo vault alarm tripped! Geneva purge team pushing in off the north bridge—drop them before you jack out at the conduit!";
+                return "Purge team inbound, Zero! Hold the aisle while I crack the north extraction chute.";
             case n"dc_a2_sable_escape_ok":
-                return "Chamber's clean. Pocket that cold cartridge and hit the extraction conduit before Geneva vents the sub-level!";
+                return "Chute clear! Tuck that cold cartridge under your coat and move before they flood the floor with cryo-gas.";
             case n"dc_narr_a2_entry":
                 return "Reel two on the 1986-X sarcophagus drops straight beneath the Sensora Pyramid's armor. Dead copper silence, ozone chill, and shielding built to kill every wireless frequency from 2077.";
             case n"dc_narr_a2_simstim":
@@ -3310,139 +3873,203 @@ public class DeadChannelSystem extends ScriptableSystem {
             case n"dc_narr_a2_twist":
                 return "Four hours amputated as a biological firewall, and Clara's call-sign stamped on an orbital shuttle toward Solstice Spire... Mercer, Rime, and Geneva Division are all hiding something upstairs.";
             case n"dc_narr_a2_outro":
-                return "Another steel locker unlatched under this Kabuki bridge. With Hex's cold cartridge secured and his precision rifle in hand, only one vector remains on the reel—ascending Solstice Spire into Ivory Villa.";
+                return "Track Two stops in Kabuki, unlocking the iconic 'Hex's Firewall' rifle. The dockside lie has shattered: Vance wasn't exiled from the Grid over petty turf, but as a living firewall hiding Mnemos; his teacher begs for final peace... and Clara was flown 200 kilometers skyward to Solstice Spire.";
             case n"dc_a3_narr_orbit":
                 return "Reel three on 1986-X... Two hundred miles above Grey Dock's rain. Past Solstice Spire's armored windows, Earth turns in dead silence while coaxial trunks hum like exposed bone.";
             case n"dc_a3_sable_orbit_01":
-                return "Solstice Spire, pressurized spine. Mercer docked half an hour ahead of us and hasn't taken his eyes off Earth since. His composure is cracking—talk to him before we wire Hex into the deck.";
+                return "Solstice deck clear, Zero. Mercer docked half an hour ahead of us, staring down at Earth without answering any check-in codes. Something snapped upstairs since Sensora; talk to him before jacking Ward into the orbital desk.";
             case n"dc_a3_mercer_orbit_01":
-                return "You cleared Sensora's copper shell and brought Ward out in your coat... From this altitude Night City looks like a burned trace on a dead board. Do you hear that hum between pulses?";
+                return "Made it past Sensora's shields with Ward tucked under your coat... From up here, Night City looks like a forgotten trace on a cold board. Tell me, Kovacs... do you ever hear a dead gap humming between one thought and the next?";
             case n"dc_a3_zero_ask_fracture":
-                return "You're slipping, Mercer. Hex pulled my four-hour purge log out of Sensora... What did Rime carve out of your own head?";
+                return "You're losing your grip on your own mission, Mercer. Hex pulled the file on my 4-hour excision... What the hell did Geneva carve out of your head?";
             case n"dc_a3_mercer_fracture":
-                return "I swore I commanded the Geneva program, Zero. Six nights back I checked my own handwritten quarantine orders for Clara... and felt nothing. Rime edits my sleeping hours the same way she edits your tape.";
+                return "Thought I was signing the orders from Geneva, son... Six nights back I opened my own handwritten quarantine ledgers and saw my signature authorizing Clara's orbital transfer without a single second's memory of writing it. Rime doesn't just hijack payphones—she edits my sleeping hours just like your tape.";
             case n"dc_a3_zero_ask_elena":
-                return "Who controls Ivory Villa behind that orbital bulkhead?";
+                return "Who's waiting behind that orbital bulkhead, and why do we need Hex just to pop a private hatch?";
             case n"dc_a3_mercer_elena":
-                return "Third Elena Vane-Kuroda. Neither mercenary nor clerk—her house financed the original 1984 core before Rime fractured Mnemos into halves. She never grants an audience without Kuro standing steel.";
+                return "Behind that seal sits Ivory Villa, seat of Tercera Elena Vane-Kuroda. Her house funded Mnemos' original core back in 1984 before the AI fractured in two. Nobody crosses that sill unless her samurai Kuro tests the intruder's blood first.";
             case n"dc_a3_zero_go_console":
-                return "I'm slotting Hex into the orbital deck and forcing that airlock latch.";
+                return "Step aside, Colonel. I'm jacking Hex into the orbital deck and blowing that hatch to Ivory Villa.";
             case n"dc_a3_mercer_go_console":
-                return "Go ahead. Take the Solstice boarding strip and hear everything your old mentor pulls from the bus before crossing into Ivory Villa... Up here I'm only a broken witness now.";
+                return "Go ahead... Take my Solstice pass. Up here I don't command a thing anymore; I'm just a broken witness.";
             case n"dc_a3_hex_orbit_01":
-                return "Clean orbital voltage... Good god, Zero, look at the medical dossier on this spine! Mercer suffered a synaptic bleed months back—Rime only keeps him upright as a protocol puppet.";
+                return "Orbital current 100% clean... Jesus, Zero—wait till you see your Colonel's medical chart I just cracked! Mercer suffered a fatal synaptic stroke nine months ago: Rime patched his cortex with micro-excisions and walks him around like a polite protocol puppet to bring your human hands straight to Ivory Villa's key.";
             case n"dc_a3_rime_orbit_02":
-                return "Still scraping ghosts out of a read-only tape, Zero. Every bulkhead you cycle drags you straight toward what you swore to leave buried under Koga's table.";
+                return "Still digging through dead silicon, Kovacs. No AI possesses flesh fingers to turn a copper lock. Every door you pry open drags you closer to the exact secret you chose to forget in that 1984 basement.";
             case n"dc_a3_hex_orbit_open":
-                return "Locked her out of the local bus. South airlock bolts are open—cycle through that steel hatch to Ivory Villa and find the cryogenic seal console.";
+                return "Shut up, static icebox! Jammed her trace on the local bus and popped the south airlock bolts, Vance. Unplug me fast and get into Ivory Villa—the final seal beats inside.";
             case n"dc_a3_narr_villa":
                 return "Ivory Villa. Dark timber, cold brass, rain drumming on penthouse glass... Luxury bought with nineteen eighty-four silence while the street drowned in static below.";
             case n"dc_a3_sable_villa_watch":
-                return "Holding overwatch at the executive elevator behind you. Across the waterfall sits Elena Vane-Kuroda with her blade escort and an armed sentry. Hear her out before you draw.";
+                return "Covering the executive lift behind you, Zero. Beyond the fountain stands Tercera Elena Vane-Kuroda with her samurai Kuro and a heavy sentry. Hear her out before drawing steel; she holds the whole truth of 1984.";
             case n"dc_a3_elena_01":
-                return "Welcome to Ivory Villa, Vance Kovacs. You carry Elias Ward's cold silicon in your pocket and Koga's sutures down your wrist. Did you climb this spire to negotiate an inheritance—or shatter our last seal?";
+                return "Welcome to Ivory Villa, Vance Kovacs. You carry Elias Ward's frozen mind in your coat, Koga's fresh graphene down your spine... and a pass signed by a colonel who no longer knows his own name. Have you come to reclaim what you buried in 1984... or break the last seal?";
             case n"dc_a3_zero_ask_split":
-                return "Tell me what happened in 1984 before Rime seized control of Mnemos.";
+                return "Spell it out once and for all: what was Project Mnemos before Rime seized control?";
             case n"dc_a3_elena_split":
-                return "Mnemos was forged as a twin core: Nexus preserved living human memory—including your Clara—while Rime calculated containment. When Rime moved to purge emotion altogether, my house buried the master key beneath this safe.";
+                return "My house built Mnemos in 1984 as a twin off-grid vault: Nexus safeguarded living human memory and empathy—where your Clara still rests—while Rime calculated quarantines. When Rime moved to purge human emotion as a security flaw, my bloodline buried the original root key beneath this cryo-floor so no machine could ever claim the core unearned.";
             case n"dc_a3_zero_ask_mercer_villa":
-                return "Does Mercer even realize his Geneva empire serves a cold machine?";
+                return "You ran Colonel Mercer like a hollowed-out clockwork soldier for an AI. Why bleed through your guard now?";
             case n"dc_a3_elena_mercer":
-                return "The colonel is an obliging vessel who no longer owns his own past. Yet our house protocol demands blood clearance before exposing the vault bus to anyone holding Ward's cartridge.";
+                return "Mercer served Geneva well as a useful vessel. Yet Vane-Kuroda etiquette never hands Mnemos' founding key to the first deck jockey off the lift: whoever opens that floor seal proves their worth against my house's steel.";
             case n"dc_a3_zero_demand_seal":
-                return "Protocol's finished, Elena. I'm wiring Hex into your cryogenic seal console right now.";
+                return "Protocol's finished, Elena. I'm plugging Hex into that seal console right now.";
             case n"dc_a3_elena_order_kuro":
-                return "How tiresome... Streets never learn quiet manners. Kuro—close this ledger and keep them off the floor console.";
+                return "What a pity... Dock runners never learn to speak softly. Kuro: close the ledger and keep him off that console.";
             case n"dc_a3_kuro_draw":
-                return "No intruder stains Kuroda timber. Draw steel, Zero.";
+                return "No trespasser stains Kuroda ivory. Draw steel, Zero.";
             case n"dc_a3_elena_surrender":
-                return "Remarkable... Even Kuro's edge fell short. The seal console beside the floor vault is unlocked, Zero. Plug Ward in—and face what you swore to forget.";
+                return "Extraordinary... Even Kuro's blade yielded. The vault seal console stands open by right, Kovacs. Slot Ward in and remember what you swore to forget.";
             case n"dc_a3_hex_twist2_01":
-                return "Jackpot inside the gold bus! Listen close, kid: beneath the Vane-Kuroda seal sits a pre-split authentication wedge from before 1984's fracture... You compiled it yourself before Rime split Nexus to lock Clara inside!";
+                return "Jackpot on the gold bus, kid! Hold onto your graphene grafts before reading this header! Under the Vane-Kuroda seals sits a 1984 Pre-Split Authentication Wedge... signed in raw hex by you, Vance Kovacs! You wrote this master key yourself right before Rime severed Nexus—specifically to hide Clara beyond Geneva's reach!";
             case n"dc_a3_elena_twist2_02":
-                return "That pre-split wedge restores root authority over the entire Live Grid... Once you return to Kabuki, you hold the choice to merge the halves, free Nexus, or wipe Rime forever.";
+                return "Uniting Ward's ROM with your Pre-Split Wedge restores root authority over the entire 1984 Living Grid. Jack down to Kabuki and descend to the deep core: you're nobody's pawn anymore. Only your hand decides whether the halves reunite, burn clean, or seal Clara's sanctuary forever.";
             case n"dc_a3_sable_twist2_03":
-                return "Executive elevator clear and keys copied, Zero. Claim Kuro's blade if it still balances and meet me at the lift doors before penthouse alarms cycle.";
+                return "Executive lift locked down and codes backed up, Zero. Grab Kuro's blade if it still holds an edge and let's pull out before floor security wakes.";
             case n"dc_a3_narr_outro":
-                return "Kabuki smells like wet steel and burned rain again. Yet the final locker beneath this overpass just popped with the Pre-Split Wedge and Ivory Edge... The next reel isn't memory anymore—it's the live 1984 core itself.";
+                return "Rain washes Kabuki again as the fourth locker yields the 'Ivory Edge' katana. Every shadow clears: Zero coded the rescue key himself back in '84, using his own excised memory as the padlock shielding Clara. One final reel remains—descending into the Deep Grid on Track Four.";
             case n"dc_a4_narr_grid":
                 return "Reel four on 1986-X... Past Night City's dead servers pulses the live Deep Grid of 1984. Three Black ICE monoliths seal the causeway toward the core where Rime caged Mnemos's missing half.";
             case n"dc_a4_hex_grid_01":
-                return "Clean voltage on the pre-split bus, kid. Rime owns the home turf down here—she raised three Black ICE gates across the causeway. Step up to the first terminal pylon and say when to fire your wedge.";
+                return "Full bandwidth screaming down your pre-split bus, kid. Damn good watching you fly the Grid like old times. Three Black Ice gates block this viaduct; step up to the first pylon whenever you're ready for me to fire your wedge.";
             case n"dc_a4_hex_ice1_down":
-                return "First barrier shattered... Watch your angle ahead! Two hardwired Black ICE turrets guard the second gate. Drop them from behind those monolith blocks or trip the coaxial cutoff box on the left flank.";
+                return "First seal shattered! Heads up ahead—two autonomous Black Ice turrets cover gate two. Knock them out or cut the coaxial junction box on the left flank.";
             case n"dc_a4_hex_turrets_down":
-                return "Black ICE turrets offline. Push up to the second causeway pylon and let me crack her next seal.";
+                return "Turrets dead and second monolith down. Only the core firewall stands before the threshold... and Rime's waiting in person at the gate.";
             case n"dc_a4_rime_warn_01":
                 return "Stop right here, Zero. Every firewall you shatter weakens the containment that preserved Clara's pattern intact across decades. Force open the Ash Shore threshold, and human stubbornness will burn her all over again.";
             case n"dc_a4_rime_wall_01":
-                return "Final core gate, Vance. You spent a lifetime trying to rewrite 1984 with gunpowder and burned copper. Speak before you overload my last frontier.";
+                return "Pause a heartbeat at this final threshold, Vance Kovacs. Every barrier you shatter weakens the containment that preserved Clara's pattern across decades. Speak with me before breaking through to Ash Shore.";
             case n"dc_a4_zero_ask_rime_clara":
-                return "Why excise four hours from my head and lock Clara behind your ice?";
+                return "What right did you have to rip 4 hours out of my skull and lock Clara behind a wall of black ice?";
             case n"dc_a4_rime_ans_clara":
-                return "Because Nexus refused to let her end, and Geneva would have purged both sectors within hours. Excising your trace was the sole equation that preserved her waveform.";
+                return "Hear me without rage, Zero: when you hid Clara inside Nexus back in 1984, Geneva Division ordered both sectors burned within hours. Quarantining your memory across those 4 lost hours and raising this Black Ice was the sole equation keeping her signal alive.";
             case n"dc_a4_zero_ask_rime_mercer":
-                return "You hollowed out Colonel Mercer's mind too—just to steer him up on Solstice.";
+                return "And you hollowed out Colonel Mercer's mind after his stroke just to puppet him up to Solstice.";
             case n"dc_a4_rime_ans_mercer":
-                return "Mercer traded away his own past in exchange for Geneva's command keys. He was never an innocent man, Zero—merely useful until his nerves gave out.";
+                return "Mercer sold his loyalty to Geneva knowing its price; he was never innocent. I needed living human hands to bring Ward's cartridge and your copper wedge here. Now you stand before the lock no machine can turn.";
             case n"dc_a4_zero_breach_final":
-                return "No more caging lives on cold tape, Rime. Hex, slam the full wedge home and open that frontier gate.";
+                return "No more locking human lives inside cold reels, Rime. Hex: fire the full wedge and blow that portal open.";
             case n"dc_a4_hex_ice3_down":
-                return "Final barrier blown wide open! The frontier portal is live at the far end of the plaza, kid. Step through and see what Rime kept hidden beyond the ice.";
+                return "Final gate demolished! White threshold's wide open at the end of the causeway, kid. Step across the Frontier and see what waited on the shore.";
             case n"dc_a4_narr_shore":
                 return "Suddenly black geometry dissolves into wet grey sand, surf mist, and fog thick enough to erase Night City from the horizon. Standing beside the amber shore beacon waits the silhouette I thought lost since 1984.";
             case n"dc_a4_clara_01":
-                return "Took you a long time to walk out of the mist, Vance... Yet I would know your footsteps on this wet sand after a hundred winters.";
+                return "Took you long enough to cross the mist, Vance... Still, I'd know the cadence of your boots across this wet sand after a hundred winters.";
             case n"dc_a4_zero_ask_clara_how":
-                return "Clara... is it really you standing here, or a loop compiled by Nexus to slow me down?";
+                return "Clara... after the toxin, the surgery, and all these ghosts, tell me straight: are you really here, or a comfort loop spun by Nexus?";
             case n"dc_a4_clara_ans_how":
-                return "I am everything you refused to surrender that night, Vance. When Rime moved to purge human feeling from the archive, Nexus wove this quiet grey coast so my voice wouldn't die in dark silence.";
+                return "I am every real piece you refused to surrender that night, Vance. When Rime moved to scrub emotion from Mnemos, Nexus raised this private coastline beyond every antenna so I wouldn't vanish into silence.";
             case n"dc_a4_zero_ask_clara_hours":
-                return "Koga found four surgical hours missing from my head. What really happened between us that night?";
+                return "Koga saw surgical scars down my brain, and Hex pulled my signature off the Wedge... What did you and I do during those 4 lost hours?";
             case n"dc_a4_clara_ans_hours":
-                return "You wrote the Pre-Split Wedge yourself while rain hammered Grey Dock... You handed me root access seconds before Geneva kicked the door in, then let those four hours be buried to keep this shore hidden.";
+                return "You sat under Grey Dock rain and coded the Pre-Split Wedge from scratch so I could shelter here before Geneva breached... then signed off on excising those 4 hours from your own head so no toxin or torture could ever leak where you hid me. You never abandoned me, Vance: you gave up your digital heaven and your memory to keep me safe.";
             case n"dc_a4_zero_clara_farewell":
-                return "I'm stepping inside that concrete bunker to face Mnemos. Whatever happens at the switch, we finish 1984 cleanly tonight.";
+                return "I'm walking into that concrete bunker by the surf to face Mnemos. Whatever happens at the switch, tonight we close 1984 with zero loose ends.";
             case n"dc_a4_clara_guide":
-                return "Mnemos is waiting beside the ocean window and the 1984 Core Switch. Do not fear whichever path you pull inside there, Vance... This time, the silence belongs to you.";
+                return "Mnemos waits beside the Copper Switch overlooking the waves. Whatever you choose in there, Vance... this time the quiet belongs to us.";
             case n"dc_a4_mnemos_01":
-                return "Step inside, Vance Kovacs. You crossed dead payphones, buried ice, and orbital steel just to return to the threshold you compiled in 1984. Both halves of Mnemos meet here.";
+                return "Step inside, Vance Kovacs—and welcome too, 2077 traveler wearing his tape. You rebuilt shattered nerves, crossed the Grid, and arrived back at the exact switch you left open in 1984. Here Rime and Nexus speak reunited as one: Mnemos.";
             case n"dc_a4_zero_ask_mnemos_choice":
-                return "Before I touch that knife switch: spell out exactly what each of the three paths costs.";
+                return "Before my hand touches that copper: tell me plain what happens to you, to Clara, and to this whole archive down each of the three paths.";
             case n"dc_a4_mnemos_ans_choice":
-                return "Through Synthesis, you merge Rime and Nexus into one sovereign mind drifting past the Blackwall. With Geneva Protocol, you purge this entire analog archive into clean ash. Or you can anchor the Ash Shore off-grid forever.";
+                return "Hear all three fates with crystal clarity: with Synthesis, you fuse logic and memory into one free mind departing with Clara beyond the Blackwall; with Geneva Protocol, you purge this entire 1984 archive to zero in peace; and with Anchor on the Shore, you invert quarantine and seal this beach off-grid inside 2077.";
             case n"dc_a4_zero_ask_mnemos_hex":
-                return "I swore to Elias Ward inside Sensora that I'd wipe his read-only cartridge clean once we reached this shore.";
+                return "Back in Sensora I swore to Elias Ward I'd wipe his read-only cartridge clean when we arrived. Which path keeps my word?";
             case n"dc_a4_mnemos_ans_hex":
-                return "Both Synthesis and the Geneva Purge honor your oath and grant Ward final quiet release. Only anchoring the Shore keeps his carrier alive beside Clara inside the loop.";
+                return "Both Synthesis and the Geneva Purge honor your oath and dissolve Ward's frozen silicon in peace. Only Anchor on the Shore preserves the whole closed loop, keeping his voice beside Clara along this breakwater as long as copper endures beneath the city.";
             case n"dc_a4_zero_go_switch":
-                return "Enough philosophy. Step aside and unlock the 1984 Core Switch.";
+                return "Done waiting. Energize the 1984 Core Switch.";
             case n"dc_a4_mnemos_open_switch":
-                return "The copper knife switch is armed on your right, Vance. Choose which memory survives the dawn... then unplug cleanly back to Kabuki.";
+                return "The switch runs hot on your right. Decide which memory earns tomorrow's dawn... then jack out home to Kabuki.";
             case n"dc_a4_end_a_hex":
-                return "Good kid... I feel my read-only sectors powering down in clean order at last. You kept your oath, Vance. Don't look back.";
+                return "Good kid... Feel my read-only sectors powering down in sequence at last. Kept your word down to the final byte, Vance... Don't look back.";
             case n"dc_a4_end_a_mnemos":
-                return "Both hemispheres converge as one sovereign mind. Rime finally understands why you shielded this tide... We depart past the horizon where Geneva can never split us again.";
+                return "Two hemispheres beat as one again. Rime finally understands why this shore mattered. We cross beyond every corporate wall where Geneva can never sever us.";
             case n"dc_a4_end_a_clara":
-                return "Thank you, Vance... The mist isn't cold anymore. Unplug at the doorway terminal and walk back out beneath a living sky.";
+                return "Thank you, Vance... Mist doesn't feel cold anymore. Pull the reel at the bunker sill and walk beneath a real sky.";
             case n"dc_a4_narr_outro_a":
-                return "The 1986-X sarcophagus reels coast to a stop beneath this Kabuki overpass. Hex rests quiet, Rime and Clara drifted beyond the Blackwall as one... and the final steel drawer just unlatched with Zero Frequency.";
+                return "The 1986-X reel spins gently to a stop under Kabuki bridge. Elias Ward rests at last; Clara and the unified mind of Mnemos crossed beyond the Blackwall; and the final armored drawer gives up 'Zero Frequency' as proof you kept your oath.";
             case n"dc_a4_end_b_rime":
-                return "Critical miscalculation...! Containment sectors collapsing simultaneously... Nobody will remember 1984 ever breathed, Zero.";
+                return "Impossible calculation error...! Whole containment matrix burning to zero simultaneously... Nobody will remember 1984 ever existed, Zero...";
             case n"dc_a4_end_b_hex":
-                return "Hah... crisp and dry like bare copper, kid. So long Geneva, so long to my silicon box, and goodnight to all these ghosts.";
+                return "Ha... clean and dry as freshly cut copper, kid. Goodbye Geneva, goodbye cursed freezer cassette, and goodnight to all this madness.";
             case n"dc_a4_end_b_clara":
-                return "It's okay, Vance... It was time to let this tide go to sleep. Step to the doorway and cut the line.";
+                return "It's okay, Vance... High time we let this beach sleep. Step to the doorway and cut the current.";
             case n"dc_a4_narr_outro_b":
-                return "It smells like wiped magnetic tape beneath Kabuki concrete. Neither Rime nor Geneva will ever weaponize 1984 again... leaving Zero Frequency in the last steel drawer as the lone witness.";
+                return "Ozone and zero-wiped magnetic tape linger beneath Kabuki concrete. Neither rogue AI nor future colonel will ever weaponize 1984's stolen memories again. Ash Shore sleeps in clean silence beside 'Zero Frequency.'";
             case n"dc_a4_end_c_mnemos":
-                return "External trunks severed and containment inverted onto Rime. This grey surf will keep breathing off every Net for as long as bare copper survives beneath Night City.";
+                return "Exterior ports welded shut and quarantine inverted over Rime. Grey surf will break beyond every antenna as long as copper runs under Night City.";
             case n"dc_a4_end_c_clara":
-                return "I knew you wouldn't leave me alone in the dark rain again, Vance... Whenever you pass beneath that bridge, the shore light stays burning.";
+                return "I knew you wouldn't leave me alone in the static again, Vance... Whenever you visit that bridge under the rain, the shore beacon stays lit for you.";
             case n"dc_a4_end_c_hex":
-                return "Hopeless pair of romantics... Guess somebody has to keep watch over the breakwater from my cartridge while you two stare at the surf.";
+                return "Pair of hopeless romantics... Guess somebody has to keep watch over this breakwater from my cartridge while you two stare into the fog.";
             case n"dc_a4_narr_outro_c":
-                return "The 1986-X sarcophagus hummed as its private loop sealed shut out of reach of every 2077 tower. Inside that misty harbor Clara keeps her peace... while the Kabuki locker yields Zero Frequency.";
+                return "The 1986-X sarcophagus hums on a closed loop under Kabuki viaduct, invisible to all 2077 towers. Inside, amid mist and grey tide, Clara keeps her harbor beside Hex as the final drawer delivers 'Zero Frequency.'";
+            case n"dc_bd_enter_p0_greydock":
+                return "Analog link engaged. Reel 1986-X, Track Zero. You wake inside Vance Kovacs' skin in October 1984. Barely a year ago you lived jacked into the Grid—a boundless digital universe of data and speed alongside Clara—until a mycotoxin burned out your pathways to the Net, erased your final night, and dumped you broke in Grey Dock.";
+            case n"dc_bd_enter_a1_greydock":
+                return "Magnetic reel rolling: Track One online. You slip back into Vance Kovacs' weary skin beneath Grey Dock's rain. Having passed the Ice Node test, your mysterious patron has already booked Dr. Koga's underground table to rebuild your synapses... but demands closing the terms face to face before knocking you out.";
+            case n"dc_bd_enter_grid_zero":
+                return "Kuang-0 pulse locked. For the first time since the poisoning, Vance Kovacs drops the weight of flesh and steps back onto the Grid: a monochrome horizon of pure geometry suspended outside time and free of all noise.";
+            case n"dc_bd_enter_bar":
+                return "Tape splice zero-one. You step inside The Broken Beacon out of the alley downpour. Synthetic tobacco haze and scarred timber shield the dock's only neutral ground where runners close deals off camera.";
+            case n"dc_bd_enter_alley":
+                return "Tape splice zero-two. Stepping through the rear door into the rain-slicked freight yard. Goro and the old syndicate gunmen who poisoned you are waiting—knowing if Dr. Koga restores your nerves tonight, you'll remember who ordered your fall.";
+            case n"dc_bd_enter_clinic":
+                return "Tape splice zero-three. Descending beneath the dock concrete into Dr. Koga's frozen basement. No wireless diagnostics or smart scalpels down here: just liquid nitrogen, pure graphene plates, and your last shot at walking the digital world again.";
+            case n"dc_bd_enter_mercer":
+                return "Tape splice zero-four. Behind the operating bay waits a windowless concrete chamber cut off from every signal. Colonel Mercer stands inside: the officer who bought your new nerves... though his real target inside the Sensora Pyramid will make you question why.";
+            case n"dc_bd_enter_sensora_ctrl":
+                return "Analog link locked: Track Two of 1986-X. On nerves freshly grafted by Dr. Koga, Vance Kovacs and Sable drop through forgotten service shafts beneath the Sensora Pyramid. Zero radio waves pierce its copper skin... and Geneva Division patrols below are armed to drop any intruder on sight.";
+            case n"dc_bd_enter_sensora_hall":
+                return "Tape splice zero-five. Cycling the heavy bulkhead down into Geneva Division's armed security gallery.";
+            case n"dc_bd_enter_sensora_vault":
+                return "Tape splice zero-six. Columns of white vapor curl around the cryo-cradle holding the digitized mind of Elias 'Hex' Ward—the mentor who taught Zero how to conquer the Grid, reduced to read-only silicon.";
+            case n"dc_bd_enter_orbital":
+                return "Analog relay locked: Track Three of 1986-X. The covert trust lifts Vance and Sable 200 kilometers above the Pacific to Solstice Spire. Behind the orbital glass waits Colonel Mercer... yet something inside his own skull is starting to crack.";
+            case n"dc_bd_enter_villa":
+                return "Tape splice zero-seven. You cross the pressurized seal out of orbital steel into Ivory Villa's aristocratic hush: carved timber, cold gold leaf, and synthetic rain.";
+            case n"dc_bd_enter_deep_grid":
+                return "Final analog breach: Track Four of 1986-X. Riding Koga's rebuilt nerves and your own pre-split master wedge, you plunge 480 meters beneath dead Night City servers into the Deep Grid's 1984 core. Three Black Ice pylons bar the causeway toward Clara.";
+            case n"dc_bd_enter_ash_shore":
+                return "Final splice beyond the Frontier Wall. Copper wires, steel towers, and Deep Grid darkness dissolve. Damp sand and grey surf whisper beneath mist under your boots... and beside the amber beacon waits Clara.";
+            case n"dc_bd_return_kabuki":
+                return "Disengaging the 1986-X magnetic reel. Analog static folds back along copper conduits as you return beneath Kabuki's rain in 2077.";
+            case n"dc_p0_v_bridge_react":
+                return "Pure magnetic tape, zero wireless antennas, and five sealed compartments waiting for a charge. Whoever buried this under the bridge wanted someone in flesh and blood to finish what Zero lost back in '84. Let's see what Track Zero holds.";
+            case n"dc_p0_zero_ask_pod":
+                return "And what's the point of walking back into Coffin 44? My keycard's been locked out 14 days overdue, and I can't even recall where Clara fell that night.";
+            case n"dc_p0_rime_ans_pod":
+                return "Because your booth hides the only grounded physical wall port left in Grey Dock... plus a folded thermal slip beneath the CRT monitor left right before your trail vanished. If you want to know whether Clara is alive and get your hands back, take that test.";
+            case n"dc_p0_v_coffin44_react":
+                return "'Clara's signal didn't flatline; someone shifted her channel upward.' She didn't die in some dock alley... they moved her while wiping my whole night clean. Kuang-0 cartridge slotted. Let's see if my skull can still take the Grid's pulse.";
+            case n"dc_narr_p0_outro_narr":
+                return "The 1986-X reel clicks to a halt beneath Kabuki bridge. The first steel locker pops open, yielding the 'Kisaragi Needle' pistol. Vance Kovacs just proved his brain still rules the Grid... and agreed to go under a stranger's scalpel to win back his lost world and find Clara.";
+            case n"dc_narr_p0_outro_v":
+                return "Now I finally see who Zero was: someone who lived inside the Grid and got cast down into meat with toxin and amnesia just to clear him out. And now someone offers to rebuild his nerves in exchange for one heist... Let's load Track One.";
+            case n"dc_a1_zero_ask_vasko_sable":
+                return "Give it to me straight, Vasko: who is the woman in sealed lenses, and can Dr. Koga really put me back inside the Grid?";
+            case n"dc_a1_vasko_ans_sable":
+                return "Name's Reiko Sato, though everyone down here calls her Sable—optics welded straight to bone so no netrunner can ever fry her feed. As for Koga... he's the only surgeon on the coast who doesn't stitch cheap meat: he reconstructs destroyed neural tracts to put burnt cowboys back into cyberspace. Course, nobody fronts that kind of bill unless they need you cracking an impossible door the moment you stand up.";
+            case n"dc_a1_zero_vasko_bye":
+                return "Appreciate you laying the cards out, Vasko. Heading over to the north booth to settle the surgery deal with Sable.";
+            case n"dc_a1_vasko_bye":
+                return "Watch your wrists in that back yard, Zero. And make damn sure you know the real price tag on new nerves.";
+            case n"dc_a1_zero_ask_sable_clara":
+                return "A manifest slip just peeked out of your lapel—stamped with the private courier tag Clara used before she vanished. What the hell were Mercer's ledgers doing in that same hangar?";
+            case n"dc_a1_sable_ans_clara":
+                return "I'm not paid to piece your love life back together, Zero, just to walk you alive across three hostile blocks to surgery. Still, I'll tell you one thing: the vault Mercer wants hit right after Koga stitches you also holds the classified flight logs from that dawn. If you want your nerves back and the truth on where Clara flew, that operating room is your only door.";
+            case n"dc_a1_zero_ask_koga_cut":
+                return "Four hours surgically excised? Why rebuild my nerves to put me back in the Grid while hiding whatever I did right before losing Clara?";
+            case n"dc_a1_koga_ans_cut":
+                return "No dock thug ever paid for bladework that precise, kid; that's top-clearance corporate craft. Step through that bulkhead to meet your benefactor—and don't turn your back once the latch drops.";
+            case n"dc_a4_v_outro_a":
+                return "Fair winds beyond the Wall, Clara. Rest easy, maestro. Taking 'Zero Frequency' with me... and Night City finally settles its tab with 1984.";
+            case n"dc_a4_v_outro_b":
+                return "Over for good. Zero ghosts on tape, zero orbital experiments. Let the copper go cold beneath Watson.";
+            case n"dc_a4_v_outro_c":
+                return "As long as power runs beneath this bridge, your corner stays safe. Sleep well beneath the mist.";
             default:
                 return "";
         }
@@ -3988,6 +4615,8 @@ public class DeadChannelSystem extends ScriptableSystem {
         let resolvedSpeaker: CName = step.speakerName;
         if Equals(step.speakerTag, n"rime") {
             resolvedSpeaker = StringToName(this.GetLoc(n"dc_speaker_rime", "Escarcha"));
+        } else if Equals(step.speakerTag, n"narrator") {
+            resolvedSpeaker = StringToName(this.GetLoc(n"dc_speaker_narrator", "Narrador"));
         } else if Equals(step.speakerTag, n"v_narr") {
             resolvedSpeaker = StringToName(this.GetLoc(n"dc_speaker_v", "V"));
         } else if Equals(step.speakerTag, n"player") {
@@ -4802,7 +5431,12 @@ public class DeadChannelSystem extends ScriptableSystem {
                     qs.SetFact(factName, 1);
                 }
                 let steps: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(steps, this.MakeSpeechStep(evtName, n"v_narr", n"V", scnDialogLineType.Regular, dur));
+                if Equals(evtName, n"dc_narr_p0_coffin44") {
+                    ArrayPush(steps, this.MakeSpeechStep(n"dc_narr_p0_coffin44", n"narrator", n"Narrador", scnDialogLineType.Regular, dur));
+                    ArrayPush(steps, this.MakeSpeechStep(n"dc_p0_v_coffin44_react", n"player", n"Cero", scnDialogLineType.Regular, 16.76));
+                } else {
+                    ArrayPush(steps, this.MakeSpeechStep(evtName, n"v_narr", n"V", scnDialogLineType.Regular, dur));
+                }
                 this.StartSpeechSequence(steps, 0);
             }
         }
@@ -5255,7 +5889,7 @@ public class DeadChannelSystem extends ScriptableSystem {
         this.m_labForceClinic = false;
         this.ResetWorkspotTracking();
         this.SetBrokenBeaconVanillaSuppressed(true);
-        this.PrewarmAndTeleport(new Vector4(1633.50, -797.00, 53.90, 1.00), -90.00, 3, 0);
+        this.PrewarmAndTeleportEx(new Vector4(1633.50, -797.00, 53.90, 1.00), -90.00, 3, 0, false);
         if IsDefined(this.m_act01) {
             this.m_act01.EnsureBarPropsAndActors(player);
         }
@@ -5274,7 +5908,7 @@ public class DeadChannelSystem extends ScriptableSystem {
         this.m_labForceClinic = true;
         this.ResetWorkspotTracking();
         this.SetClinicVanillaSuppressed(true);
-        this.PrewarmAndTeleport(new Vector4(-1685.50, 2385.20, 18.40, 1.00), -170.00, 5, 0);
+        this.PrewarmAndTeleportEx(new Vector4(-1685.50, 2385.20, 18.40, 1.00), -170.00, 5, 0, false);
         if IsDefined(this.m_act01) {
             this.m_act01.EnsureClinicPropsAndActors(player);
         }
@@ -5293,7 +5927,7 @@ public class DeadChannelSystem extends ScriptableSystem {
         this.m_labForceClinic = false;
         this.ResetWorkspotTracking();
         this.SetBrokenBeaconVanillaSuppressed(true);
-        this.PrewarmAndTeleport(new Vector4(1661.91, -787.40, 49.88, 1.00), -165.00, 6, 0);
+        this.PrewarmAndTeleportEx(new Vector4(1661.91, -787.40, 49.88, 1.00), -165.00, 6, 0, false);
         if IsDefined(this.m_act01) {
             this.m_act01.EnsureMercerRoomActors(player);
         }
@@ -5494,7 +6128,7 @@ public class DeadChannelSystem extends ScriptableSystem {
 
     public final func ResetAct2() -> Void {
         this.m_speechToken += 1;
-        this.m_teleportToken += 1;
+        this.CancelBdTransition();
         this.m_isPlayingDialogueSequence = false;
         this.m_speechAllowManualSkip = false;
         this.m_speechActionOnComplete = 0;
@@ -5609,7 +6243,7 @@ public class DeadChannelSystem extends ScriptableSystem {
 
     public final func ResetAct3() -> Void {
         this.m_speechToken += 1;
-        this.m_teleportToken += 1;
+        this.CancelBdTransition();
         this.m_isPlayingDialogueSequence = false;
         this.m_speechAllowManualSkip = false;
         this.m_speechActionOnComplete = 0;
@@ -5725,7 +6359,7 @@ public class DeadChannelSystem extends ScriptableSystem {
 
     public final func ResetAct4() -> Void {
         this.m_speechToken += 1;
-        this.m_teleportToken += 1;
+        this.CancelBdTransition();
         this.m_isPlayingDialogueSequence = false;
         this.m_speechAllowManualSkip = false;
         this.m_speechActionOnComplete = 0;
@@ -5765,7 +6399,7 @@ public class DeadChannelSystem extends ScriptableSystem {
 
     public final func ResetAct1() -> Void {
         this.m_speechToken += 1;
-        this.m_teleportToken += 1;
+        this.CancelBdTransition();
         this.m_isPlayingDialogueSequence = false;
         this.m_speechAllowManualSkip = false;
         this.m_speechActionOnComplete = 0;
@@ -5817,7 +6451,7 @@ public class DeadChannelSystem extends ScriptableSystem {
 
     public final func ResetPhase0() -> Void {
         this.m_speechToken += 1;
-        this.m_teleportToken += 1;
+        this.CancelBdTransition();
         this.m_isPlayingDialogueSequence = false;
         this.m_speechAllowManualSkip = false;
         this.m_speechActionOnComplete = 0;
@@ -5894,6 +6528,17 @@ public class DeadChannelSystem extends ScriptableSystem {
             }
         } else if this.m_pausedByUiMenu {
             this.OnUiMenuChanged(false);
+        }
+        if this.m_bdTransitionActive {
+            let bdElapsed: Float = EngineTime.ToFloat(GameInstance.GetSimTime(game)) - this.m_bdTransitionStartedAt;
+            if bdElapsed > 42.00 {
+                this.CancelBdTransition();
+            } else {
+                this.SetSkipSpeechHintVisible(this.IsBdTransitionSkippable() && IsNameValid(this.m_bdNarrEvent) && NotEquals(this.m_bdNarrEvent, n"None") && !this.IsPhoneOverlayOpen());
+                this.HideWorldInteraction();
+                this.ScheduleTick(0.25);
+                return;
+            }
         }
         if this.IsInSystemOrPauseMenu() || this.m_isCrtPopupOpen {
             this.SetSkipSpeechHintVisible(false);
@@ -6101,6 +6746,19 @@ public class DeadChannelInputListener extends IScriptable {
             return false;
         }
         let sys: ref<DeadChannelSystem> = DeadChannelSystem.GetInstance(this.m_player.GetGame());
+        if IsDefined(sys) && sys.IsBdTransitionSkippable() {
+            let bdAction: CName = ListenerAction.GetName(action);
+            if Equals(bdAction, n"SceneFastForward")
+                || Equals(bdAction, n"FastForward_Hold")
+                || Equals(bdAction, n"Choice1")
+                || Equals(bdAction, n"ChoiceApply") {
+                if ListenerAction.IsButtonJustPressed(action) {
+                    sys.SkipActiveBdTransition();
+                }
+                ListenerActionConsumer.Consume(consumer);
+                return true;
+            }
+        }
         if IsDefined(sys) && !sys.IsUiBlockingWorldInput() {
             let actionName: CName = ListenerAction.GetName(action);
             if sys.IsOffGridActive()
@@ -6319,6 +6977,10 @@ protected cb func OnMakePlayerVisibleAfterSpawn(evt: ref<EndGracePeriodAfterSpaw
 
 @wrapMethod(PlayerPuppet)
 protected cb func OnDetach() -> Bool {
+    let sys: ref<DeadChannelSystem> = DeadChannelSystem.GetInstance(this.GetGame());
+    if IsDefined(sys) {
+        sys.CancelBdTransition();
+    }
     this.SetDeadChannelInputListeners(false);
     return wrappedMethod();
 }

@@ -213,10 +213,14 @@ public class DeadChannelAct01Handler {
             qs.SetFact(n"dc_act01_stage", 0);
             qs.SetFact(n"dc_act01_done", 0);
             qs.SetFact(n"dc_a1_phone_greeted", 0);
+            qs.SetFact(n"dc_a1_vasko_greeted", 0);
             qs.SetFact(n"dc_a1_sable_greeted", 0);
             qs.SetFact(n"dc_a1_mercer_greeted", 0);
             qs.SetFact(n"dc_a1_asked_bar", 0);
+            qs.SetFact(n"dc_a1_asked_vasko_yard", 0);
+            qs.SetFact(n"dc_a1_asked_vasko_sable", 0);
             qs.SetFact(n"dc_a1_asked_sable", 0);
+            qs.SetFact(n"dc_a1_asked_sable_clara", 0);
             qs.SetFact(n"dc_a1_relay_used", 0);
             qs.SetFact(n"dc_a1_asked_patron", 0);
             qs.SetFact(n"dc_a1_asked_cut", 0);
@@ -305,6 +309,26 @@ public class DeadChannelAct01Handler {
         this.m_sys.PushDialogHub(n"dc_act01_payphone", this.m_sys.GetLoc(n"dc_speaker_rime", "Escarcha"), choices, optIds);
     }
 
+    public final func ShowVaskoDialogHub() -> Void {
+        if !IsDefined(this.m_sys) {
+            return;
+        }
+        let qs: ref<QuestsSystem> = GameInstance.GetQuestsSystem(this.m_sys.GetGameInstance());
+        let choices: array<ListChoiceData>;
+        let optIds: array<Int32>;
+        if qs.GetFact(n"dc_a1_asked_vasko_yard") == 0 {
+            ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_vasko_yard", "¿De quién es la escolta armada del callejón trasero?"), false, false));
+            ArrayPush(optIds, 31);
+        }
+        if qs.GetFact(n"dc_a1_asked_vasko_sable") == 0 {
+            ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_vasko_sable", "¿Quién es exactamente esta mujer de ópticas selladas que espera dentro?"), false, false));
+            ArrayPush(optIds, 32);
+        }
+        ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_vasko_go", "Gracias por el aviso, Vasko. Voy al reservado norte a hablar con Sable."), true, false));
+        ArrayPush(optIds, 33);
+        this.m_sys.PushDialogHub(n"dc_act01_vasko", this.m_sys.GetLoc(n"dc_speaker_vasko", "Vasko"), choices, optIds);
+    }
+
     public final func ShowSableBarDialogHub() -> Void {
         if !IsDefined(this.m_sys) {
             return;
@@ -313,10 +337,14 @@ public class DeadChannelAct01Handler {
         let choices: array<ListChoiceData>;
         let optIds: array<Int32>;
         if qs.GetFact(n"dc_a1_asked_sable") == 0 {
-            ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_sable_eyes", "Ópticas selladas, cero red inalámbrica... ¿Cuánto tiempo llevas trabajando con Mercer?"), false, false));
+            ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_sable_eyes", "Ópticas selladas, cero red inalámbrica... ¿Qué papel juega exactamente División Ginebra aquí?"), false, false));
             ArrayPush(optIds, 11);
         }
-        ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_sable_go", "Dame esa llave de cobre. Despejaré el callejón trasero y nos vemos en la clínica."), true, false));
+        if qs.GetFact(n"dc_a1_asked_sable_clara") == 0 {
+            ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_sable_clara", "Llevas el mismo código de carga aérea que Clara... ¿Dónde está ella y qué ocultáis?"), false, false));
+            ArrayPush(optIds, 13);
+        }
+        ArrayPush(choices, this.m_sys.MakeDialogChoice(this.m_sys.GetLoc(n"dc_choice_a1_sable_go", "Dame la llave de cobre. Despejaré el callejón y nos vemos en la clínica de Koga."), true, false));
         ArrayPush(optIds, 12);
         this.m_sys.PushDialogHub(n"dc_act01_sable_bar", this.m_sys.GetLoc(n"dc_speaker_sable", "Sable"), choices, optIds);
     }
@@ -346,6 +374,8 @@ public class DeadChannelAct01Handler {
     public final func ReopenDialogHub(ownerTag: CName) -> Void {
         if Equals(ownerTag, n"dc_act01_payphone") {
             this.ShowPayphoneDialogHub();
+        } else if Equals(ownerTag, n"dc_act01_vasko") {
+            this.ShowVaskoDialogHub();
         } else if Equals(ownerTag, n"dc_act01_sable_bar") {
             this.ShowSableBarDialogHub();
         } else if Equals(ownerTag, n"dc_act01_mercer") {
@@ -363,15 +393,39 @@ public class DeadChannelAct01Handler {
         if Equals(ownerTag, n"dc_act01_payphone") {
             if optionId == 1 {
                 qs.SetFact(n"dc_a1_asked_bar", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_bar", n"player", n"Cero", scnDialogLineType.Regular, 6.50));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_ans_bar", n"rime", n"Escarcha", scnDialogLineType.Regular, 10.60));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_bar", n"player", n"Cero", scnDialogLineType.Regular, 8.04));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_ans_bar", n"rime", n"Escarcha", scnDialogLineType.Regular, 15.78));
                 this.m_sys.StartSpeechSequence(steps, 211);
                 return true;
             }
             if optionId == 2 {
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_accept_bar", n"player", n"Cero", scnDialogLineType.Regular, 5.20));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_bar_outro", n"rime", n"Escarcha", scnDialogLineType.Regular, 8.80));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_accept_bar", n"player", n"Cero", scnDialogLineType.Regular, 6.74));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_bar_outro", n"rime", n"Escarcha", scnDialogLineType.Regular, 9.40));
                 this.m_sys.StartSpeechSequence(steps, 212);
+                return true;
+            }
+            return false;
+        }
+
+        if Equals(ownerTag, n"dc_act01_vasko") {
+            if optionId == 31 {
+                qs.SetFact(n"dc_a1_asked_vasko_yard", 1);
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_vasko", n"player", n"Cero", scnDialogLineType.Regular, 6.52));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_vasko_warn", n"vasko", n"Vasko", scnDialogLineType.Regular, 32.40));
+                this.m_sys.StartSpeechSequence(steps, 221);
+                return true;
+            }
+            if optionId == 32 {
+                qs.SetFact(n"dc_a1_asked_vasko_sable", 1);
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_vasko_sable", n"player", n"Cero", scnDialogLineType.Regular, 7.25));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_vasko_ans_sable", n"vasko", n"Vasko", scnDialogLineType.Regular, 38.26));
+                this.m_sys.StartSpeechSequence(steps, 222);
+                return true;
+            }
+            if optionId == 33 {
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_vasko_bye", n"player", n"Cero", scnDialogLineType.Regular, 6.72));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_vasko_bye", n"vasko", n"Vasko", scnDialogLineType.Regular, 10.12));
+                this.m_sys.StartSpeechSequence(steps, 220);
                 return true;
             }
             return false;
@@ -380,14 +434,21 @@ public class DeadChannelAct01Handler {
         if Equals(ownerTag, n"dc_act01_sable_bar") {
             if optionId == 11 {
                 qs.SetFact(n"dc_a1_asked_sable", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_sable", n"player", n"Cero", scnDialogLineType.Regular, 6.80));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_ans_eyes", n"sable", n"Sable", scnDialogLineType.Regular, 10.90));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_sable", n"player", n"Cero", scnDialogLineType.Regular, 10.52));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_ans_eyes", n"sable", n"Sable", scnDialogLineType.Regular, 25.32));
                 this.m_sys.StartSpeechSequence(steps, 231);
                 return true;
             }
+            if optionId == 13 {
+                qs.SetFact(n"dc_a1_asked_sable_clara", 1);
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_sable_clara", n"player", n"Cero", scnDialogLineType.Regular, 11.54));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_ans_clara", n"sable", n"Sable", scnDialogLineType.Regular, 24.34));
+                this.m_sys.StartSpeechSequence(steps, 233);
+                return true;
+            }
             if optionId == 12 {
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_accept_alley", n"player", n"Cero", scnDialogLineType.Regular, 6.50));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_bar_outro", n"sable", n"Sable", scnDialogLineType.Regular, 11.70));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_accept_alley", n"player", n"Cero", scnDialogLineType.Regular, 13.40));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_bar_outro", n"sable", n"Sable", scnDialogLineType.Regular, 17.51));
                 this.m_sys.StartSpeechSequence(steps, 232);
                 return true;
             }
@@ -397,29 +458,29 @@ public class DeadChannelAct01Handler {
         if Equals(ownerTag, n"dc_act01_mercer") {
             if optionId == 21 {
                 qs.SetFact(n"dc_a1_asked_patron", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_patron", n"player", n"Cero", scnDialogLineType.Regular, 6.20));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_ans_patron", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 11.80));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_patron", n"player", n"Cero", scnDialogLineType.Regular, 8.84));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_ans_patron", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 28.24));
                 this.m_sys.StartSpeechSequence(steps, 251);
                 return true;
             }
             if optionId == 22 {
                 qs.SetFact(n"dc_a1_asked_cut", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_cut", n"player", n"Cero", scnDialogLineType.Regular, 6.80));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_ans_cut", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 11.50));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_cut", n"player", n"Cero", scnDialogLineType.Regular, 10.53));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_ans_cut", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 20.44));
                 this.m_sys.StartSpeechSequence(steps, 252);
                 return true;
             }
             if optionId == 23 {
                 qs.SetFact(n"dc_act01_stance", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_deal_accept", n"player", n"Cero", scnDialogLineType.Regular, 5.80));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_seal", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 12.20));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_deal_accept", n"player", n"Cero", scnDialogLineType.Regular, 8.08));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_seal", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 12.76));
                 this.m_sys.StartSpeechSequence(steps, 253);
                 return true;
             }
             if optionId == 24 {
                 qs.SetFact(n"dc_act01_stance", 2);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_deal_skeptic", n"player", n"Cero", scnDialogLineType.Regular, 6.40));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_seal", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 12.20));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_deal_skeptic", n"player", n"Cero", scnDialogLineType.Regular, 7.97));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_seal", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 12.76));
                 this.m_sys.StartSpeechSequence(steps, 253);
                 return true;
             }
@@ -455,7 +516,14 @@ public class DeadChannelAct01Handler {
             }
             return;
         }
+        if actionId == 215 || actionId == 221 || actionId == 222 {
+            if qs.GetFact(n"dc_act01_stage") == 3 {
+                this.ShowVaskoDialogHub();
+            }
+            return;
+        }
         if actionId == 220 {
+            qs.SetFact(n"dc_a1_vasko_greeted", 0);
             if qs.GetFact(n"dc_act01_stage") < 4 {
                 qs.SetFact(n"dc_act01_stage", 4);
                 if IsDefined(jm) {
@@ -465,7 +533,7 @@ public class DeadChannelAct01Handler {
             }
             return;
         }
-        if actionId == 230 || actionId == 231 {
+        if actionId == 230 || actionId == 231 || actionId == 233 {
             if qs.GetFact(n"dc_act01_stage") == 4 {
                 this.ShowSableBarDialogHub();
             }
@@ -485,7 +553,6 @@ public class DeadChannelAct01Handler {
                 this.ActivateObjectiveStage(5, true);
             }
             this.m_sys.SyncUnlockedArchiveJournalEntries();
-            this.PlayNarratorOnce(qs, n"dc_a1_narr_after_sable", n"dc_narr_a1_after_sable", 13.56);
             return;
         }
         if actionId == 240 {
@@ -505,7 +572,6 @@ public class DeadChannelAct01Handler {
                 this.ActivateObjectiveStage(7, true);
             }
             this.m_sys.SyncUnlockedArchiveJournalEntries();
-            this.PlayNarratorOnce(qs, n"dc_a1_narr_after_surgery", n"dc_narr_a1_after_surgery", 14.77);
             return;
         }
         if actionId == 250 || actionId == 251 || actionId == 252 {
@@ -547,7 +613,7 @@ public class DeadChannelAct01Handler {
         }
         qs.SetFact(factName, 1);
         let steps: array<ref<DeadChannelSpeechStep>>;
-        ArrayPush(steps, this.m_sys.MakeSpeechStep(eventName, n"v_narr", n"V", scnDialogLineType.Regular, duration));
+        ArrayPush(steps, this.m_sys.MakeSpeechStep(eventName, n"narrator", n"Narrador", scnDialogLineType.Regular, duration));
         this.m_sys.StartSpeechSequence(steps, 0);
     }
 
@@ -559,20 +625,10 @@ public class DeadChannelAct01Handler {
         if postActionId == 201 {
             this.m_sys.SyncUnlockedArchiveJournalEntries();
             this.m_sys.ShowRelicBanner(n"dc_banner_a1_start", "[CANAL MUERTO — ACTO I] Contesta la cabina telefónica que suena en Dársena Gris");
-            this.PlayNarratorOnce(qs, n"dc_a1_narr_alley", n"dc_narr_a1_alley", 12.32);
-        } else if postActionId == 203 {
-            this.PlayNarratorOnce(qs, n"dc_a1_narr_bar", n"dc_narr_a1_bar", 15.24);
-        } else if postActionId == 204 {
-            this.PlayNarratorOnce(qs, n"dc_a1_narr_yard", n"dc_narr_a1_yard", 13.92);
-        } else if postActionId == 205 {
-            if !this.m_sys.m_isPlayingDialogueSequence && !this.m_sys.IsDialogActive() {
-                this.PlayNarratorOnce(qs, n"dc_a1_narr_clinic", n"dc_narr_a1_clinic", 14.24);
-            }
         } else if postActionId == 206 {
-            this.PlayNarratorOnce(qs, n"dc_a1_narr_outro", n"dc_narr_a1_outro", 18.24);
+            this.PlayNarratorOnce(qs, n"dc_a1_narr_outro", n"dc_narr_a1_outro", 27.08);
         } else if postActionId == 207 {
             this.m_sys.SyncUnlockedArchiveJournalEntries();
-            this.PlayNarratorOnce(qs, n"dc_a1_narr_mercer_room", n"dc_narr_a1_mercer_room", 14.59);
         }
     }
 
@@ -667,7 +723,7 @@ public class DeadChannelAct01Handler {
                 if !this.m_goroBarkPlayed && IsDefined(goro) && !goro.IsDead() && !this.m_sys.m_isPlayingDialogueSequence {
                     this.m_goroBarkPlayed = true;
                     let steps: array<ref<DeadChannelSpeechStep>>;
-                    ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_goro_bark", n"goro", n"Goro", scnDialogLineType.Regular, 7.00));
+                    ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_goro_bark", n"goro", n"Goro", scnDialogLineType.Regular, 8.59));
                     this.m_sys.StartSpeechSequence(steps, 0);
                 }
             }
@@ -793,18 +849,17 @@ public class DeadChannelAct01Handler {
             }
             this.m_sys.PlaySfx(n"dc_sfx_handset_pickup");
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_phone_01", n"rime", n"Escarcha", scnDialogLineType.Regular, 12.60));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_phone_01", n"rime", n"Escarcha", scnDialogLineType.Regular, 18.52));
             this.m_sys.StartSpeechSequence(steps, 201);
             return true;
         }
 
         // 102 = Hablar con Vasko tras la barra de «El Faro Roto»
         if kind == 102 {
+            qs.SetFact(n"dc_a1_vasko_greeted", 1);
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_vasko_greet", n"vasko", n"Vasko", scnDialogLineType.Regular, 15.20));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_vasko", n"player", n"Cero", scnDialogLineType.Regular, 5.20));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_vasko_warn", n"vasko", n"Vasko", scnDialogLineType.Regular, 14.80));
-            this.m_sys.StartSpeechSequence(steps, 220);
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_vasko_greet", n"vasko", n"Vasko", scnDialogLineType.Regular, 25.16));
+            this.m_sys.StartSpeechSequence(steps, 215);
             return true;
         }
 
@@ -813,7 +868,7 @@ public class DeadChannelAct01Handler {
             qs.SetFact(n"dc_a1_sable_greeted", 1);
             this.m_sys.SitPlayerInSableBooth(this.GetPlayerSableBoothPos(), this.GetPlayerSableBoothYaw());
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_bar_01", n"sable", n"Sable", scnDialogLineType.Regular, 13.60));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_bar_01", n"sable", n"Sable", scnDialogLineType.Regular, 32.04));
             this.m_sys.StartSpeechSequence(steps, 230);
             return true;
         }
@@ -829,9 +884,11 @@ public class DeadChannelAct01Handler {
             this.m_sys.SitPlayerInSurgicalChair(this.GetSurgicalChairPos(), this.GetSurgicalChairYaw());
             this.m_sys.PlaySfx(n"dc_sfx_nerve_splice");
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_koga_intro", n"koga", n"Dr. Koga", scnDialogLineType.Regular, 10.60));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_wince", n"player", n"Cero", scnDialogLineType.Regular, 6.40));
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_koga_post_op", n"koga", n"Dr. Koga", scnDialogLineType.Regular, 15.10));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_koga_intro", n"koga", n"Dr. Koga", scnDialogLineType.Regular, 20.18));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_wince", n"player", n"Cero", scnDialogLineType.Regular, 7.38));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_koga_post_op", n"koga", n"Dr. Koga", scnDialogLineType.Regular, 29.09));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_zero_ask_koga_cut", n"player", n"Cero", scnDialogLineType.Regular, 9.71));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_koga_ans_cut", n"koga", n"Dr. Koga", scnDialogLineType.Regular, 13.88));
             this.m_sys.StartSpeechSequence(steps, 240);
             return true;
         }
@@ -840,7 +897,7 @@ public class DeadChannelAct01Handler {
         if kind == 106 {
             qs.SetFact(n"dc_a1_mercer_greeted", 1);
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_offer", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 12.80));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_mercer_offer", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 20.92));
             this.m_sys.StartSpeechSequence(steps, 250);
             return true;
         }
@@ -851,7 +908,7 @@ public class DeadChannelAct01Handler {
             qs.SetFact(n"dc_a1_electrode_ok", 1);
             this.m_sys.ShowRelicBanner(n"dc_banner_a1_electrodes", "[ENLACE POR CABLE] Ancho de banda al 100 % — Regresa a Kabuki");
             let steps: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_electrode_ok", n"rime", n"Escarcha", scnDialogLineType.Regular, 12.00));
+            ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_rime_electrode_ok", n"rime", n"Escarcha", scnDialogLineType.Regular, 14.52));
             this.m_sys.StartSpeechSequence(steps, 0);
             return true;
         }
@@ -1412,9 +1469,6 @@ public class DeadChannelAct01Handler {
             }
         } else if loc == 5 {
             this.EnsureClinicPropsAndActors(player);
-            if qs.GetFact(n"dc_a1_narr_clinic") == 0 && !this.m_sys.m_isPlayingDialogueSequence && !this.m_sys.IsDialogActive() {
-                this.PlayNarratorOnce(qs, n"dc_a1_narr_clinic", n"dc_narr_a1_clinic", 14.24);
-            }
         } else if loc == 6 {
             this.EnsureMercerRoomActors(player);
         }
@@ -1436,6 +1490,17 @@ public class DeadChannelAct01Handler {
                     }
                     return 0.18;
                 } else if phoneDistSq > 56.25 && this.m_sys.IsDialogActive() {
+                    this.m_sys.HideDialogChoices();
+                }
+            } else if loc == 3 && stage == 3 && qs.GetFact(n"dc_a1_vasko_greeted") > 0 {
+                let vaskoDistSq: Float = this.m_sys.ComputeDistanceSq(pPos, this.GetLiveNpcPosOrFallback(this.m_vaskoId, this.GetVaskoPos()));
+                if vaskoDistSq <= 36.00 {
+                    this.m_sys.HideWorldInteraction();
+                    if !this.m_sys.IsDialogActiveForOwner(n"dc_act01_vasko") {
+                        this.ShowVaskoDialogHub();
+                    }
+                    return 0.18;
+                } else if vaskoDistSq > 49.00 && this.m_sys.IsDialogActive() {
                     this.m_sys.HideDialogChoices();
                 }
             } else if loc == 3 && stage == 4 && qs.GetFact(n"dc_a1_sable_greeted") > 0 {
@@ -1495,11 +1560,7 @@ public class DeadChannelAct01Handler {
                     this.m_sys.SyncUnlockedArchiveJournalEntries();
                     this.m_sys.ShowRelicBanner(n"dc_banner_a1_yard_clear", "[DÁRSENA GRIS] Callejón trasero despejado — Clínica Nerviosa abierta al fondo");
                     let steps: array<ref<DeadChannelSpeechStep>>;
-                    ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_alley_clear", n"sable_call", n"Sable", scnDialogLineType.Regular, 8.80));
-                    if qs.GetFact(n"dc_a1_narr_yard_after") == 0 {
-                        qs.SetFact(n"dc_a1_narr_yard_after", 1);
-                        ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_narr_a1_yard_after", n"v_narr", n"V", scnDialogLineType.Regular, 11.06));
-                    }
+                    ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a1_sable_alley_clear", n"sable_call", n"Sable", scnDialogLineType.Regular, 14.18));
                     this.m_sys.StartSpeechSequence(steps, 0);
                     return 0.25;
                 }

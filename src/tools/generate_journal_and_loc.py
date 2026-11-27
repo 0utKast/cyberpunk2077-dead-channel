@@ -157,17 +157,22 @@ LOC_STRINGS: dict[str, tuple[str, str]] = {
         "¿Cómo haces sonar las cabinas públicas una detrás de otra?",
     ),
     "dc_choice_p0_toxin": (
-        "My nerves still burn—can a wall port even hold me inside the Grid?",
-        "Todavía me arden los nervios... ¿aguantaré una proyección por cable?",
+        "Street clinics gave up on the toxin... what kind of surgery are they offering?",
+        "Las clínicas me desahuciaron por la toxina... ¿qué operación me ofrecen?",
     ),
     "dc_choice_p0_accept": (
-        "Got it. Heading into Coffin 44 for the thermal pass and the deck.",
-        "Entendido. Voy al Ataúd 44 a recoger el pase y conectar la consola.",
+        "I've got nothing to lose. Heading into Coffin 44 for your test.",
+        "No tengo nada que perder. Voy al Ataúd 44 a pasar la prueba.",
+    ),
+    "dc_choice_p0_pod": (
+        "What's the point of going back into Coffin 44? I'm 14 days overdue.",
+        "¿Qué sentido tiene volver al Ataúd 44 tras 14 días de impago?",
     ),
     "dc_hint_skip_line": ("Skip line", "Saltar línea"),
     "dc_speaker_v": ("V", "V"),
     "dc_speaker_zero": ("Zero", "Cero"),
     "dc_speaker_rime": ("Rime", "Escarcha"),
+    "dc_speaker_narrator": ("Narrator", "Narrador"),
     "dc_msg_tape_bounds": (
         "[1986-X ARCHIVE] Edge of recorded neural memory — Stay within the scene",
         "[ARCHIVO 1986-X] Límite de memoria grabada — Permanece en el escenario",
@@ -372,20 +377,36 @@ LOC_STRINGS: dict[str, tuple[str, str]] = {
         "Entendido. Cruzo el arco oeste hacia «El Faro Roto».",
     ),
     "dc_choice_a1_sable_eyes": (
-        "Sealed mirror optics, zero wireless telemetry... How long have you worked with Mercer?",
-        "Ópticas selladas, cero red inalámbrica... ¿Cuánto tiempo llevas trabajando con Mercer?",
+        "Who backs Colonel Mercer... and what are my odds on Koga's table?",
+        "¿Para quién trabaja Mercer y qué riesgo corre mi cirugía con Koga?",
+    ),
+    "dc_choice_a1_sable_clara": (
+        "A manifest with Clara's courier tag slipped out of your lapel—what's the link?",
+        "Llevas un albarán con el código de Clara... ¿qué hacía en el hangar de Mercer?",
     ),
     "dc_choice_a1_sable_go": (
-        "Give me the copper key. I'll clear the back alley and meet you at Koga's clinic.",
-        "Dame esa llave de cobre. Despejaré el callejón trasero y nos vemos en la clínica.",
+        "Deal. Hand over that relay key—I'll clear the alley and meet you on Koga's bench.",
+        "Acepto el contrato. Dame la llave y nos vemos en el quirófano de Koga.",
+    ),
+    "dc_choice_a1_vasko_yard": (
+        "Who are the armed men waiting in the alley toward Dr. Koga's clinic?",
+        "¿Quiénes son esos tipos armados del callejón hacia la clínica de Koga?",
+    ),
+    "dc_choice_a1_vasko_sable": (
+        "Who is the woman in sealed lenses, and what does Koga actually do?",
+        "¿Quién es esa mujer de gafas selladas y qué hace Koga exactamente?",
+    ),
+    "dc_choice_a1_vasko_go": (
+        "Thanks for laying the cards out, Vasko. Heading over to settle the deal with Sable.",
+        "Gracias por el aviso, Vasko. Voy a negociar la operación con Sable.",
     ),
     "dc_choice_a1_mercer_who": (
-        "Who owns the Geneva blind trust bankrolling a nerve rebuild this expensive?",
-        "¿Quién firma el fideicomiso de Ginebra que paga una cirugía tan cara?",
+        "You paid for my nerves—what is the Sensora Pyramid and what's inside that cartridge?",
+        "¿Quién controla esa Pirámide Sensora y qué hay dentro del cartucho ROM?",
     ),
     "dc_choice_a1_mercer_tox": (
-        "Koga found surgical memory cuts alongside the toxin. Did your patron order that too?",
-        "Koga halló cortes quirúrgicos junto a la toxina. ¿Tu patrón ordenó eso también?",
+        "Koga found a surgical 4-hour memory excision. Did Geneva order that too?",
+        "Koga halló un corte quirúrgico de 4 horas. ¿Tu división ordenó tapar lo de Clara?",
     ),
     "dc_choice_a1_mercer_deal": (
         "Deal. Keep my cut clean and lock Rime onto the Sensora wire.",
@@ -1219,8 +1240,8 @@ LOC_STRINGS: dict[str, tuple[str, str]] = {
         "EXPEDIENTE 15: AGUJA SOLSTICIO — ANILLO ORBITAL DE CUARENTENA (1984)",
     ),
     "dc_doc_15_meta": (
-        "SECTOR: LOW EARTH ORBIT // ALT: 320 KM  |  COMMS: HARDLINE COAX",
-        "SECTOR: ÓRBITA BAJA // ALT: 320 KM  |  ENLACE: COAXIAL BLINDADO",
+        "SECTOR: LOW EARTH ORBIT // ALT: 200 KM  |  COMMS: HARDLINE COAX",
+        "SECTOR: ÓRBITA BAJA // ALT: 200 KM  |  ENLACE: COAXIAL BLINDADO",
     ),
     "dc_doc_15_p1": (
         "Long before orbital crystal palaces welcomed Night City VIPs, Solstice Spire served as Geneva Division's silent radiation vault—a pressurized steel spine engineered so no radio burst could bridge Earth without passing through copper repeaters.\n\nOnly senior trustees holding thermal boarding passes stepped inside its Earth-facing gallery.",
@@ -1714,6 +1735,144 @@ LOC_STRINGS: dict[str, tuple[str, str]] = {
     "dc_area_loc_11": ("IVORY VILLA", "VILLA MARFIL"),
     "dc_area_loc_12": ("THE DEEP GRID", "LA REJILLA PROFUNDA"),
     "dc_area_loc_13": ("THE ASH SHORE", "LA ORILLA DE CENIZA"),
+    # --- Transiciones BD / Empalme de Cinta Analógica 1986-X ---
+    "dc_bd_header": (
+        "1986-X ARCHIVE // ANALOG BD-SIMSTIM LINK",
+        "ARCHIVO 1986-X // ENLACE BD-SIMSTIM ANALÓGICO",
+    ),
+    "dc_bd_sub_sync": (
+        "NEURAL TAPE SPLICE · ZERO WIRELESS CARRIER · CALIBRATING OPTIC BUS",
+        "EMPALME DE CINTA NEURONAL · CERO PORTADORA INALÁMBRICA · CALIBRANDO BUS ÓPTICO",
+    ),
+    "dc_bd_footer_left": (
+        "CHANNEL: HARDWIRE COAX 14.2 MHz  ·  SYNCING RECORDED MEMORY",
+        "CANAL: COAXIAL CABLEADO 14,2 MHz  ·  SINCRONIZANDO MEMORIA GRABADA",
+    ),
+    "dc_bd_footer_right": (
+        "1986-X ARCHIVE  ·  [F / X] SKIP LINK",
+        "ARCHIVO 1986-X  ·  [F / X] SALTAR ENLACE",
+    ),
+    "dc_speaker_archive": ("1986-X Archive", "Archivo 1986-X"),
+    "dc_bd_title_p0_greydock": (
+        "TRACK 00 // GREY DOCK (OCTOBER 1984)",
+        "PISTA 00 // DÁRSENA GRIS (OCTUBRE 1984)",
+    ),
+    "dc_bd_narr_p0_greydock": (
+        "Analog link engaged. Reel 1986-X, Track Zero. You wake inside Vance Kovacs' skin in October 1984. Barely a year ago you lived jacked into the Grid—a boundless digital universe of data and speed alongside Clara—until a mycotoxin burned out your pathways to the Net, erased your final night, and dumped you broke in Grey Dock.",
+        "Enlace analógico activo. Bobina 1986-X, Pista Cero. Despiertas dentro de la piel de Vance Kovacs en octubre de 1984. Hace apenas un año vivías conectado a La Rejilla —un universo digital de datos y velocidad sin límites junto a Clara— hasta que una micotoxina te quemó las vías hacia la Red, borró tu última noche y te arrojó arruinado a Dársena Gris.",
+    ),
+    "dc_bd_title_a1_greydock": (
+        "TRACK 01 // GREY DOCK COPPER LINE (1984)",
+        "PISTA 01 // LÍNEA DE COBRE DE DÁRSENA GRIS (1984)",
+    ),
+    "dc_bd_narr_a1_greydock": (
+        "Magnetic reel rolling: Track One online. You slip back into Vance Kovacs' weary skin beneath Grey Dock's rain. Having passed the Ice Node test, your mysterious patron has already booked Dr. Koga's underground table to rebuild your synapses... but demands closing the terms face to face before knocking you out.",
+        "Bobina magnética en marcha: Pista Uno en línea. Regresas al pellejo cansado de Vance Kovacs bajo la lluvia de Dársena Gris. Tras superar la prueba del Nodo de Hielo, el misterioso cliente ha reservado ya la mesa clandestina del doctor Koga para reconstruir tus sinapsis... pero exige cerrar los términos frente a frente antes de anestesiarte.",
+    ),
+    "dc_bd_title_grid_zero": (
+        "SECTOR ZERO // MONOCHROME LATTICE",
+        "SECTOR CERO // RETÍCULA MONOCROMA",
+    ),
+    "dc_bd_narr_grid_zero": (
+        "Kuang-0 pulse locked. For the first time since the poisoning, Vance Kovacs drops the weight of flesh and steps back onto the Grid: a monochrome horizon of pure geometry suspended outside time and free of all noise.",
+        "Pulso Kuang-0 fijado. Por primera vez desde el envenenamiento, Vance Kovacs abandona el peso de la carne y vuelve a pisar La Rejilla: un horizonte monocromo de líneas puras suspendido fuera del tiempo y lejos de todo ruido.",
+    ),
+    "dc_bd_title_bar": (
+        "SPLICE 01 // THE BROKEN BEACON",
+        "EMPALME 01 // BAR EL FARO ROTO",
+    ),
+    "dc_bd_narr_bar": (
+        "Tape splice zero-one. You step inside The Broken Beacon out of the alley downpour. Synthetic tobacco haze and scarred timber shield the dock's only neutral ground where runners close deals off camera.",
+        "Empalme cero-uno. Cruzas el umbral de El Faro Roto dejando atrás el aguacero del callejón. Aquí el humo de tabaco sintético y los viejos tableros de madera protegen la única zona neutral del muelle donde nadie graba conversaciones.",
+    ),
+    "dc_bd_title_alley": (
+        "SPLICE 02 // FREIGHT SERVICE YARD",
+        "EMPALME 02 // PATIO DE CARGA TRASERO",
+    ),
+    "dc_bd_narr_alley": (
+        "Tape splice zero-two. Stepping through the rear door into the rain-slicked freight yard. Goro and the old syndicate gunmen who poisoned you are waiting—knowing if Dr. Koga restores your nerves tonight, you'll remember who ordered your fall.",
+        "Empalme cero-dos. Sales por la puerta trasera hacia el patio de mercancías bajo la lluvia. Allí aguardan Goro y los sicarios del viejo sindicato que te envenenó: saben que si el doctor Koga te devuelve los nervios esta noche, recordarás quién firmó tu caída.",
+    ),
+    "dc_bd_title_clinic": (
+        "SPLICE 03 // DR. KOGA'S NERVE CLINIC",
+        "EMPALME 03 // CLÍNICA NERVIOSA DEL DR. KOGA",
+    ),
+    "dc_bd_narr_clinic": (
+        "Tape splice zero-three. Descending beneath the dock concrete into Dr. Koga's frozen basement. No wireless diagnostics or smart scalpels down here: just liquid nitrogen, pure graphene plates, and your last shot at walking the digital world again.",
+        "Empalme cero-tres. Desciendes bajo el hormigón del muelle hacia el sótano helado del doctor Koga. Aquí no existen los diagnósticos por red ni los bisturíes conectados: solo nitrógeno líquido, placas de grafeno puro y la última oportunidad de volver a caminar por el mundo digital.",
+    ),
+    "dc_bd_title_mercer": (
+        "SPLICE 04 // COLONEL MERCER'S BACKROOM",
+        "EMPALME 04 // SALA PRIVADA DEL CORONEL MERCER",
+    ),
+    "dc_bd_narr_mercer": (
+        "Tape splice zero-four. Behind the operating bay waits a windowless concrete chamber cut off from every signal. Colonel Mercer stands inside: the officer who bought your new nerves... though his real target inside the Sensora Pyramid will make you question why.",
+        "Empalme cero-cuatro. Tras el quirófano aguarda una estancia ciega sin ventanas ni cobertura. Dentro espera el Coronel Mercer: el oficial que acaba de financiar tus nervios nuevos... pero cuyo auténtico objetivo dentro de la Pirámide Sensora pondrá en duda por qué quiso devolverte a La Rejilla.",
+    ),
+    "dc_bd_title_sensora_ctrl": (
+        "TRACK 02 // SENSORA PYRAMID CONTROL ROOM",
+        "PISTA 02 // PIRÁMIDE SENSORA: SALA TÉCNICA",
+    ),
+    "dc_bd_narr_sensora_ctrl": (
+        "Analog link locked: Track Two of 1986-X. On nerves freshly grafted by Dr. Koga, Vance Kovacs and Sable drop through forgotten service shafts beneath the Sensora Pyramid. Zero radio waves pierce its copper skin... and Geneva Division patrols below are armed to drop any intruder on sight.",
+        "Enlace analógico fijado: Pista Dos de 1986-X. Con las sinapsis recién reparadas por el doctor Koga, Vance Kovacs y Sable descienden por conductos de servicio olvidados bajo la Pirámide Sensora. Ninguna señal inalámbrica atraviesa sus muros de cobre... y abajo aguarda la División Ginebra dispuesta a disparar contra cualquier intruso.",
+    ),
+    "dc_bd_title_sensora_hall": (
+        "SPLICE 05 // GENEVA SECURITY GALLERY",
+        "EMPALME 05 // GALERÍA DE SEGURIDAD GINEBRA",
+    ),
+    "dc_bd_narr_sensora_hall": (
+        "Tape splice zero-five. Cycling the heavy bulkhead down into Geneva Division's armed security gallery.",
+        "Empalme cero-cinco. Ciclas la esclusa pesada y desciendes al subnivel de seguridad frente a las patrullas armadas de Ginebra.",
+    ),
+    "dc_bd_title_sensora_vault": (
+        "SPLICE 06 // SENSORA CRYOGENIC VAULT",
+        "EMPALME 06 // BÓVEDA CRIOGÉNICA DE SENSORA",
+    ),
+    "dc_bd_narr_sensora_vault": (
+        "Tape splice zero-six. Columns of white vapor curl around the cryo-cradle holding the digitized mind of Elias 'Hex' Ward—the mentor who taught Zero how to conquer the Grid, reduced to read-only silicon.",
+        "Empalme cero-seis. Columnas de vapor blanco envuelven la bóveda donde descansa la mente digitalizada de Elias «Hex» Ward: el mentor que enseñó a Cero a conquistar La Rejilla, reducido hoy a un casete de silicio de solo lectura.",
+    ),
+    "dc_bd_title_orbital": (
+        "TRACK 03 // SOLSTICE ORBITAL SPIRE",
+        "PISTA 03 // AGUJA ORBITAL SOLSTICIO",
+    ),
+    "dc_bd_narr_orbital": (
+        "Analog relay locked: Track Three of 1986-X. The covert trust lifts Vance and Sable 200 kilometers above the Pacific to Solstice Spire. Behind the orbital glass waits Colonel Mercer... yet something inside his own skull is starting to crack.",
+        "Relé analógico fijado: Pista Tres de 1986-X. El fideicomiso clandestino sube a Vance y a Sable hasta 200 kilómetros sobre el Pacífico: la Aguja Solsticio. Tras el mirador espacial espera el Coronel Mercer... pero algo en su propia cabeza empieza a fallar.",
+    ),
+    "dc_bd_title_villa": (
+        "SPLICE 07 // IVORY VILLA PENTHOUSE",
+        "EMPALME 07 // ÁTICO DE VILLA MARFIL",
+    ),
+    "dc_bd_narr_villa": (
+        "Tape splice zero-seven. You cross the pressurized seal out of orbital steel into Ivory Villa's aristocratic hush: carved timber, cold gold leaf, and synthetic rain.",
+        "Empalme cero-siete. Cruzas la esclusa presurizada desde el acero espacial hasta el silencio aristocrático de Villa Marfil: madera tallada, oro frío y lluvia artificial tras ventanales imposibles.",
+    ),
+    "dc_bd_title_deep_grid": (
+        "TRACK 04 // THE DEEP GRID (1984 CORE)",
+        "PISTA 04 // LA REJILLA PROFUNDA (NÚCLEO 1984)",
+    ),
+    "dc_bd_narr_deep_grid": (
+        "Final analog breach: Track Four of 1986-X. Riding Koga's rebuilt nerves and your own pre-split master wedge, you plunge 480 meters beneath dead Night City servers into the Deep Grid's 1984 core. Three Black Ice pylons bar the causeway toward Clara.",
+        "Brecha analógica final: Pista Cuatro de 1986-X. Gracias a los nervios reconstruidos por Koga y a tu vieja cuña maestra, desciendes 480 metros bajo Night City hasta el núcleo primitivo de La Rejilla Profunda. Allí Escarcha ha alzado tres muros de Hielo Negro para custodiar la frontera hacia Clara.",
+    ),
+    "dc_bd_title_ash_shore": (
+        "FINAL SPLICE // THE ASH SHORE",
+        "EMPALME FINAL // LA ORILLA DE CENIZA",
+    ),
+    "dc_bd_narr_ash_shore": (
+        "Final splice beyond the Frontier Wall. Copper wires, steel towers, and Deep Grid darkness dissolve. Damp sand and grey surf whisper beneath mist under your boots... and beside the amber beacon waits Clara.",
+        "Empalme final más allá del Muro Fronterizo. Desaparecen los cables, el acero y la oscuridad de La Rejilla Profunda. Bajo tus botas suenan arena húmeda y olas grises envueltas en niebla... y junto al faro ámbar aguarda Clara.",
+    ),
+    "dc_bd_title_return_kabuki": (
+        "DISENGAGING REEL // KABUKI, NIGHT CITY (2077)",
+        "DESACOPLANDO CINTA // KABUKI, NIGHT CITY (2077)",
+    ),
+    "dc_bd_narr_return_kabuki": (
+        "Disengaging the 1986-X magnetic reel. Analog static folds back along copper conduits as you return beneath Kabuki's rain in 2077.",
+        "Desacoplando la bobina magnética 1986-X. La estática analógica se repliega sobre los cables de cobre y regresas bajo la lluvia del viaducto de Kabuki en el año 2077.",
+    ),
 }
 
 for _doc_id in ("01", "02", "03", "04", "06", "07", "08", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22"):

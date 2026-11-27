@@ -1,4 +1,4 @@
--- Canal Muerto / Dead Channel — Panel de Estudio CET / CET Studio Panel (v1.0.0)
+-- Canal Muerto / Dead Channel — Panel de Estudio CET / CET Studio Panel (v2.1.1)
 
 local DeadChannelUI = {
     overlayOpen = false,
@@ -40,8 +40,8 @@ local function getStatusText()
         return DeadChannelUI.customStatus
     end
     return L(
-        "v1.0.0 lista — Edición Completa (Fase 0 + Actos I–IV + 3 Finales RPG + EN/ES).",
-        "v1.0.0 ready — Complete Edition (Phase 0 + Acts I–IV + 3 RPG Endings + EN/ES)."
+        "v2.0.0 lista — Edición Narrativa Clarificada (Narrador Noir + Diálogos ampliados + Actos I–IV).",
+        "v2.0.0 ready — Clarified Narrative Edition (Noir Narrator + Expanded Dialogues + Acts I–IV)."
     )
 end
 
@@ -59,12 +59,12 @@ local function withSystem(fn)
     fn(sys)
 end
 
-registerHotkey("dc_toggle_panel", "Show/Hide Dead Channel Studio Panel (v1.0.0)", function()
+registerHotkey("dc_toggle_panel", "Show/Hide Dead Channel Studio Panel (v1.1.0)", function()
     DeadChannelUI.showPanel = not DeadChannelUI.showPanel
 end)
 
 registerForEvent("onInit", function()
-    print("[DeadChannel] CET Studio Panel v1.0.0 initialized (visible in CET overlay; optional hotkey 'dc_toggle_panel').")
+    print("[DeadChannel] CET Studio Panel v1.1.0 initialized (visible in CET overlay; optional hotkey 'dc_toggle_panel').")
 end)
 
 registerForEvent("onOverlayOpen", function()
@@ -99,14 +99,14 @@ registerForEvent("onDraw", function()
 
     local cond = ImGuiCond and ImGuiCond.FirstUseEver or 4
     ImGui.SetNextWindowPos(540, 60, cond)
-    local open, keepOpen = ImGui.Begin("Dead Channel / Canal Muerto — Studio (v1.0.0)", DeadChannelUI.showPanel, ImGuiWindowFlags.AlwaysAutoResize)
+    local open, keepOpen = ImGui.Begin("Dead Channel / Canal Muerto — Studio (v1.1.0)", DeadChannelUI.showPanel, ImGuiWindowFlags.AlwaysAutoResize)
     if keepOpen == false then
         DeadChannelUI.showPanel = false
     end
     if open then
         ImGui.Text(L(
-            "Canal Muerto v1.0.0 — Obra Completa (Actos I–IV + 3 Finales RPG)",
-            "Dead Channel v1.0.0 — Complete Story (Acts I–IV + 3 RPG Endings)"
+            "Canal Muerto v1.1.0 — Obra Completa (Actos I–IV + 3 Finales RPG)",
+            "Dead Channel v1.1.0 — Complete Story (Acts I–IV + 3 RPG Endings)"
         ))
         ImGui.SameLine()
         if ImGui.Button(L("UI: ES [Cambiar a EN]", "UI: EN [Switch to ES]")) then

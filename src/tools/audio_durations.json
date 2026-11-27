@@ -14,454 +14,461 @@
     "dc_sfx_seal_unlock": 2.0,
     "dc_sfx_ice_shatter": 1.88,
     "dc_sfx_ash_portal": 2.4,
-    "dc_sfx_core_switch": 2.2
+    "dc_sfx_core_switch": 2.2,
+    "dc_sfx_bd_splice": 2.4
   },
   "voices": {
     "dc_p0_zero_wake": {
       "en_fem": 9.84,
-      "es_fem": 9.44,
-      "en_male": 9.76,
-      "es_male": 8.96,
-      "max": 9.84
+      "es_fem": 32.28,
+      "en_male": 33.96,
+      "es_male": 28.12,
+      "max": 33.96
     },
     "dc_p0_rime_phone_01": {
-      "en": 10.04,
-      "es": 11.58,
-      "max": 11.58
+      "en": 29.96,
+      "es": 27.78,
+      "max": 29.96
     },
     "dc_p0_zero_ask_who": {
       "en_fem": 4.47,
-      "es_fem": 4.81,
-      "en_male": 3.61,
-      "es_male": 4.71,
-      "max": 4.81
+      "es_fem": 6.13,
+      "en_male": 6.56,
+      "es_male": 6.53,
+      "max": 6.56
     },
     "dc_p0_rime_ans_who": {
-      "en": 10.46,
-      "es": 10.33,
-      "max": 10.46
+      "en": 15.38,
+      "es": 16.04,
+      "max": 16.04
     },
     "dc_p0_zero_ask_toxin": {
       "en_fem": 6.14,
-      "es_fem": 6.49,
-      "en_male": 5.52,
-      "es_male": 6.37,
-      "max": 6.49
+      "es_fem": 10.24,
+      "en_male": 10.26,
+      "es_male": 10.08,
+      "max": 10.26
     },
     "dc_p0_rime_ans_toxin": {
-      "en": 11.34,
-      "es": 11.66,
-      "max": 11.66
+      "en": 26.4,
+      "es": 25.6,
+      "max": 26.4
     },
     "dc_p0_zero_accept_pod": {
       "en_fem": 6.48,
-      "es_fem": 6.62,
-      "en_male": 6.32,
-      "es_male": 6.32,
-      "max": 6.62
+      "es_fem": 10.84,
+      "en_male": 11.81,
+      "es_male": 10.9,
+      "max": 11.81
     },
     "dc_p0_rime_phone_outro": {
-      "en": 8.17,
-      "es": 8.81,
-      "max": 8.81
+      "en": 12.18,
+      "es": 13.56,
+      "max": 13.56
     },
     "dc_p0_grid_intro": {
-      "en": 10.76,
-      "es": 11.18,
-      "max": 11.18
+      "en": 20.37,
+      "es": 19.88,
+      "max": 20.37
     },
     "dc_p0_grid_complete": {
-      "en": 10.28,
-      "es": 10.68,
-      "max": 10.68
+      "en": 19.08,
+      "es": 20.28,
+      "max": 20.28
     },
     "dc_a1_rime_phone_01": {
-      "en": 10.32,
-      "es": 12.08,
-      "max": 12.08
+      "en": 16.32,
+      "es": 18.52,
+      "max": 18.52
     },
     "dc_a1_zero_ask_bar": {
       "en_fem": 4.72,
-      "es_fem": 4.45,
-      "en_male": 3.92,
-      "es_male": 4.32,
-      "max": 4.72
+      "es_fem": 8.04,
+      "en_male": 6.9,
+      "es_male": 7.92,
+      "max": 8.04
     },
     "dc_a1_rime_ans_bar": {
-      "en": 9.99,
-      "es": 9.52,
-      "max": 9.99
+      "en": 15.78,
+      "es": 15.28,
+      "max": 15.78
     },
     "dc_a1_zero_accept_bar": {
       "en_fem": 3.52,
-      "es_fem": 3.56,
-      "en_male": 3.52,
-      "es_male": 3.4,
-      "max": 3.56
+      "es_fem": 6.2,
+      "en_male": 5.86,
+      "es_male": 6.74,
+      "max": 6.74
     },
     "dc_a1_rime_bar_outro": {
-      "en": 8.26,
-      "es": 6.06,
-      "max": 8.26
+      "en": 9.4,
+      "es": 8.94,
+      "max": 9.4
     },
     "dc_a1_vasko_greet": {
-      "en": 11.48,
-      "es": 14.62,
-      "max": 14.62
+      "en": 19.08,
+      "es": 25.16,
+      "max": 25.16
     },
     "dc_a1_zero_ask_vasko": {
       "en_fem": 3.66,
-      "es_fem": 3.53,
-      "en_male": 3.34,
-      "es_male": 3.32,
-      "max": 3.66
+      "es_fem": 6.52,
+      "en_male": 6.5,
+      "es_male": 6.48,
+      "max": 6.52
     },
     "dc_a1_vasko_warn": {
-      "en": 10.72,
-      "es": 14.28,
-      "max": 14.28
+      "en": 23.8,
+      "es": 32.4,
+      "max": 32.4
     },
     "dc_a1_sable_bar_01": {
-      "en": 13.04,
-      "es": 12.16,
-      "max": 13.04
+      "en": 31.56,
+      "es": 32.04,
+      "max": 32.04
     },
     "dc_a1_zero_ask_sable": {
       "en_fem": 6.24,
-      "es_fem": 5.66,
-      "en_male": 5.92,
-      "es_male": 5.76,
-      "max": 6.24
+      "es_fem": 10.52,
+      "en_male": 9.24,
+      "es_male": 10.34,
+      "max": 10.52
     },
     "dc_a1_sable_ans_eyes": {
-      "en": 8.24,
-      "es": 10.38,
-      "max": 10.38
+      "en": 22.28,
+      "es": 25.32,
+      "max": 25.32
     },
     "dc_a1_zero_accept_alley": {
       "en_fem": 4.49,
-      "es_fem": 4.88,
-      "en_male": 3.99,
-      "es_male": 4.48,
-      "max": 4.88
+      "es_fem": 13.4,
+      "en_male": 12.26,
+      "es_male": 13.4,
+      "max": 13.4
     },
     "dc_a1_sable_bar_outro": {
-      "en": 11.13,
-      "es": 10.65,
-      "max": 11.13
+      "en": 15.06,
+      "es": 17.51,
+      "max": 17.51
     },
     "dc_a1_goro_bark": {
-      "en": 6.44,
-      "es": 5.19,
-      "max": 6.44
+      "en": 8.58,
+      "es": 8.59,
+      "max": 8.59
     },
     "dc_a1_sable_alley_clear": {
-      "en": 7.64,
-      "es": 7.92,
-      "max": 7.92
+      "en": 12.58,
+      "es": 14.18,
+      "max": 14.18
     },
     "dc_a1_koga_intro": {
-      "en": 10.06,
-      "es": 7.67,
-      "max": 10.06
+      "en": 20.18,
+      "es": 16.16,
+      "max": 20.18
     },
     "dc_a1_zero_wince": {
       "en_fem": 5.84,
-      "es_fem": 4.33,
-      "en_male": 5.11,
-      "es_male": 4.54,
-      "max": 5.84
+      "es_fem": 7.33,
+      "en_male": 6.88,
+      "es_male": 7.38,
+      "max": 7.38
     },
     "dc_a1_koga_post_op": {
-      "en": 14.54,
-      "es": 9.44,
-      "max": 14.54
+      "en": 29.09,
+      "es": 25.16,
+      "max": 29.09
     },
     "dc_a1_mercer_offer": {
-      "en": 11.28,
-      "es": 9.77,
-      "max": 11.28
+      "en": 20.92,
+      "es": 19.28,
+      "max": 20.92
     },
     "dc_a1_zero_ask_patron": {
       "en_fem": 5.12,
-      "es_fem": 3.64,
-      "en_male": 4.29,
-      "es_male": 3.59,
-      "max": 5.12
+      "es_fem": 8.84,
+      "en_male": 8.29,
+      "es_male": 8.76,
+      "max": 8.84
     },
     "dc_a1_mercer_ans_patron": {
-      "en": 8.48,
-      "es": 11.28,
-      "max": 11.28
+      "en": 22.48,
+      "es": 28.24,
+      "max": 28.24
     },
     "dc_a1_zero_ask_cut": {
       "en_fem": 5.72,
-      "es_fem": 6.17,
-      "en_male": 5.4,
-      "es_male": 6.04,
-      "max": 6.17
+      "es_fem": 10.53,
+      "en_male": 9.09,
+      "es_male": 9.92,
+      "max": 10.53
     },
     "dc_a1_mercer_ans_cut": {
-      "en": 8.86,
-      "es": 8.78,
-      "max": 8.86
+      "en": 19.44,
+      "es": 20.44,
+      "max": 20.44
     },
     "dc_a1_zero_deal_accept": {
       "en_fem": 4.88,
-      "es_fem": 4.24,
-      "en_male": 4.2,
-      "es_male": 4.33,
-      "max": 4.88
+      "es_fem": 8.08,
+      "en_male": 7.28,
+      "es_male": 7.44,
+      "max": 8.08
     },
     "dc_a1_zero_deal_skeptic": {
       "en_fem": 5.34,
-      "es_fem": 4.28,
-      "en_male": 4.92,
-      "es_male": 4.6,
-      "max": 5.34
+      "es_fem": 7.48,
+      "en_male": 7.97,
+      "es_male": 7.56,
+      "max": 7.97
     },
     "dc_a1_mercer_seal": {
-      "en": 9.66,
-      "es": 10.8,
-      "max": 10.8
+      "en": 10.52,
+      "es": 12.76,
+      "max": 12.76
     },
     "dc_a1_rime_electrode_ok": {
-      "en": 10.94,
-      "es": 11.44,
-      "max": 11.44
+      "en": 11.8,
+      "es": 14.52,
+      "max": 14.52
     },
     "dc_narr_p0_bridge": {
       "en_fem": 23.23,
       "es_fem": 19.94,
       "en_male": 20.4,
       "es_male": 19.56,
-      "max": 23.23
+      "max": 31.0,
+      "es": 31.0,
+      "en": 28.1
     },
     "dc_narr_a1_alley": {
       "en_fem": 11.76,
-      "es_fem": 12.32,
-      "en_male": 11.26,
-      "es_male": 12.09,
-      "max": 12.32
+      "es_fem": 12.76,
+      "en_male": 11.8,
+      "es_male": 12.24,
+      "max": 12.76
     },
     "dc_narr_a1_bar": {
       "en_fem": 15.24,
-      "es_fem": 14.3,
-      "en_male": 13.21,
-      "es_male": 13.28,
+      "es_fem": 14.44,
+      "en_male": 14.0,
+      "es_male": 12.2,
       "max": 15.24
     },
     "dc_narr_a1_yard": {
       "en_fem": 12.81,
-      "es_fem": 13.74,
-      "en_male": 12.26,
-      "es_male": 13.92,
-      "max": 13.92
+      "es_fem": 14.28,
+      "en_male": 12.32,
+      "es_male": 13.06,
+      "max": 14.28
     },
     "dc_narr_a1_clinic": {
       "en_fem": 14.24,
-      "es_fem": 14.22,
-      "en_male": 13.34,
-      "es_male": 13.85,
-      "max": 14.24
+      "es_fem": 14.5,
+      "en_male": 13.32,
+      "es_male": 14.34,
+      "max": 14.5
     },
     "dc_narr_a1_outro": {
       "en_fem": 18.24,
       "es_fem": 15.02,
       "en_male": 16.04,
       "es_male": 14.0,
-      "max": 18.24
+      "max": 27.08,
+      "es": 27.08,
+      "en": 24.84
     },
     "dc_narr_p0_coffin44": {
       "en_fem": 18.91,
       "es_fem": 16.24,
       "en_male": 17.72,
       "es_male": 15.68,
-      "max": 18.91
+      "max": 18.91,
+      "es": 16.96,
+      "en": 17.96
     },
     "dc_narr_p0_grid_after": {
       "en_fem": 15.38,
-      "es_fem": 14.12,
-      "en_male": 14.8,
-      "es_male": 13.22,
+      "es_fem": 14.52,
+      "en_male": 14.96,
+      "es_male": 13.62,
       "max": 15.38
     },
     "dc_narr_a1_after_sable": {
       "en_fem": 13.56,
-      "es_fem": 12.52,
-      "en_male": 13.32,
-      "es_male": 12.36,
+      "es_fem": 13.16,
+      "en_male": 12.92,
+      "es_male": 12.48,
       "max": 13.56
     },
     "dc_narr_a1_yard_after": {
       "en_fem": 11.06,
       "es_fem": 9.56,
-      "en_male": 9.96,
-      "es_male": 9.8,
+      "en_male": 9.94,
+      "es_male": 9.88,
       "max": 11.06
     },
     "dc_narr_a1_after_surgery": {
       "en_fem": 13.84,
-      "es_fem": 14.77,
-      "en_male": 14.16,
-      "es_male": 13.89,
-      "max": 14.77
+      "es_fem": 14.5,
+      "en_male": 14.4,
+      "es_male": 13.92,
+      "max": 14.5
     },
     "dc_narr_a1_mercer_room": {
       "en_fem": 14.59,
-      "es_fem": 13.24,
-      "en_male": 13.86,
-      "es_male": 12.82,
+      "es_fem": 13.32,
+      "en_male": 13.6,
+      "es_male": 13.38,
       "max": 14.59
     },
     "dc_a2_sable_ctrl_01": {
-      "en": 12.74,
-      "es": 11.72,
-      "max": 12.74
+      "en": 9.73,
+      "es": 12.04,
+      "max": 12.04
     },
     "dc_a2_zero_ask_simstim": {
       "en_fem": 3.56,
-      "es_fem": 4.05,
-      "en_male": 3.33,
-      "es_male": 4.08,
-      "max": 4.08
+      "es_fem": 4.97,
+      "en_male": 4.82,
+      "es_male": 5.17,
+      "max": 5.17
     },
     "dc_a2_sable_ctrl_plan": {
-      "en": 12.36,
-      "es": 11.68,
-      "max": 12.36
+      "en": 17.54,
+      "es": 19.32,
+      "max": 19.32
     },
     "dc_a2_zero_start_op": {
       "en_fem": 3.78,
-      "es_fem": 4.12,
-      "en_male": 3.33,
-      "es_male": 4.0,
-      "max": 4.12
+      "es_fem": 7.88,
+      "en_male": 7.25,
+      "es_male": 7.56,
+      "max": 7.88
     },
     "dc_a2_sable_ctrl_go": {
-      "en": 10.68,
-      "es": 10.76,
-      "max": 10.76
+      "en": 4.69,
+      "es": 4.92,
+      "max": 4.92
     },
     "dc_a2_rime_wire_ready": {
-      "en": 10.0,
-      "es": 10.44,
-      "max": 10.44
+      "en": 8.4,
+      "es": 9.24,
+      "max": 9.24
     },
     "dc_a2_sable_simstim_cam": {
-      "en": 10.44,
-      "es": 11.8,
-      "max": 11.8
+      "en": 9.64,
+      "es": 11.84,
+      "max": 11.84
     },
     "dc_a2_rime_turret_down": {
-      "en": 10.32,
-      "es": 8.1,
-      "max": 10.32
+      "en": 7.2,
+      "es": 8.37,
+      "max": 8.37
     },
     "dc_a2_sable_simstim_clear": {
-      "en": 9.54,
-      "es": 10.28,
-      "max": 10.28
+      "en": 6.88,
+      "es": 7.8,
+      "max": 7.8
     },
     "dc_a2_geneva_hall_bark": {
       "en": 5.8,
-      "es": 5.48,
+      "es": 5.17,
       "max": 5.8
     },
     "dc_a2_sable_vault_ready": {
-      "en": 10.26,
-      "es": 9.97,
-      "max": 10.26
+      "en": 7.64,
+      "es": 9.24,
+      "max": 9.24
     },
     "dc_a2_hex_wake_01": {
-      "en": 10.93,
-      "es": 11.04,
-      "max": 11.04
+      "en": 15.76,
+      "es": 15.92,
+      "max": 15.92
     },
     "dc_a2_zero_ask_curse": {
       "en_fem": 4.04,
-      "es_fem": 3.92,
-      "en_male": 3.62,
-      "es_male": 3.94,
-      "max": 4.04
+      "es_fem": 9.46,
+      "en_male": 8.96,
+      "es_male": 8.66,
+      "max": 9.46
     },
     "dc_a2_hex_ans_curse": {
-      "en": 13.62,
-      "es": 12.92,
-      "max": 13.62
+      "en": 28.24,
+      "es": 29.73,
+      "max": 29.73
     },
     "dc_a2_zero_ask_twist": {
       "en_fem": 7.84,
-      "es_fem": 7.87,
-      "en_male": 8.32,
-      "es_male": 7.17,
-      "max": 8.32
+      "es_fem": 11.14,
+      "en_male": 10.16,
+      "es_male": 12.0,
+      "max": 12.0
     },
     "dc_a2_hex_ans_twist": {
-      "en": 17.28,
-      "es": 17.24,
-      "max": 17.28
+      "en": 31.25,
+      "es": 30.36,
+      "max": 31.25
     },
     "dc_a2_zero_promise_burn": {
       "en_fem": 4.98,
-      "es_fem": 4.36,
-      "en_male": 4.34,
-      "es_male": 4.12,
-      "max": 4.98
+      "es_fem": 6.14,
+      "en_male": 5.89,
+      "es_male": 7.96,
+      "max": 7.96
     },
     "dc_a2_hex_signoff": {
-      "en": 9.46,
-      "es": 8.26,
-      "max": 9.46
+      "en": 13.09,
+      "es": 12.24,
+      "max": 13.09
     },
     "dc_a2_geneva_purge_bark": {
-      "en": 7.38,
+      "en": 6.88,
       "es": 6.18,
-      "max": 7.38
+      "max": 6.88
     },
     "dc_a2_sable_vault_warn": {
-      "en": 7.14,
-      "es": 8.82,
-      "max": 8.82
+      "en": 4.6,
+      "es": 6.35,
+      "max": 6.35
     },
     "dc_a2_sable_escape_ok": {
-      "en": 6.4,
-      "es": 9.08,
-      "max": 9.08
+      "en": 6.68,
+      "es": 7.2,
+      "max": 7.2
     },
     "dc_narr_a2_entry": {
       "en_fem": 15.0,
-      "es_fem": 15.4,
-      "en_male": 13.7,
-      "es_male": 14.24,
-      "max": 15.4
+      "es_fem": 14.92,
+      "en_male": 12.92,
+      "es_male": 13.72,
+      "max": 15.0
     },
     "dc_narr_a2_simstim": {
       "en_fem": 13.06,
-      "es_fem": 12.56,
-      "en_male": 12.32,
-      "es_male": 13.24,
-      "max": 13.24
+      "es_fem": 12.48,
+      "en_male": 12.24,
+      "es_male": 14.36,
+      "max": 14.36
     },
     "dc_narr_a2_hall": {
       "en_fem": 14.2,
-      "es_fem": 11.6,
-      "en_male": 12.74,
-      "es_male": 11.89,
+      "es_fem": 12.04,
+      "en_male": 13.32,
+      "es_male": 11.78,
       "max": 14.2
     },
     "dc_narr_a2_vault": {
       "en_fem": 13.72,
-      "es_fem": 13.88,
-      "en_male": 13.48,
-      "es_male": 13.44,
-      "max": 13.88
+      "es_fem": 13.8,
+      "en_male": 13.0,
+      "es_male": 14.04,
+      "max": 14.04
     },
     "dc_narr_a2_twist": {
       "en_fem": 13.56,
-      "es_fem": 12.74,
-      "en_male": 13.08,
-      "es_male": 12.26,
+      "es_fem": 13.4,
+      "en_male": 12.28,
+      "es_male": 11.57,
       "max": 13.56
     },
     "dc_narr_a2_outro": {
@@ -469,383 +476,569 @@
       "es_fem": 13.6,
       "en_male": 13.86,
       "es_male": 13.64,
-      "max": 15.64
+      "max": 24.6,
+      "es": 24.6,
+      "en": 19.08
     },
     "dc_a3_narr_orbit": {
       "en_fem": 15.72,
-      "es_fem": 16.04,
-      "en_male": 14.12,
-      "es_male": 14.92,
-      "max": 16.04
+      "es_fem": 16.08,
+      "en_male": 14.36,
+      "es_male": 15.97,
+      "max": 16.08
     },
     "dc_a3_sable_orbit_01": {
-      "en": 14.44,
-      "es": 15.56,
-      "max": 15.56
+      "en": 15.52,
+      "es": 15.39,
+      "max": 15.52
     },
     "dc_a3_mercer_orbit_01": {
-      "en": 10.98,
-      "es": 12.01,
-      "max": 12.01
+      "en": 14.52,
+      "es": 14.5,
+      "max": 14.52
     },
     "dc_a3_zero_ask_fracture": {
       "en_fem": 8.13,
-      "es_fem": 6.9,
-      "en_male": 7.57,
-      "es_male": 7.08,
-      "max": 8.13
+      "es_fem": 10.28,
+      "en_male": 9.04,
+      "es_male": 10.18,
+      "max": 10.28
     },
     "dc_a3_mercer_fracture": {
-      "en": 13.62,
-      "es": 12.68,
-      "max": 13.62
+      "en": 17.81,
+      "es": 20.04,
+      "max": 20.04
     },
     "dc_a3_zero_ask_elena": {
       "en_fem": 3.52,
-      "es_fem": 3.17,
-      "en_male": 3.14,
-      "es_male": 2.85,
-      "max": 3.52
+      "es_fem": 6.19,
+      "en_male": 4.72,
+      "es_male": 6.03,
+      "max": 6.19
     },
     "dc_a3_mercer_elena": {
-      "en": 13.0,
-      "es": 15.0,
-      "max": 15.0
+      "en": 17.6,
+      "es": 18.44,
+      "max": 18.44
     },
     "dc_a3_zero_go_console": {
       "en_fem": 4.0,
-      "es_fem": 4.04,
-      "en_male": 4.02,
-      "es_male": 3.88,
-      "max": 4.04
+      "es_fem": 6.68,
+      "en_male": 5.8,
+      "es_male": 6.9,
+      "max": 6.9
     },
     "dc_a3_mercer_go_console": {
-      "en": 10.4,
-      "es": 9.86,
-      "max": 10.4
+      "en": 6.88,
+      "es": 6.66,
+      "max": 6.88
     },
     "dc_a3_hex_orbit_01": {
-      "en": 15.64,
-      "es": 13.76,
-      "max": 15.64
+      "en": 25.96,
+      "es": 22.1,
+      "max": 25.96
     },
     "dc_a3_rime_orbit_02": {
-      "en": 9.88,
-      "es": 9.08,
-      "max": 9.88
+      "en": 17.24,
+      "es": 14.68,
+      "max": 17.24
     },
     "dc_a3_hex_orbit_open": {
-      "en": 9.88,
-      "es": 10.92,
-      "max": 10.92
+      "en": 14.68,
+      "es": 11.09,
+      "max": 14.68
     },
     "dc_a3_narr_villa": {
       "en_fem": 12.92,
-      "es_fem": 12.2,
-      "en_male": 11.86,
-      "es_male": 12.28,
+      "es_fem": 12.36,
+      "en_male": 11.64,
+      "es_male": 11.76,
       "max": 12.92
     },
     "dc_a3_sable_villa_watch": {
-      "en": 11.7,
-      "es": 12.6,
-      "max": 12.6
+      "en": 16.56,
+      "es": 16.86,
+      "max": 16.86
     },
     "dc_a3_elena_01": {
-      "en": 16.96,
-      "es": 12.76,
-      "max": 16.96
+      "en": 22.32,
+      "es": 19.32,
+      "max": 22.32
     },
     "dc_a3_zero_ask_split": {
       "en_fem": 4.98,
-      "es_fem": 5.7,
-      "en_male": 4.76,
-      "es_male": 5.62,
-      "max": 5.7
+      "es_fem": 5.12,
+      "en_male": 5.54,
+      "es_male": 5.36,
+      "max": 5.54
     },
     "dc_a3_elena_split": {
-      "en": 18.28,
-      "es": 15.88,
-      "max": 18.28
+      "en": 30.28,
+      "es": 29.4,
+      "max": 30.28
     },
     "dc_a3_zero_ask_mercer_villa": {
       "en_fem": 4.5,
-      "es_fem": 3.94,
-      "en_male": 4.19,
-      "es_male": 3.97,
-      "max": 4.5
+      "es_fem": 6.81,
+      "en_male": 6.89,
+      "es_male": 6.64,
+      "max": 6.89
     },
     "dc_a3_elena_mercer": {
-      "en": 12.48,
-      "es": 11.3,
-      "max": 12.48
+      "en": 16.98,
+      "es": 13.8,
+      "max": 16.98
     },
     "dc_a3_zero_demand_seal": {
       "en_fem": 6.18,
-      "es_fem": 5.71,
-      "en_male": 5.36,
-      "es_male": 5.56,
+      "es_fem": 5.21,
+      "en_male": 4.32,
+      "es_male": 4.6,
       "max": 6.18
     },
     "dc_a3_elena_order_kuro": {
-      "en": 9.16,
-      "es": 5.96,
-      "max": 9.16
+      "en": 9.22,
+      "es": 7.78,
+      "max": 9.22
     },
     "dc_a3_kuro_draw": {
-      "en": 5.08,
-      "es": 4.52,
+      "en": 4.5,
+      "es": 5.08,
       "max": 5.08
     },
     "dc_a3_elena_surrender": {
-      "en": 13.14,
-      "es": 9.96,
-      "max": 13.14
+      "en": 12.66,
+      "es": 11.4,
+      "max": 12.66
     },
     "dc_a3_hex_twist2_01": {
-      "en": 19.16,
-      "es": 15.88,
-      "max": 19.16
+      "en": 27.72,
+      "es": 25.64,
+      "max": 27.72
     },
     "dc_a3_elena_twist2_02": {
-      "en": 15.22,
-      "es": 12.1,
-      "max": 15.22
+      "en": 23.36,
+      "es": 21.84,
+      "max": 23.36
     },
     "dc_a3_sable_twist2_03": {
-      "en": 9.0,
-      "es": 10.5,
-      "max": 10.5
+      "en": 9.16,
+      "es": 9.24,
+      "max": 9.24
     },
     "dc_a3_narr_outro": {
       "en_fem": 17.15,
       "es_fem": 16.45,
       "en_male": 15.94,
       "es_male": 16.56,
-      "max": 17.15
+      "max": 21.48,
+      "es": 21.48,
+      "en": 20.66
     },
     "dc_a4_narr_grid": {
       "en_fem": 15.12,
-      "es_fem": 18.21,
-      "en_male": 14.6,
-      "es_male": 17.49,
-      "max": 18.21
+      "es_fem": 18.32,
+      "en_male": 14.52,
+      "es_male": 17.25,
+      "max": 18.32
     },
     "dc_a4_hex_grid_01": {
-      "en": 14.68,
-      "es": 13.54,
-      "max": 14.68
+      "en": 16.84,
+      "es": 13.64,
+      "max": 16.84
     },
     "dc_a4_hex_ice1_down": {
-      "en": 15.14,
-      "es": 14.5,
-      "max": 15.14
+      "en": 12.12,
+      "es": 12.93,
+      "max": 12.93
     },
     "dc_a4_hex_turrets_down": {
-      "en": 6.34,
-      "es": 7.36,
-      "max": 7.36
+      "en": 9.72,
+      "es": 10.96,
+      "max": 10.96
     },
     "dc_a4_rime_warn_01": {
-      "en": 15.72,
-      "es": 14.42,
-      "max": 15.72
+      "en": 14.26,
+      "es": 13.4,
+      "max": 14.26
     },
     "dc_a4_rime_wall_01": {
-      "en": 11.88,
-      "es": 12.78,
-      "max": 12.78
+      "en": 15.44,
+      "es": 15.08,
+      "max": 15.44
     },
     "dc_a4_zero_ask_rime_clara": {
       "en_fem": 4.74,
-      "es_fem": 4.24,
-      "en_male": 4.88,
-      "es_male": 4.43,
-      "max": 4.88
+      "es_fem": 5.6,
+      "en_male": 5.52,
+      "es_male": 5.8,
+      "max": 5.8
     },
     "dc_a4_rime_ans_clara": {
-      "en": 11.12,
-      "es": 11.46,
-      "max": 11.46
+      "en": 20.37,
+      "es": 19.32,
+      "max": 20.37
     },
     "dc_a4_zero_ask_rime_mercer": {
       "en_fem": 4.92,
-      "es_fem": 4.77,
-      "en_male": 4.4,
-      "es_male": 4.96,
-      "max": 4.96
+      "es_fem": 5.86,
+      "en_male": 4.75,
+      "es_male": 6.29,
+      "max": 6.29
     },
     "dc_a4_rime_ans_mercer": {
-      "en": 10.97,
-      "es": 9.72,
-      "max": 10.97
+      "en": 14.72,
+      "es": 15.24,
+      "max": 15.24
     },
     "dc_a4_zero_breach_final": {
       "en_fem": 7.48,
-      "es_fem": 6.58,
-      "en_male": 7.36,
-      "es_male": 7.48,
-      "max": 7.48
+      "es_fem": 7.69,
+      "en_male": 7.56,
+      "es_male": 6.66,
+      "max": 7.69
     },
     "dc_a4_hex_ice3_down": {
       "en": 11.4,
-      "es": 9.44,
+      "es": 10.6,
       "max": 11.4
     },
     "dc_a4_narr_shore": {
       "en_fem": 15.28,
-      "es_fem": 16.04,
-      "en_male": 14.44,
-      "es_male": 15.36,
-      "max": 16.04
+      "es_fem": 15.32,
+      "en_male": 14.84,
+      "es_male": 14.98,
+      "max": 15.32
     },
     "dc_a4_clara_01": {
-      "en": 8.68,
-      "es": 7.28,
-      "max": 8.68
+      "en": 8.93,
+      "es": 7.78,
+      "max": 8.93
     },
     "dc_a4_zero_ask_clara_how": {
       "en_fem": 7.06,
-      "es_fem": 5.14,
-      "en_male": 6.26,
-      "es_male": 5.52,
-      "max": 7.06
+      "es_fem": 8.5,
+      "en_male": 10.24,
+      "es_male": 7.92,
+      "max": 10.24
     },
     "dc_a4_clara_ans_how": {
-      "en": 14.53,
-      "es": 10.9,
-      "max": 14.53
+      "en": 13.36,
+      "es": 10.84,
+      "max": 13.36
     },
     "dc_a4_zero_ask_clara_hours": {
       "en_fem": 6.29,
-      "es_fem": 5.41,
-      "en_male": 6.4,
-      "es_male": 5.12,
-      "max": 6.4
+      "es_fem": 8.32,
+      "en_male": 9.76,
+      "es_male": 8.21,
+      "max": 9.76
     },
     "dc_a4_clara_ans_hours": {
-      "en": 13.38,
-      "es": 12.29,
-      "max": 13.38
+      "en": 23.92,
+      "es": 22.4,
+      "max": 23.92
     },
     "dc_a4_zero_clara_farewell": {
       "en_fem": 8.66,
-      "es_fem": 7.72,
-      "en_male": 9.06,
-      "es_male": 7.24,
-      "max": 9.06
+      "es_fem": 10.44,
+      "en_male": 9.38,
+      "es_male": 10.32,
+      "max": 10.44
     },
     "dc_a4_clara_guide": {
-      "en": 12.45,
-      "es": 11.2,
-      "max": 12.45
+      "en": 9.97,
+      "es": 7.65,
+      "max": 9.97
     },
     "dc_a4_mnemos_01": {
-      "en": 11.16,
-      "es": 15.18,
-      "max": 15.18
+      "en": 19.48,
+      "es": 23.53,
+      "max": 23.53
     },
     "dc_a4_zero_ask_mnemos_choice": {
       "en_fem": 5.94,
-      "es_fem": 5.24,
-      "en_male": 5.84,
-      "es_male": 6.04,
-      "max": 6.04
+      "es_fem": 7.24,
+      "en_male": 10.32,
+      "es_male": 7.28,
+      "max": 10.32
     },
     "dc_a4_mnemos_ans_choice": {
-      "en": 15.44,
-      "es": 16.61,
-      "max": 16.61
+      "en": 23.62,
+      "es": 27.38,
+      "max": 27.38
     },
     "dc_a4_zero_ask_mnemos_hex": {
       "en_fem": 7.25,
-      "es_fem": 5.56,
-      "en_male": 6.52,
-      "es_male": 5.12,
-      "max": 7.25
+      "es_fem": 7.44,
+      "en_male": 7.54,
+      "es_male": 7.22,
+      "max": 7.54
     },
     "dc_a4_mnemos_ans_hex": {
-      "en": 10.56,
-      "es": 11.96,
-      "max": 11.96
+      "en": 16.69,
+      "es": 17.94,
+      "max": 17.94
     },
     "dc_a4_zero_go_switch": {
       "en_fem": 5.54,
-      "es_fem": 6.04,
-      "en_male": 4.5,
-      "es_male": 5.96,
-      "max": 6.04
+      "es_fem": 5.32,
+      "en_male": 4.04,
+      "es_male": 5.12,
+      "max": 5.54
     },
     "dc_a4_mnemos_open_switch": {
-      "en": 8.34,
-      "es": 10.92,
-      "max": 10.92
+      "en": 7.3,
+      "es": 10.52,
+      "max": 10.52
     },
     "dc_a4_end_a_hex": {
-      "en": 11.12,
-      "es": 10.32,
-      "max": 11.12
+      "en": 10.2,
+      "es": 10.44,
+      "max": 10.44
     },
     "dc_a4_end_a_mnemos": {
-      "en": 11.52,
-      "es": 12.76,
-      "max": 12.76
+      "en": 9.8,
+      "es": 12.04,
+      "max": 12.04
     },
     "dc_a4_end_a_clara": {
-      "en": 10.4,
-      "es": 8.28,
-      "max": 10.4
+      "en": 9.16,
+      "es": 7.16,
+      "max": 9.16
     },
     "dc_a4_narr_outro_a": {
       "en_fem": 17.25,
       "es_fem": 15.64,
       "en_male": 15.17,
       "es_male": 14.44,
-      "max": 17.25
+      "max": 21.0,
+      "es": 21.0,
+      "en": 18.48
     },
     "dc_a4_end_b_rime": {
-      "en": 10.1,
-      "es": 10.17,
-      "max": 10.17
+      "en": 10.79,
+      "es": 11.74,
+      "max": 11.74
     },
     "dc_a4_end_b_hex": {
-      "en": 11.0,
-      "es": 8.82,
-      "max": 11.0
+      "en": 11.48,
+      "es": 12.04,
+      "max": 12.04
     },
     "dc_a4_end_b_clara": {
-      "en": 8.98,
-      "es": 7.04,
-      "max": 8.98
+      "en": 8.5,
+      "es": 7.36,
+      "max": 8.5
     },
     "dc_a4_narr_outro_b": {
       "en_fem": 13.36,
       "es_fem": 15.16,
       "en_male": 13.22,
       "es_male": 14.5,
-      "max": 15.16
+      "max": 17.52,
+      "es": 17.52,
+      "en": 16.92
     },
     "dc_a4_end_c_mnemos": {
-      "en": 9.32,
-      "es": 9.6,
-      "max": 9.6
+      "en": 9.46,
+      "es": 10.66,
+      "max": 10.66
     },
     "dc_a4_end_c_clara": {
-      "en": 8.58,
-      "es": 8.68,
-      "max": 8.68
+      "en": 9.56,
+      "es": 9.54,
+      "max": 9.56
     },
     "dc_a4_end_c_hex": {
-      "en": 8.9,
-      "es": 9.8,
-      "max": 9.8
+      "en": 8.58,
+      "es": 9.72,
+      "max": 9.72
     },
     "dc_a4_narr_outro_c": {
       "en_fem": 15.92,
       "es_fem": 16.88,
       "en_male": 14.77,
       "es_male": 17.14,
-      "max": 17.14
+      "max": 19.06,
+      "es": 19.06,
+      "en": 17.62
+    },
+    "dc_bd_enter_p0_greydock": {
+      "en": 26.28,
+      "es": 28.18,
+      "max": 28.18
+    },
+    "dc_bd_enter_a1_greydock": {
+      "en": 19.22,
+      "es": 21.8,
+      "max": 21.8
+    },
+    "dc_bd_enter_grid_zero": {
+      "en": 16.37,
+      "es": 15.2,
+      "max": 16.37
+    },
+    "dc_bd_enter_bar": {
+      "en": 15.44,
+      "es": 13.86,
+      "max": 15.44
+    },
+    "dc_bd_enter_alley": {
+      "en": 16.04,
+      "es": 16.26,
+      "max": 16.26
+    },
+    "dc_bd_enter_clinic": {
+      "en": 19.64,
+      "es": 18.48,
+      "max": 19.64
+    },
+    "dc_bd_enter_mercer": {
+      "en": 18.0,
+      "es": 19.06,
+      "max": 19.06
+    },
+    "dc_bd_enter_sensora_ctrl": {
+      "en": 21.76,
+      "es": 24.9,
+      "max": 24.9
+    },
+    "dc_bd_enter_sensora_hall": {
+      "en": 7.6,
+      "es": 7.78,
+      "max": 7.78
+    },
+    "dc_bd_enter_sensora_vault": {
+      "en": 15.54,
+      "es": 15.16,
+      "max": 15.54
+    },
+    "dc_bd_enter_orbital": {
+      "en": 18.52,
+      "es": 20.44,
+      "max": 20.44
+    },
+    "dc_bd_enter_villa": {
+      "en": 12.56,
+      "es": 13.46,
+      "max": 13.46
+    },
+    "dc_bd_enter_deep_grid": {
+      "en": 21.8,
+      "es": 21.96,
+      "max": 21.96
+    },
+    "dc_bd_enter_ash_shore": {
+      "en": 15.81,
+      "es": 13.28,
+      "max": 15.81
+    },
+    "dc_bd_return_kabuki": {
+      "en": 11.08,
+      "es": 13.24,
+      "max": 13.24
+    },
+    "dc_p0_v_bridge_react": {
+      "es_fem": 16.68,
+      "es_male": 15.64,
+      "max": 17.41,
+      "en_fem": 17.41,
+      "en_male": 15.68
+    },
+    "dc_p0_zero_ask_pod": {
+      "es_fem": 9.71,
+      "es_male": 9.68,
+      "max": 9.71,
+      "en_male": 9.38
+    },
+    "dc_p0_rime_ans_pod": {
+      "es": 17.84,
+      "max": 17.84,
+      "en": 17.14
+    },
+    "dc_p0_v_coffin44_react": {
+      "es_fem": 16.76,
+      "es_male": 15.48,
+      "max": 16.76,
+      "en_male": 15.79
+    },
+    "dc_narr_p0_outro_narr": {
+      "es": 22.68,
+      "max": 22.68,
+      "en": 19.84
+    },
+    "dc_narr_p0_outro_v": {
+      "es_fem": 16.28,
+      "es_male": 14.52,
+      "max": 17.24,
+      "en_fem": 17.24,
+      "en_male": 16.32
+    },
+    "dc_a1_zero_ask_vasko_sable": {
+      "es_fem": 6.77,
+      "es_male": 6.93,
+      "max": 7.25,
+      "en_male": 7.25
+    },
+    "dc_a1_vasko_ans_sable": {
+      "es": 38.26,
+      "max": 38.26,
+      "en": 29.84
+    },
+    "dc_a1_zero_vasko_bye": {
+      "es_fem": 6.52,
+      "es_male": 6.72,
+      "max": 6.72,
+      "en_male": 5.72
+    },
+    "dc_a1_vasko_bye": {
+      "es": 10.12,
+      "max": 10.12,
+      "en": 8.08
+    },
+    "dc_a1_zero_ask_sable_clara": {
+      "es_fem": 11.32,
+      "es_male": 11.54,
+      "max": 11.54,
+      "en_male": 10.77
+    },
+    "dc_a1_sable_ans_clara": {
+      "es": 23.8,
+      "max": 24.34,
+      "en": 24.34
+    },
+    "dc_a1_zero_ask_koga_cut": {
+      "es_fem": 9.49,
+      "es_male": 9.71,
+      "max": 9.71,
+      "en_male": 8.6
+    },
+    "dc_a1_koga_ans_cut": {
+      "es": 11.3,
+      "max": 13.88,
+      "en": 13.88
+    },
+    "dc_a4_v_outro_a": {
+      "es_fem": 11.16,
+      "es_male": 12.2,
+      "max": 12.2,
+      "en_fem": 11.16,
+      "en_male": 9.48
+    },
+    "dc_a4_v_outro_b": {
+      "es_fem": 8.06,
+      "es_male": 8.44,
+      "max": 8.52,
+      "en_fem": 8.52,
+      "en_male": 7.88
+    },
+    "dc_a4_v_outro_c": {
+      "es_fem": 6.84,
+      "es_male": 6.69,
+      "max": 7.77,
+      "en_fem": 7.77,
+      "en_male": 6.1
     }
   }
 }

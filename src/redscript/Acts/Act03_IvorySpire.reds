@@ -321,7 +321,7 @@ public class DeadChannelAct03Handler extends IScriptable {
         }
         qs.SetFact(factName, 1);
         let steps: array<ref<DeadChannelSpeechStep>>;
-        ArrayPush(steps, this.m_sys.MakeSpeechStep(eventName, n"v_narr", n"V", scnDialogLineType.Regular, duration));
+        ArrayPush(steps, this.m_sys.MakeSpeechStep(eventName, n"narrator", n"Narrador", scnDialogLineType.Regular, duration));
         this.m_sys.StartSpeechSequence(steps, 0);
     }
 
@@ -432,15 +432,15 @@ public class DeadChannelAct03Handler extends IScriptable {
         if Equals(ownerTag, n"dc_act03_mercer_orbit") {
             if optionId == 1 {
                 qs.SetFact(n"dc_a3_asked_fracture", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_fracture", n"player", n"Cero", scnDialogLineType.Regular, 8.20));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_fracture", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 13.70));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_fracture", n"player", n"Cero", scnDialogLineType.Regular, 10.28));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_fracture", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 20.04));
                 this.m_sys.StartSpeechSequence(steps, 401);
                 return true;
             }
             if optionId == 2 {
                 qs.SetFact(n"dc_a3_asked_elena", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_elena", n"player", n"Cero", scnDialogLineType.Regular, 3.65));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_elena", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 15.10));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_elena", n"player", n"Cero", scnDialogLineType.Regular, 6.19));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_elena", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 18.44));
                 this.m_sys.StartSpeechSequence(steps, 401);
                 return true;
             }
@@ -448,8 +448,8 @@ public class DeadChannelAct03Handler extends IScriptable {
                 if IsDefined(ts) && IsDefined(player) && ts.GetItemQuantity(player, ItemID.FromTDBID(t"Items.DeadChannel_SolsticePass")) == 0 {
                     ts.GiveItem(player, ItemID.FromTDBID(t"Items.DeadChannel_SolsticePass"), 1);
                 }
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_go_console", n"player", n"Cero", scnDialogLineType.Regular, 4.15));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_go_console", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 10.50));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_go_console", n"player", n"Cero", scnDialogLineType.Regular, 6.90));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_go_console", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 6.88));
                 this.m_sys.StartSpeechSequence(steps, 402);
                 return true;
             }
@@ -461,9 +461,9 @@ public class DeadChannelAct03Handler extends IScriptable {
                 qs.SetFact(n"dc_a3_orbital_rom_done", 1);
                 this.m_sys.PlaySfx(n"dc_sfx_deck_jack_in");
                 this.m_sys.SyncUnlockedArchiveJournalEntries();
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_hex_orbit_01", n"hex", n"Hex", scnDialogLineType.Holocall, 15.75));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_rime_orbit_02", n"rime", n"Escarcha", scnDialogLineType.Holocall, 9.95));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_hex_orbit_open", n"hex", n"Hex", scnDialogLineType.Holocall, 11.00));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_hex_orbit_01", n"hex", n"Hex", scnDialogLineType.Holocall, 25.96));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_rime_orbit_02", n"rime", n"Escarcha", scnDialogLineType.Holocall, 17.24));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_hex_orbit_open", n"hex", n"Hex", scnDialogLineType.Holocall, 14.68));
                 this.m_sys.StartSpeechSequence(steps, 412);
                 return true;
             }
@@ -481,21 +481,21 @@ public class DeadChannelAct03Handler extends IScriptable {
         if Equals(ownerTag, n"dc_act03_elena") {
             if optionId == 21 {
                 qs.SetFact(n"dc_a3_asked_split", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_split", n"player", n"Cero", scnDialogLineType.Regular, 5.80));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_split", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 18.35));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_split", n"player", n"Cero", scnDialogLineType.Regular, 5.54));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_split", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 30.28));
                 this.m_sys.StartSpeechSequence(steps, 420);
                 return true;
             }
             if optionId == 22 {
                 qs.SetFact(n"dc_a3_asked_mercer_v", 1);
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_mercer_villa", n"player", n"Cero", scnDialogLineType.Regular, 4.60));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_mercer", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 12.55));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_ask_mercer_villa", n"player", n"Cero", scnDialogLineType.Regular, 6.89));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_mercer", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 16.98));
                 this.m_sys.StartSpeechSequence(steps, 420);
                 return true;
             }
             if optionId == 23 {
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_demand_seal", n"player", n"Cero", scnDialogLineType.Regular, 6.25));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_order_kuro", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 9.25));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_zero_demand_seal", n"player", n"Cero", scnDialogLineType.Regular, 6.18));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_order_kuro", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 9.22));
                 this.m_sys.StartSpeechSequence(steps, 422);
                 return true;
             }
@@ -510,9 +510,9 @@ public class DeadChannelAct03Handler extends IScriptable {
                     ts.GiveItem(player, ItemID.FromTDBID(t"Items.DeadChannel_IvorySealKey"), 1);
                 }
                 this.m_sys.SyncUnlockedArchiveJournalEntries();
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_hex_twist2_01", n"hex", n"Hex", scnDialogLineType.Holocall, 19.25));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_twist2_02", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 15.30));
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_sable_twist2_03", n"sable", n"Sable", scnDialogLineType.Holocall, 10.60));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_hex_twist2_01", n"hex", n"Hex", scnDialogLineType.Holocall, 27.72));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_elena_twist2_02", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 23.36));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_sable_twist2_03", n"sable", n"Sable", scnDialogLineType.Holocall, 9.24));
                 this.m_sys.StartSpeechSequence(steps, 431);
                 return true;
             }
@@ -588,7 +588,7 @@ public class DeadChannelAct03Handler extends IScriptable {
             if !this.m_kuroBarkPlayed {
                 this.m_kuroBarkPlayed = true;
                 let stepsK: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(stepsK, this.m_sys.MakeSpeechStep(n"dc_a3_kuro_draw", n"kuro", n"Kuro", scnDialogLineType.Regular, 5.15));
+                ArrayPush(stepsK, this.m_sys.MakeSpeechStep(n"dc_a3_kuro_draw", n"kuro", n"Kuro", scnDialogLineType.Regular, 5.08));
                 this.m_sys.StartSpeechSequence(stepsK, 0);
             }
             return;
@@ -626,7 +626,6 @@ public class DeadChannelAct03Handler extends IScriptable {
             if IsDefined(player) {
                 this.SyncSimStimHudFromState(player, 10, qs.GetFact(n"dc_act03_stage"), qs);
             }
-            this.PlayNarratorOnce(qs, n"dc_a3_narr_orbit", n"dc_a3_narr_orbit", 16.15);
         } else if postActionId == 402 {
             this.m_villaDiagLogged = false;
             this.m_villaStreamWaitTicks = 0;
@@ -638,12 +637,11 @@ public class DeadChannelAct03Handler extends IScriptable {
             if qs.GetFact(n"dc_a3_narr_villa") == 0 {
                 qs.SetFact(n"dc_a3_narr_villa", 1);
                 let stepsV: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(stepsV, this.m_sys.MakeSpeechStep(n"dc_a3_narr_villa", n"v_narr", n"V", scnDialogLineType.Regular, 13.00));
-                ArrayPush(stepsV, this.m_sys.MakeSpeechStep(n"dc_a3_sable_villa_watch", n"sable", n"Sable", scnDialogLineType.Regular, 12.70));
+                ArrayPush(stepsV, this.m_sys.MakeSpeechStep(n"dc_a3_sable_villa_watch", n"sable", n"Sable", scnDialogLineType.Regular, 16.86));
                 this.m_sys.StartSpeechSequence(stepsV, 0);
             }
         } else if postActionId == 406 {
-            this.PlayNarratorOnce(qs, n"dc_a3_narr_outro", n"dc_a3_narr_outro", 17.25);
+            this.PlayNarratorOnce(qs, n"dc_a3_narr_outro", n"dc_a3_narr_outro", 21.48);
         }
     }
 
@@ -756,7 +754,7 @@ public class DeadChannelAct03Handler extends IScriptable {
             if qs.GetFact(n"dc_a3_mercer_greeted") == 0 {
                 qs.SetFact(n"dc_a3_mercer_greeted", 1);
                 let steps: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_orbit_01", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 12.10));
+                ArrayPush(steps, this.m_sys.MakeSpeechStep(n"dc_a3_mercer_orbit_01", n"mercer", n"Coronel Mercer", scnDialogLineType.Regular, 14.52));
                 this.m_sys.StartSpeechSequence(steps, 401);
             } else {
                 this.ShowMercerOrbitalDialogHub();
@@ -767,7 +765,7 @@ public class DeadChannelAct03Handler extends IScriptable {
         // 302 = Consultar con Sable en cubierta orbital (loc 10)
         if kind == 302 {
             let stepsS: array<ref<DeadChannelSpeechStep>>;
-            ArrayPush(stepsS, this.m_sys.MakeSpeechStep(n"dc_a3_sable_orbit_01", n"sable", n"Sable", scnDialogLineType.Regular, 15.65));
+            ArrayPush(stepsS, this.m_sys.MakeSpeechStep(n"dc_a3_sable_orbit_01", n"sable", n"Sable", scnDialogLineType.Regular, 15.52));
             this.m_sys.StartSpeechSequence(stepsS, 0);
             return true;
         }
@@ -801,7 +799,7 @@ public class DeadChannelAct03Handler extends IScriptable {
             if qs.GetFact(n"dc_a3_elena_greeted") == 0 {
                 qs.SetFact(n"dc_a3_elena_greeted", 1);
                 let stepsE: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(stepsE, this.m_sys.MakeSpeechStep(n"dc_a3_elena_01", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 17.05));
+                ArrayPush(stepsE, this.m_sys.MakeSpeechStep(n"dc_a3_elena_01", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 22.32));
                 this.m_sys.StartSpeechSequence(stepsE, 420);
             } else {
                 this.ShowElenaDialogHub();
@@ -1396,7 +1394,7 @@ public class DeadChannelAct03Handler extends IScriptable {
                 this.m_sys.ShowRelicBanner(n"dc_banner_a3_seal_open", "[VILLA MARFIL] Kuro derrotado — Conecta a Hex en la Consola del Sello Criogénico");
                 this.SyncSimStimHudFromState(player, 11, 7, qs);
                 let stepsS: array<ref<DeadChannelSpeechStep>>;
-                ArrayPush(stepsS, this.m_sys.MakeSpeechStep(n"dc_a3_elena_surrender", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 13.20));
+                ArrayPush(stepsS, this.m_sys.MakeSpeechStep(n"dc_a3_elena_surrender", n"elena", n"Elena Vane-Kuroda", scnDialogLineType.Regular, 12.66));
                 this.m_sys.StartSpeechSequence(stepsS, 0);
                 return 0.30;
             }

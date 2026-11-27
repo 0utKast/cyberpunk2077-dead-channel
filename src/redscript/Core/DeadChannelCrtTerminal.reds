@@ -66,7 +66,7 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         container.SetAnchor(inkEAnchor.Centered);
         container.SetAnchorPoint(new Vector2(0.50, 0.50));
         container.SetMargin(new inkMargin(0.0, 0.0, 0.0, 0.0));
-        container.SetSize(2680.0, 1540.0);
+        container.SetSize(3360.0, 1860.0);
         container.SetInteractive(true);
         container.Reparent(root);
 
@@ -91,14 +91,14 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         let glassRim: ref<inkRectangle> = new inkRectangle();
         glassRim.SetName(n"dc_crt_glass_rim");
         glassRim.SetAnchor(inkEAnchor.Fill);
-        glassRim.SetMargin(new inkMargin(22.0, 22.0, 22.0, 22.0));
+        glassRim.SetMargin(new inkMargin(20.0, 20.0, 20.0, 20.0));
         glassRim.SetTintColor(new HDRColor(0.18, 0.78, 0.40, 0.72));
         glassRim.Reparent(container);
 
         let screenCanvas: ref<inkCanvas> = new inkCanvas();
         screenCanvas.SetName(n"dc_crt_screen");
         screenCanvas.SetAnchor(inkEAnchor.Fill);
-        screenCanvas.SetMargin(new inkMargin(25.0, 25.0, 25.0, 25.0));
+        screenCanvas.SetMargin(new inkMargin(24.0, 24.0, 24.0, 24.0));
         screenCanvas.Reparent(container);
 
         let screenBg: ref<inkRectangle> = new inkRectangle();
@@ -111,14 +111,14 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         let scanBar: ref<inkRectangle> = new inkRectangle();
         scanBar.SetName(n"dc_crt_scanbar");
         scanBar.SetAnchor(inkEAnchor.TopFillHorizontaly);
-        scanBar.SetSize(2630.0, 10.0);
+        scanBar.SetSize(3312.0, 12.0);
         scanBar.SetTintColor(new HDRColor(0.24, 0.96, 0.50, 0.055));
         scanBar.Reparent(screenCanvas);
 
         let scanAnim: ref<inkAnimDef> = new inkAnimDef();
         let scanMargin: ref<inkAnimMargin> = new inkAnimMargin();
         scanMargin.SetStartMargin(new inkMargin(0.0, 0.0, 0.0, 0.0));
-        scanMargin.SetEndMargin(new inkMargin(0.0, 1476.0, 0.0, 0.0));
+        scanMargin.SetEndMargin(new inkMargin(0.0, 1796.0, 0.0, 0.0));
         scanMargin.SetDuration(4.20);
         scanAnim.AddInterpolator(scanMargin);
         let scanOpts: inkAnimOptions;
@@ -130,7 +130,7 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         let headerCanvas: ref<inkCanvas> = new inkCanvas();
         headerCanvas.SetName(n"dc_crt_header");
         headerCanvas.SetAnchor(inkEAnchor.TopFillHorizontaly);
-        headerCanvas.SetSize(2630.0, 126.0);
+        headerCanvas.SetSize(3312.0, 140.0);
         headerCanvas.Reparent(screenCanvas);
 
         let headerBg: ref<inkRectangle> = new inkRectangle();
@@ -143,9 +143,9 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         bannerTitle.SetName(n"dc_crt_banner_title");
         bannerTitle.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         bannerTitle.SetFontStyle(n"Bold");
-        bannerTitle.SetFontSize(42);
+        bannerTitle.SetFontSize(48);
         bannerTitle.SetAnchor(inkEAnchor.TopLeft);
-        bannerTitle.SetMargin(new inkMargin(36.0, 20.0, 0.0, 0.0));
+        bannerTitle.SetMargin(new inkMargin(40.0, 20.0, 0.0, 0.0));
         bannerTitle.SetTintColor(new HDRColor(0.26, 0.98, 0.52, 1.0));
         bannerTitle.SetText(this.Loc(n"dc_crt_banner_title", "SARCÓFAGO MAGNÉTICO 1986-X // ARCHIVO ANALÓGICO"));
         bannerTitle.Reparent(headerCanvas);
@@ -154,9 +154,9 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         bannerSub.SetName(n"dc_crt_banner_sub");
         bannerSub.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         bannerSub.SetFontStyle(n"Medium");
-        bannerSub.SetFontSize(22);
+        bannerSub.SetFontSize(28);
         bannerSub.SetAnchor(inkEAnchor.TopLeft);
-        bannerSub.SetMargin(new inkMargin(36.0, 76.0, 0.0, 0.0));
+        bannerSub.SetMargin(new inkMargin(40.0, 82.0, 0.0, 0.0));
         bannerSub.SetTintColor(new HDRColor(0.16, 0.68, 0.36, 0.92));
         bannerSub.SetText(this.Loc(n"dc_crt_banner_sub", "NODO LOCAL DESCONECTADO DE LA RED · MEMORIA EN CINTA DE 1984 · PRE-DATAKRASH"));
         bannerSub.Reparent(headerCanvas);
@@ -165,10 +165,10 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         progText.SetName(n"dc_crt_progress");
         progText.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         progText.SetFontStyle(n"Bold");
-        progText.SetFontSize(30);
+        progText.SetFontSize(34);
         progText.SetAnchor(inkEAnchor.TopRight);
         progText.SetHorizontalAlignment(textHorizontalAlignment.Right);
-        progText.SetMargin(new inkMargin(0.0, 42.0, 36.0, 0.0));
+        progText.SetMargin(new inkMargin(0.0, 44.0, 40.0, 0.0));
         progText.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 1.0));
         progText.SetText("04 / 22");
         progText.Reparent(headerCanvas);
@@ -178,8 +178,8 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         let topRule: ref<inkRectangle> = new inkRectangle();
         topRule.SetName(n"dc_crt_top_rule");
         topRule.SetAnchor(inkEAnchor.TopFillHorizontaly);
-        topRule.SetMargin(new inkMargin(0.0, 126.0, 0.0, 0.0));
-        topRule.SetSize(2630.0, 3.0);
+        topRule.SetMargin(new inkMargin(0.0, 140.0, 0.0, 0.0));
+        topRule.SetSize(3312.0, 3.0);
         topRule.SetTintColor(new HDRColor(0.20, 0.84, 0.44, 0.78));
         topRule.Reparent(screenCanvas);
 
@@ -187,24 +187,24 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         let bodyRow: ref<inkHorizontalPanel> = new inkHorizontalPanel();
         bodyRow.SetName(n"dc_crt_body_row");
         bodyRow.SetAnchor(inkEAnchor.TopLeft);
-        bodyRow.SetMargin(new inkMargin(0.0, 132.0, 0.0, 0.0));
-        bodyRow.SetSize(2630.0, 1272.0);
+        bodyRow.SetMargin(new inkMargin(0.0, 144.0, 0.0, 0.0));
+        bodyRow.SetSize(3312.0, 1578.0);
         bodyRow.Reparent(screenCanvas);
 
         // Columna izquierda: directorio (22 expedientes)
         let dirCol: ref<inkVerticalPanel> = new inkVerticalPanel();
         dirCol.SetName(n"dc_crt_dir_col");
-        dirCol.SetSize(710.0, 1272.0);
-        dirCol.SetPadding(new inkMargin(28.0, 10.0, 22.0, 10.0));
-        dirCol.SetChildMargin(new inkMargin(0.0, 0.0, 0.0, 3.0));
+        dirCol.SetSize(900.0, 1578.0);
+        dirCol.SetPadding(new inkMargin(28.0, 12.0, 22.0, 12.0));
+        dirCol.SetChildMargin(new inkMargin(0.0, 0.0, 0.0, 4.0));
         dirCol.Reparent(bodyRow);
 
         let dirHeader: ref<inkText> = new inkText();
         dirHeader.SetName(n"dc_crt_dir_header");
         dirHeader.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         dirHeader.SetFontStyle(n"Semi-Bold");
-        dirHeader.SetFontSize(24);
-        dirHeader.SetMargin(new inkMargin(4.0, 0.0, 0.0, 4.0));
+        dirHeader.SetFontSize(30);
+        dirHeader.SetMargin(new inkMargin(4.0, 0.0, 0.0, 6.0));
         dirHeader.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 1.0));
         dirHeader.SetText(this.Loc(n"dc_crt_dir_header", "DIRECTORIO DE CINTA [22 EXPEDIENTES]"));
         dirHeader.Reparent(dirCol);
@@ -217,7 +217,7 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         while i <= 22 {
             let rowCanvas: ref<inkCanvas> = new inkCanvas();
             rowCanvas.SetName(StringToName("dc_row_" + IntToString(i)));
-            rowCanvas.SetSize(656.0, 46.0);
+            rowCanvas.SetSize(848.0, 62.0);
             rowCanvas.SetInteractive(true);
             rowCanvas.RegisterToCallback(n"OnRelease", this, n"OnRowRelease");
             rowCanvas.Reparent(dirCol);
@@ -229,17 +229,17 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
 
             let rowPip: ref<inkRectangle> = new inkRectangle();
             rowPip.SetAnchor(inkEAnchor.TopLeft);
-            rowPip.SetSize(8.0, 46.0);
+            rowPip.SetSize(10.0, 62.0);
             rowPip.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 0.0));
             rowPip.Reparent(rowCanvas);
 
             let rowLabel: ref<inkText> = new inkText();
             rowLabel.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
             rowLabel.SetFontStyle(n"Semi-Bold");
-            rowLabel.SetFontSize(18);
+            rowLabel.SetFontSize(28);
             rowLabel.SetAnchor(inkEAnchor.CenterLeft);
             rowLabel.SetAnchorPoint(new Vector2(0.0, 0.5));
-            rowLabel.SetMargin(new inkMargin(24.0, 0.0, 16.0, 0.0));
+            rowLabel.SetMargin(new inkMargin(26.0, 0.0, 16.0, 0.0));
             rowLabel.SetTintColor(new HDRColor(0.22, 0.86, 0.44, 0.95));
             rowLabel.SetText((i < 10 ? "0" : "") + IntToString(i));
             rowLabel.Reparent(rowCanvas);
@@ -253,43 +253,43 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         // Divisor vertical central
         let vertRule: ref<inkRectangle> = new inkRectangle();
         vertRule.SetName(n"dc_crt_vert_rule");
-        vertRule.SetSize(3.0, 1272.0);
+        vertRule.SetSize(3.0, 1578.0);
         vertRule.SetTintColor(new HDRColor(0.18, 0.72, 0.38, 0.55));
         vertRule.Reparent(bodyRow);
 
         // Panel derecho: lector de expediente
         let readerPane: ref<inkCanvas> = new inkCanvas();
         readerPane.SetName(n"dc_crt_reader_pane");
-        readerPane.SetSize(1917.0, 1272.0);
+        readerPane.SetSize(2409.0, 1578.0);
         readerPane.Reparent(bodyRow);
 
         let readerContent: ref<inkVerticalPanel> = new inkVerticalPanel();
         readerContent.SetName(n"dc_crt_reader_content");
         readerContent.SetAnchor(inkEAnchor.TopFillHorizontaly);
-        readerContent.SetMargin(new inkMargin(44.0, 28.0, 44.0, 110.0));
-        readerContent.SetChildMargin(new inkMargin(0.0, 0.0, 0.0, 14.0));
+        readerContent.SetMargin(new inkMargin(52.0, 32.0, 52.0, 118.0));
+        readerContent.SetChildMargin(new inkMargin(0.0, 0.0, 0.0, 16.0));
         readerContent.Reparent(readerPane);
 
         let docTitle: ref<inkText> = new inkText();
         docTitle.SetName(n"dc_crt_doc_title");
         docTitle.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         docTitle.SetFontStyle(n"Bold");
-        docTitle.SetFontSize(38);
-        docTitle.SetWrapping(true, 1800.0, textWrappingPolicy.Default);
+        docTitle.SetFontSize(48);
+        docTitle.SetWrapping(true, 2290.0, textWrappingPolicy.Default);
         docTitle.SetTintColor(new HDRColor(0.32, 1.00, 0.56, 1.0));
         docTitle.Reparent(readerContent);
         this.m_docTitleText = docTitle;
 
         let metaRow: ref<inkCanvas> = new inkCanvas();
         metaRow.SetName(n"dc_crt_meta_row");
-        metaRow.SetSize(1820.0, 42.0);
+        metaRow.SetSize(2300.0, 48.0);
         metaRow.Reparent(readerContent);
 
         let docMeta: ref<inkText> = new inkText();
         docMeta.SetName(n"dc_crt_doc_meta");
         docMeta.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         docMeta.SetFontStyle(n"Semi-Bold");
-        docMeta.SetFontSize(23);
+        docMeta.SetFontSize(30);
         docMeta.SetAnchor(inkEAnchor.CenterLeft);
         docMeta.SetAnchorPoint(new Vector2(0.0, 0.5));
         docMeta.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 0.96));
@@ -300,7 +300,7 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         docStatus.SetName(n"dc_crt_doc_status");
         docStatus.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         docStatus.SetFontStyle(n"Bold");
-        docStatus.SetFontSize(23);
+        docStatus.SetFontSize(30);
         docStatus.SetAnchor(inkEAnchor.CenterRight);
         docStatus.SetAnchorPoint(new Vector2(1.0, 0.5));
         docStatus.SetHorizontalAlignment(textHorizontalAlignment.Right);
@@ -310,8 +310,8 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
 
         let docRule: ref<inkRectangle> = new inkRectangle();
         docRule.SetName(n"dc_crt_doc_rule");
-        docRule.SetSize(1820.0, 2.0);
-        docRule.SetMargin(new inkMargin(0.0, 2.0, 0.0, 12.0));
+        docRule.SetSize(2300.0, 3.0);
+        docRule.SetMargin(new inkMargin(0.0, 2.0, 0.0, 14.0));
         docRule.SetTintColor(new HDRColor(0.18, 0.72, 0.38, 0.52));
         docRule.Reparent(readerContent);
 
@@ -319,9 +319,9 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         docBody.SetName(n"dc_crt_doc_body");
         docBody.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         docBody.SetFontStyle(n"Medium");
-        docBody.SetFontSize(31);
-        docBody.SetLineHeight(1.26);
-        docBody.SetWrapping(true, 1800.0, textWrappingPolicy.Default);
+        docBody.SetFontSize(46);
+        docBody.SetLineHeight(1.24);
+        docBody.SetWrapping(true, 2290.0, textWrappingPolicy.Default);
         docBody.SetTintColor(new HDRColor(0.70, 0.98, 0.80, 1.0));
         docBody.Reparent(readerContent);
         this.m_docBodyText = docBody;
@@ -330,15 +330,15 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         let pageBar: ref<inkCanvas> = new inkCanvas();
         pageBar.SetName(n"dc_crt_page_bar");
         pageBar.SetAnchor(inkEAnchor.BottomFillHorizontaly);
-        pageBar.SetMargin(new inkMargin(44.0, 0.0, 44.0, 24.0));
-        pageBar.SetSize(1829.0, 62.0);
+        pageBar.SetMargin(new inkMargin(52.0, 0.0, 52.0, 22.0));
+        pageBar.SetSize(2305.0, 76.0);
         pageBar.Reparent(readerPane);
 
         let pageText: ref<inkText> = new inkText();
         pageText.SetName(n"dc_crt_page_text");
         pageText.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         pageText.SetFontStyle(n"Bold");
-        pageText.SetFontSize(28);
+        pageText.SetFontSize(34);
         pageText.SetAnchor(inkEAnchor.CenterLeft);
         pageText.SetAnchorPoint(new Vector2(0.0, 0.5));
         pageText.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 1.0));
@@ -350,26 +350,26 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         btnRow.SetAnchor(inkEAnchor.CenterRight);
         btnRow.SetAnchorPoint(new Vector2(1.0, 0.5));
         btnRow.SetFitToContent(true);
-        btnRow.SetChildMargin(new inkMargin(16.0, 0.0, 0.0, 0.0));
+        btnRow.SetChildMargin(new inkMargin(18.0, 0.0, 0.0, 0.0));
         btnRow.Reparent(pageBar);
 
-        this.m_prevPageBtnBg = this.CreateActionButton(btnRow, n"dc_btn_prev", this.Loc(n"dc_crt_btn_prev", "<  PAG 1"), 170.0, new HDRColor(0.24, 0.96, 0.50, 1.0));
-        this.m_nextPageBtnBg = this.CreateActionButton(btnRow, n"dc_btn_next", this.Loc(n"dc_crt_btn_next", "PAG 2  >"), 170.0, new HDRColor(0.24, 0.96, 0.50, 1.0));
-        this.m_closeBtnBg = this.CreateActionButton(btnRow, n"dc_btn_close", "[ESC / B]", 190.0, new HDRColor(0.96, 0.68, 0.16, 1.0));
+        this.m_prevPageBtnBg = this.CreateActionButton(btnRow, n"dc_btn_prev", this.Loc(n"dc_crt_btn_prev", "<  PAG 1"), 230.0, new HDRColor(0.24, 0.96, 0.50, 1.0));
+        this.m_nextPageBtnBg = this.CreateActionButton(btnRow, n"dc_btn_next", this.Loc(n"dc_crt_btn_next", "PAG 2  >"), 230.0, new HDRColor(0.24, 0.96, 0.50, 1.0));
+        this.m_closeBtnBg = this.CreateActionButton(btnRow, n"dc_btn_close", "[ESC / B]", 240.0, new HDRColor(0.96, 0.68, 0.16, 1.0));
 
         // Pie de pantalla inferior
         let botRule: ref<inkRectangle> = new inkRectangle();
         botRule.SetName(n"dc_crt_bot_rule");
         botRule.SetAnchor(inkEAnchor.BottomFillHorizontaly);
-        botRule.SetMargin(new inkMargin(0.0, 0.0, 0.0, 74.0));
-        botRule.SetSize(2630.0, 3.0);
+        botRule.SetMargin(new inkMargin(0.0, 0.0, 0.0, 86.0));
+        botRule.SetSize(3312.0, 3.0);
         botRule.SetTintColor(new HDRColor(0.20, 0.84, 0.44, 0.78));
         botRule.Reparent(screenCanvas);
 
         let footerCanvas: ref<inkCanvas> = new inkCanvas();
         footerCanvas.SetName(n"dc_crt_footer");
         footerCanvas.SetAnchor(inkEAnchor.BottomFillHorizontaly);
-        footerCanvas.SetSize(2630.0, 74.0);
+        footerCanvas.SetSize(3312.0, 86.0);
         footerCanvas.Reparent(screenCanvas);
 
         let footerBg: ref<inkRectangle> = new inkRectangle();
@@ -381,10 +381,10 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         navHint.SetName(n"dc_crt_nav_hint");
         navHint.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         navHint.SetFontStyle(n"Semi-Bold");
-        navHint.SetFontSize(23);
+        navHint.SetFontSize(28);
         navHint.SetAnchor(inkEAnchor.CenterLeft);
         navHint.SetAnchorPoint(new Vector2(0.0, 0.5));
-        navHint.SetMargin(new inkMargin(36.0, 0.0, 0.0, 0.0));
+        navHint.SetMargin(new inkMargin(40.0, 0.0, 0.0, 0.0));
         navHint.SetTintColor(new HDRColor(0.96, 0.68, 0.16, 0.96));
         navHint.SetText(this.Loc(n"dc_crt_nav_hint", "[W/S o D-Pad Arriba/Abajo] Elegir archivo   ·   [A/D o LB/RB] Cambiar página   ·   [ESC / B] Cerrar CRT"));
         navHint.Reparent(footerCanvas);
@@ -393,11 +393,11 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         footerTag.SetName(n"dc_crt_footer_tag");
         footerTag.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         footerTag.SetFontStyle(n"Medium");
-        footerTag.SetFontSize(21);
+        footerTag.SetFontSize(25);
         footerTag.SetAnchor(inkEAnchor.CenterRight);
         footerTag.SetAnchorPoint(new Vector2(1.0, 0.5));
         footerTag.SetHorizontalAlignment(textHorizontalAlignment.Right);
-        footerTag.SetMargin(new inkMargin(0.0, 0.0, 36.0, 0.0));
+        footerTag.SetMargin(new inkMargin(0.0, 0.0, 40.0, 0.0));
         footerTag.SetTintColor(new HDRColor(0.18, 0.72, 0.38, 0.88));
         footerTag.SetText(this.Loc(n"dc_crt_footer_tag", "SINCRONIZADO CON DIARIO > PINCHOS  ·  SOPORTE MAGNÉTICO SIN CONEXIÓN"));
         footerTag.Reparent(footerCanvas);
@@ -406,7 +406,7 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
     private final func CreateActionButton(parent: ref<inkHorizontalPanel>, btnName: CName, labelText: String, width: Float, textColor: HDRColor) -> wref<inkRectangle> {
         let btnCanvas: ref<inkCanvas> = new inkCanvas();
         btnCanvas.SetName(btnName);
-        btnCanvas.SetSize(width, 54.0);
+        btnCanvas.SetSize(width, 68.0);
         btnCanvas.SetInteractive(true);
         btnCanvas.RegisterToCallback(n"OnRelease", this, n"OnActionButtonRelease");
         btnCanvas.Reparent(parent);
@@ -425,7 +425,7 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
         let txt: ref<inkText> = new inkText();
         txt.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
         txt.SetFontStyle(n"Bold");
-        txt.SetFontSize(23);
+        txt.SetFontSize(28);
         txt.SetAnchor(inkEAnchor.Centered);
         txt.SetAnchorPoint(new Vector2(0.5, 0.5));
         txt.SetHorizontalAlignment(textHorizontalAlignment.Center);
@@ -470,7 +470,7 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
     }
 
     protected cb func OnGlobalReleaseInput(evt: ref<inkPointerEvent>) -> Bool {
-        if !this.IsTopPopup() || evt.IsHandled() {
+        if !this.IsTopPopup() || !this.m_inputArmed || evt.IsHandled() {
             return false;
         }
         if evt.IsAction(n"cancel") || evt.IsAction(n"close_popup") || evt.IsAction(n"OpenPauseMenu") {
@@ -509,15 +509,6 @@ public class DeadChannelCrtArchivePopup extends InGamePopup {
                 this.m_currentPage = 2;
                 this.RefreshDisplay();
                 this.PlaySound(n"Button", n"OnHover");
-            }
-            evt.Handle();
-            return true;
-        }
-        if evt.IsAction(n"proceed") || evt.IsAction(n"proceed_popup") || evt.IsAction(n"one_click_confirm") || evt.IsAction(n"UI_Apply") {
-            if this.m_inputArmed {
-                this.m_currentPage = this.m_currentPage == 1 ? 2 : 1;
-                this.RefreshDisplay();
-                this.PlaySound(n"Button", n"OnPress");
             }
             evt.Handle();
             return true;
