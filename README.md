@@ -1,10 +1,10 @@
-# Cyberpunk 2077 — Dead Channel / Canal Muerto (`v2.1.1`)
+# Cyberpunk 2077 — Dead Channel / Canal Muerto (`v2.1.3`)
 ### *Off-Grid Wired Analog Cyberpunk Narrative Expansion* — **Complete 5-Part Voiced Campaign** (`Phase 0` + `Acts I–IV` + `3 RPG Endings`) · **100% Bilingual (`EN` & `ES`: `500` Studio Voice Lines + `16` Analog SFX)** · **49-Page Illustrated Companion Novella** · **100% Base Game `2.x`**
 
 [![License: MIT & Open Permissions](https://img.shields.io/badge/License-MIT%20%28100%25%20Open%20Permissions%29-brightgreen.svg)](LICENSE)
 [![Nexus Mods #39478](https://img.shields.io/badge/Nexus%20Mods-%2339478-da8e35.svg)](https://www.nexusmods.com/cyberpunk2077/mods/39478)
 [![YouTube 4K Official Trailer](https://img.shields.io/badge/YouTube-Official%204K%20Trailer-ff0000.svg)](https://youtu.be/taogYMiLWqQ)
-[![Release v2.1.1](https://img.shields.io/badge/Release-v2.1.1%20Complete%204--Act%20Edition-fcee0a.svg)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v2.1.1)
+[![Release v2.1.3](https://img.shields.io/badge/Release-v2.1.3%20Complete%204--Act%20Edition-fcee0a.svg)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v2.1.3)
 [![Companion Novella 49 Pages](https://img.shields.io/badge/Companion%20Novella-49--Page%20Illustrated%20PDF-ff9e1b.svg)](fanfic/Dead_Channel_Illustrated_Novella_EN.pdf)
 [![Cyberpunk 2077 2.x](https://img.shields.io/badge/Cyberpunk%202077-2.x%20Base%20Game%20%280%20ep1%29-00f0ff.svg)](#universal-compatibility)
 [![Languages EN & ES](https://img.shields.io/badge/Languages-English%20%26%20Spanish%20%28500%20Lines%29-00e676.svg)](#switching-between-english-and-spanish)
@@ -14,7 +14,8 @@
 > **🌍 Navigation & Direct Downloads / Navegación y Descarga Directa (`v2.1.1`):**
 > - 🧩 **[Nexus Mods Page (`cyberpunk2077/mods/39478`)](https://www.nexusmods.com/cyberpunk2077/mods/39478)**
 > - 🎬 **[Watch the Official 4K Trailer on YouTube (`youtu.be/taogYMiLWqQ`)](https://youtu.be/taogYMiLWqQ)**
-> - 📦 **[Download `DeadChannel_v2.1.1.zip` (GitHub Release `v2.1.1`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v2.1.1)** — *Single Unified Bilingual Build (Full English & Full Spanish Voice-Over + Text Included)*
+> - 📦 **[Download `DeadChannel_v2.1.3.zip` (GitHub Release `v2.1.3`)](https://github.com/0utKast/cyberpunk2077-dead-channel/releases/tag/v2.1.3)** — *Single Unified Bilingual Build (Full English & Full Spanish Voice-Over + 19-Locale Fallback)*
+> - 🌐 **[Central Hub / Portal Central: videotutoriales.com](https://videotutoriales.com/)**
 > - 📖 **[Download `Dead_Channel_Illustrated_Novella_EN.pdf` (`49` Pages — Collector's Edition)](fanfic/Dead_Channel_Illustrated_Novella_EN.pdf)** — *Also attached in GitHub Releases `v2.1.1`*
 > - 🇺🇸 **[English Documentation (Complete Campaign, Novella, Weapons & Install)](#english-documentation)**
 > - 🇪🇸 **[Documentación en Español (Campaña Completa, Novela Ilustrada e Instalación)](#documentación-en-español)**

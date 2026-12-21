@@ -1,8 +1,24 @@
 # Canal Muerto / Dead Channel — ArchiveXL Manifest
 journal:
-  - dead_channel\journal\dead_channel.journal
+- dead_channel\journal\dead_channel.journal
 localization:
   onscreens:
     en-us: dead_channel\localization\en-us.json
     es-es: dead_channel\localization\es-es.json
     es-mx: dead_channel\localization\es-es.json
+    de-de: dead_channel\localization\en-us.json
+    fr-fr: dead_channel\localization\en-us.json
+    pl-pl: dead_channel\localization\en-us.json
+    pt-br: dead_channel\localization\en-us.json
+    it-it: dead_channel\localization\en-us.json
+    ru-ru: dead_channel\localization\en-us.json
+    jp-jp: dead_channel\localization\en-us.json
+    kr-kr: dead_channel\localization\en-us.json
+    zh-cn: dead_channel\localization\en-us.json
+    zh-tw: dead_channel\localization\en-us.json
+    cz-cz: dead_channel\localization\en-us.json
+    hu-hu: dead_channel\localization\en-us.json
+    tr-tr: dead_channel\localization\en-us.json
+    ar-ar: dead_channel\localization\en-us.json
+    th-th: dead_channel\localization\en-us.json
+    ua-ua: dead_channel\localization\en-us.json
